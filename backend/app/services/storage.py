@@ -92,6 +92,7 @@ class StorageService:
             if error_code in ("404", "NoSuchBucket"):
                 create_kwargs = {"Bucket": self.bucket_name}
                 if self.region_name and self.region_name != "us-east-1":
+                    # pyrefly: ignore[bad-assignment]
                     create_kwargs["CreateBucketConfiguration"] = {
                         "LocationConstraint": self.region_name
                     }

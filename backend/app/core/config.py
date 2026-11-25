@@ -105,17 +105,29 @@ class Settings(BaseSettings):
             data["JWT_SECRET"] = final_sec
             data["SECRET_KEY"] = final_sec
 
-        # Ensure DATABASE_SYNC_URL is derived if not explicitly set or if still default while DATABASE_URL changed
+        # Harmonize and normalize DATABASE_URL (async) and DATABASE_SYNC_URL (sync)
         default_sync = "postgresql://aes_user:aes_password@localhost:5432/aes_db"
         default_async = (
             "postgresql+asyncpg://aes_user:aes_password@localhost:5432/aes_db"
         )
-        db_url = data.get("DATABASE_URL") or data.get("database_url") or default_async
-        db_sync = data.get("DATABASE_SYNC_URL") or data.get("database_sync_url")
-        if not db_sync or (db_sync == default_sync and db_url != default_async):
-            data["DATABASE_SYNC_URL"] = db_url.replace("+asyncpg", "").replace(
-                "asyncpg://", "postgresql://"
-            )
+        raw_db_url = data.get("DATABASE_URL") or data.get("database_url") or default_async
+        raw_sync_url = data.get("DATABASE_SYNC_URL") or data.get("database_sync_url")
+
+        # Fix cloud provider formats (e.g. Render / Supabase 'postgres://')
+        normalized_async = raw_db_url
+        if normalized_async.startswith("postgres://"):
+            normalized_async = normalized_async.replace("postgres://", "postgresql+asyncpg://", 1)
+        elif normalized_async.startswith("postgresql://") and not normalized_async.startswith("postgresql+"):
+            normalized_async = normalized_async.replace("postgresql://", "postgresql+asyncpg://", 1)
+        data["DATABASE_URL"] = normalized_async
+
+        if not raw_sync_url or (raw_sync_url == default_sync and raw_db_url != default_async):
+            sync_derived = normalized_async.replace("+asyncpg", "").replace("asyncpg://", "postgresql://")
+            if sync_derived.startswith("postgres://"):
+                sync_derived = sync_derived.replace("postgres://", "postgresql://", 1)
+            data["DATABASE_SYNC_URL"] = sync_derived
+        elif raw_sync_url and raw_sync_url.startswith("postgres://"):
+            data["DATABASE_SYNC_URL"] = raw_sync_url.replace("postgres://", "postgresql://", 1)
 
         # Parse BACKEND_CORS_ORIGINS if string
         cors = data.get("BACKEND_CORS_ORIGINS") or data.get("backend_cors_origins")

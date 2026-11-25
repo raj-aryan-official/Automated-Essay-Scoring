@@ -1,0 +1,56 @@
+services:
+  # ----------------------------------------------------------------------------
+  # FastAPI Web Service & Background Worker Daemon
+  # ----------------------------------------------------------------------------
+  - type: web
+    name: aes-backend
+    runtime: python
+    region: oregon
+    plan: free
+    branch: main
+    buildCommand: pip install -r backend/requirements.txt -r inference/requirements.txt
+    startCommand: ./scripts/render_start.sh
+    healthCheckPath: /api/v1/ready
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "False"
+      - key: INFERENCE_DEVICE
+        value: cpu
+      - key: DATABASE_URL
+        fromDatabase:
+          name: aes-postgres
+          property: connectionString
+      - key: DATABASE_SYNC_URL
+        fromDatabase:
+          name: aes-postgres
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: BACKEND_CORS_ORIGINS
+        sync: false
+      - key: S3_BUCKET
+        value: essay-documents
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+
+databases:
+  # ----------------------------------------------------------------------------
+  # Render Managed PostgreSQL Database
+  # ----------------------------------------------------------------------------
+  - name: aes-postgres
+    databaseName: aes_db
+    user: aes_user
+    plan: free
+    region: oregon
