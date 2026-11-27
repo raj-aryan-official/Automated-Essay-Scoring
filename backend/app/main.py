@@ -18,11 +18,11 @@ logger = logging.getLogger(__name__)
 _startup_seeded = False
 
 
-# WHY: Guarantees the schema, prompts, and demo role accounts exist on a fresh non-production boot
+# WHY: Guarantees the schema, prompts, and demo role accounts exist on any fresh boot (idempotent)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global _startup_seeded
-    if not _startup_seeded and settings.ENVIRONMENT != "production":
+    if not _startup_seeded:
         _startup_seeded = True
         try:
             from app.core.database import init_db
@@ -48,17 +48,19 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# WHY: We enable CORS middleware to permit secure cross-origin REST requests from our React/Vite frontend (ports 3000 & 5173)
+# WHY: We enable CORS middleware with regex for all Vercel domains (*.vercel.app) to allow seamless cross-origin requests
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# WHY: We version-prefix all domain routes under /api/v1 to isolate endpoints and maintain backward-compatible API contracts
+# WHY: We version-prefix all domain routes under /api/v1 and provide root aliases for backward compatibility
 app.include_router(api_router, prefix=settings.API_V1_STR)
+app.include_router(api_router)
 
 
 @app.get("/", tags=["General"])

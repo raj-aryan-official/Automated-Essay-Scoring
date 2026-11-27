@@ -40,7 +40,7 @@ class Settings(BaseSettings):
     S3_REGION: str = "us-east-1"
 
     # CORS & Frontend Origin configuration
-    FRONTEND_ORIGIN: str = "http://localhost:5173"
+    FRONTEND_ORIGIN: str = "https://newaes.vercel.app"
     BACKEND_CORS_ORIGINS: list[str] | str = [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
@@ -48,6 +48,7 @@ class Settings(BaseSettings):
         "http://127.0.0.1:3000",
         "http://localhost:4173",
         "http://127.0.0.1:4173",
+        "https://newaes.vercel.app",
     ]
 
     # WHY: Pre-validator harmonizing alias environment variables (S3_ENDPOINT vs S3_ENDPOINT_URL, JWT_SECRET vs SECRET_KEY) and syncing sync/async DB connection strings.
