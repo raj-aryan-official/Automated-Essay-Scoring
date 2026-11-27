@@ -66,11 +66,17 @@ export const LoginPage: React.FC = () => {
       navigate(from, { replace: true });
     } catch (err: any) {
       console.error('[LoginPage] Login error:', err);
-      setError(
-        err.response?.data?.detail ||
-          err.message ||
-          'Authentication failed. Please check your credentials.'
-      );
+      if (err.code === 'ECONNABORTED' || (err.message && err.message.toLowerCase().includes('timeout'))) {
+        setError(
+          'Server is waking up from idle sleep (Render free tier cold start takes ~50s). Please wait a moment and try again.'
+        );
+      } else {
+        setError(
+          err.response?.data?.detail ||
+            err.message ||
+            'Authentication failed. Please check your credentials.'
+        );
+      }
     } finally {
       setIsSubmitting(false);
     }

@@ -20,15 +20,26 @@ import {
 // Export all types from index for convenient importing
 export * from './types';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api/v1';
+// WHY: Gracefully format base URL: if user supplied 'https://backend.onrender.com', ensure '/api/v1' is appended
+const resolveApiBaseUrl = (): string => {
+  const envUrl = import.meta.env.VITE_API_URL;
+  if (!envUrl) return '/api/v1';
+  const trimmed = envUrl.trim().replace(/\/+$/, '');
+  if (!trimmed.endsWith('/api/v1')) {
+    return `${trimmed}/api/v1`;
+  }
+  return trimmed;
+};
 
-// WHY: Configures Axios HTTP client with base URL pointing to reverse proxy or FastAPI backend (/api/v1)
+const API_BASE_URL = resolveApiBaseUrl();
+
+// WHY: Configures Axios HTTP client with 90s timeout to allow Render Free Tier cold starts to complete
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
   headers: {
     'Accept': 'application/json',
   },
-  timeout: 30000,
+  timeout: 90000,
 });
 
 // WHY: Request interceptor automatically attaches the stored JWT Bearer token to all outgoing API requests
