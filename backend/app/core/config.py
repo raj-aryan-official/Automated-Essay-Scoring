@@ -131,6 +131,17 @@ class Settings(BaseSettings):
             normalized_async = normalized_async.replace("postgres://", "postgresql+asyncpg://", 1)
         elif normalized_async.startswith("postgresql://") and not normalized_async.startswith("postgresql+"):
             normalized_async = normalized_async.replace("postgresql://", "postgresql+asyncpg://", 1)
+        
+        # Auto-append external domain if internal hostname is used across regions
+        if "@dpg-dc3i1nsipgvc738njchg-a" in normalized_async and "render.com" not in normalized_async:
+            normalized_async = normalized_async.replace(
+                "@dpg-dc3i1nsipgvc738njchg-a",
+                "@dpg-dc3i1nsipgvc738njchg-a.singapore-postgres.render.com"
+            )
+
+        # asyncpg requires 'ssl=' instead of 'sslmode='
+        if "sslmode=" in normalized_async:
+            normalized_async = normalized_async.replace("sslmode=", "ssl=")
         data["DATABASE_URL"] = normalized_async
 
         if raw_sync_url == "sqlite:///./local_dev.db":
@@ -144,6 +155,12 @@ class Settings(BaseSettings):
             data["DATABASE_SYNC_URL"] = raw_sync_url.replace("postgres://", "postgresql://", 1)
         elif raw_sync_url:
             data["DATABASE_SYNC_URL"] = raw_sync_url
+
+        if data.get("DATABASE_SYNC_URL") and "@dpg-dc3i1nsipgvc738njchg-a" in data["DATABASE_SYNC_URL"] and "render.com" not in data["DATABASE_SYNC_URL"]:
+            data["DATABASE_SYNC_URL"] = data["DATABASE_SYNC_URL"].replace(
+                "@dpg-dc3i1nsipgvc738njchg-a",
+                "@dpg-dc3i1nsipgvc738njchg-a.singapore-postgres.render.com"
+            )
 
         # Parse BACKEND_CORS_ORIGINS if string
         cors = data.get("BACKEND_CORS_ORIGINS") or data.get("backend_cors_origins")
