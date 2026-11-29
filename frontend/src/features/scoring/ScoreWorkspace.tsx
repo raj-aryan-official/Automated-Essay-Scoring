@@ -383,7 +383,7 @@ export const ScoreWorkspace: React.FC<ScoreWorkspaceProps> = ({
                 <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900">
                   Essay Text
                 </h2>
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 font-mono">
+                <span className="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-600 font-mono">
                   {paragraphs.length} {paragraphs.length === 1 ? 'paragraph' : 'paragraphs'}
                 </span>
               </div>

@@ -1,8 +1,8 @@
-import React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Breadcrumbs } from './Breadcrumbs';
-import { Button, Badge, Tooltip } from '../ui';
+import { Button } from '../ui';
 import { Menu, LogOut, ChevronDown } from 'lucide-react';
 
 export interface TopBarProps {
@@ -10,6 +10,17 @@ export interface TopBarProps {
 }
 
 const PAGE_TITLES: Record<string, string> = {
+  '/': 'Submit Essay - Automated Essay Scoring',
+  '/dashboard': 'Dashboard - Automated Essay Scoring',
+  '/submit': 'Submit Essay - Automated Essay Scoring',
+  '/essays': 'Essay Manager - Automated Essay Scoring',
+  '/jobs': 'Inference Job Telemetry - Automated Essay Scoring',
+  '/evaluation': 'Model Evaluation & QWK - Automated Essay Scoring',
+  '/login': 'Sign In - Automated Essay Scoring',
+  '/404': '404 Page Not Found - Automated Essay Scoring',
+};
+
+const PAGE_HEADINGS: Record<string, string> = {
   '/': 'Submit Essay for Assessment',
   '/dashboard': 'Dashboard Overview',
   '/submit': 'Submit Essay for Assessment',
@@ -44,125 +55,126 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
     };
   }, [isUserMenuOpen]);
 
+  // Dynamically update document title on route change
+  useEffect(() => {
+    const docTitle = PAGE_TITLES[location.pathname] ||
+      (location.pathname.startsWith('/essays/')
+        ? 'Essay Score Workspace - Automated Essay Scoring'
+        : 'Automated Essay Scoring Platform');
+    document.title = docTitle;
+  }, [location.pathname]);
+
   const handleLogout = () => {
     setIsUserMenuOpen(false);
     logout();
     navigate('/login');
   };
 
-  // Determine page title
-  let pageTitle = PAGE_TITLES[location.pathname];
-  if (!pageTitle) {
+  // Determine page heading
+  let pageHeading = PAGE_HEADINGS[location.pathname];
+  if (!pageHeading) {
     if (location.pathname.startsWith('/essays/')) {
-      pageTitle = 'Essay Score Workspace';
+      pageHeading = 'Essay Score Workspace';
     } else {
-      pageTitle = 'Automated Essay Scoring';
+      pageHeading = 'Automated Essay Scoring';
     }
   }
 
-  const roleVariant =
-    user?.role === 'ADMIN'
-      ? 'danger'
-      : user?.role === 'TEACHER'
-      ? 'primary'
-      : user?.role === 'ML_ENGINEER'
-      ? 'info'
-      : 'default';
-
   return (
-    <header className="h-16 bg-white/85 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 backdrop-blur sticky top-0 z-30 px-4 md:px-6 flex items-center justify-between transition-colors duration-150">
-      {/* Left: Mobile Toggle & Page Title & Breadcrumbs */}
-      <div className="flex items-center gap-4 min-w-0">
+    <header className="h-16 bg-white/95 dark:bg-[#09090b]/95 border-b border-zinc-200 dark:border-zinc-800 backdrop-blur sticky top-0 z-30 px-4 md:px-6 flex items-center justify-between transition-colors duration-150">
+      {/* Left: Mobile Toggle & Page Heading & Breadcrumbs */}
+      <div className="flex items-center gap-3 md:gap-4 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Open mobile navigation menu"
-          className="md:hidden w-11 h-11 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          className="md:hidden w-10 h-10 flex items-center justify-center rounded-md text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 shrink-0"
         >
           <Menu className="w-5 h-5" />
         </button>
 
+        {/* Mobile brand monogram */}
+        <Link
+          to="/dashboard"
+          className="md:hidden w-8 h-8 rounded-md bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center text-white dark:text-zinc-950 text-xs font-bold shrink-0"
+          title="Dashboard"
+        >
+          AES
+        </Link>
+
         <div className="flex flex-col min-w-0">
-          <span className="text-sm md:text-base font-bold text-slate-900 dark:text-white tracking-tight truncate">
-            {pageTitle}
+          <span className="text-xs md:text-sm font-bold text-zinc-900 dark:text-zinc-100 tracking-tight truncate">
+            {pageHeading}
           </span>
-          <Breadcrumbs />
+          <div className="hidden sm:block">
+            <Breadcrumbs />
+          </div>
         </div>
       </div>
 
       {/* Right: User Menu */}
-      <div className="flex items-center gap-2 sm:gap-3">
-        {/* User Session Info & Interactive Dropdown Menu */}
+      <div className="flex items-center gap-2">
         {isAuthenticated && user ? (
-          <div ref={userMenuRef} className="relative flex items-center pl-2 border-l border-slate-200 dark:border-slate-800">
+          <div ref={userMenuRef} className="relative flex items-center pl-2 border-l border-zinc-200 dark:border-zinc-800">
             <button
               type="button"
               id="user-menu-button"
+              onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
               aria-expanded={isUserMenuOpen}
               aria-haspopup="true"
-              onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-              className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              aria-label={`User menu for ${user.email}`}
+              className="flex items-center gap-2 p-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 text-left transition-colors"
             >
-              <div className="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-500/20 text-primary-700 dark:text-primary-300 font-bold text-xs flex items-center justify-center border border-primary-200 dark:border-primary-500/30">
-                {user.email.slice(0, 1).toUpperCase()}
+              <div className="w-8 h-8 rounded-md bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 flex items-center justify-center font-bold text-xs shrink-0">
+                {user.email.charAt(0).toUpperCase()}
               </div>
-              <div className="hidden sm:flex flex-col items-start text-left">
-                <span id="header-user-email" className="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate max-w-[130px]">
-                  {user.email}
+
+              <div className="hidden lg:flex flex-col min-w-0 pr-1">
+                <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate max-w-[140px]">
+                  {user.email.split('@')[0]}
                 </span>
-                <Badge id="header-role-badge" variant={roleVariant} size="sm" withDot>
-                  {user.role}
-                </Badge>
+                <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono tracking-wider truncate">
+                  {user.role.replace('_', ' ')}
+                </span>
               </div>
-              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${isUserMenuOpen ? 'rotate-180' : ''}`} />
+
+              <ChevronDown className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
             </button>
 
-            {/* User Dropdown Menu */}
             {isUserMenuOpen && (
               <div
                 role="menu"
                 aria-orientation="vertical"
                 aria-labelledby="user-menu-button"
-                className="absolute right-0 top-full mt-2 w-56 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl py-2 z-50 animate-modal-in"
+                className="absolute right-0 top-full mt-2 w-56 bg-white dark:bg-zinc-900 rounded-md border border-zinc-200 dark:border-zinc-800 shadow-md py-1.5 z-50 animate-fade-in"
               >
-                <div className="px-3.5 py-2 border-b border-slate-100 dark:border-slate-800">
-                  <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{user.email}</p>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Role: {user.role}</p>
+                <div className="px-3 py-2 border-b border-zinc-100 dark:border-zinc-800">
+                  <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                    {user.email}
+                  </p>
+                  <p className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    Role: {user.role.replace('_', ' ')}
+                  </p>
                 </div>
 
-                <div className="pt-1 border-t border-slate-100 dark:border-slate-800">
+                <div className="p-1">
                   <button
                     type="button"
                     role="menuitem"
-                    id="btn-logout-menu"
                     onClick={handleLogout}
-                    className="w-full px-3.5 py-2 text-left text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center gap-2.5 transition-colors"
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/20 transition-colors"
                   >
-                    <LogOut className="w-4 h-4" />
+                    <LogOut className="w-3.5 h-3.5" />
                     <span>Sign Out</span>
                   </button>
                 </div>
               </div>
             )}
-
-            {/* Quick Sign Out Button */}
-            <Tooltip content="Sign out of platform" position="bottom">
-              <button
-                type="button"
-                id="btn-logout"
-                onClick={handleLogout}
-                aria-label="Sign out"
-                className="hidden sm:flex min-h-[44px] px-2.5 py-1 text-xs font-semibold text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 select-none"
-              >
-                <LogOut className="w-3.5 h-3.5 shrink-0" />
-                <span>Sign Out</span>
-              </button>
-            </Tooltip>
           </div>
         ) : (
           <Button
-            size="sm"
             variant="primary"
+            size="sm"
             onClick={() => navigate('/login')}
           >
             Sign In

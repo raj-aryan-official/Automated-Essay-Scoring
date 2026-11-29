@@ -1,91 +1,85 @@
 /* ==========================================================================
-   AES DESIGN SYSTEM — DESIGN TOKENS
-   Version: 2.0.0
-   Scope: Editorial Academic Palette, Typography, Spacing, Radii, Shadows
+   AES DESIGN SYSTEM — MONOCHROME EDITORIAL TOKENS
+   Version: 3.0.0
+   Scope: Minimalist Black & White Palette, Editorial Typography, Precision Radii
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,4..30,400;0,4..30,600;0,4..30,700;1,4..30,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,4..30,400;0,4..30,600;0,4..30,700;1,4..30,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
   /* ==========================================================================
-     1. COLOR PALETTE — Editorial Academic
-     Deep ink primary, warm neutral surfaces, restrained semantic saturation
+     1. COLOR PALETTE — Crisp Black, White, and Neutral Grays (Zero Purple)
      ========================================================================== */
 
-  /* 1.1 Primary: Deep Ink — actions only, never backgrounds */
-  --color-ink-50:   #f4f6ff;
-  --color-ink-100:  #e8ecff;
-  --color-ink-200:  #c9cbff;
-  --color-ink-300:  #a7aaff;
-  --color-ink-400:  #8282ff;
-  --color-ink-500:  #4f46e5;
-  --color-ink-600:  #4338ca;
-  --color-ink-700:  #3730a3;
-  --color-ink-800:  #2e2b8a;
-  --color-ink-900:  #231f63;
-  --color-ink-950:  #1a1544;
+  /* Primary Monochrome Action Tokens */
+  --color-ink-50:   #fafafa;
+  --color-ink-100:  #f4f4f5;
+  --color-ink-200:  #e4e4e7;
+  --color-ink-300:  #d4d4d8;
+  --color-ink-400:  #a1a1aa;
+  --color-ink-500:  #18181b; /* Charcoal Black */
+  --color-ink-600:  #09090b; /* Deep Black */
+  --color-ink-700:  #000000; /* Pure Black */
+  --color-ink-800:  #000000;
+  --color-ink-900:  #000000;
+  --color-ink-950:  #000000;
 
-  /* 1.2 Neutral: Warm Stone — less clinical, more paper-like */
-  --color-stone-50:   #fafaf8;
-  --color-stone-100:  #f5f5f2;
-  --color-stone-200:  #e7e4df;
-  --color-stone-300:  #d4cfca;
-  --color-stone-400:  #a8a19d;
-  --color-stone-500:  #77726e;
-  --color-stone-600:  #57524e;
-  --color-stone-700:  #433f3b;
-  --color-stone-800:  #2a2725;
-  --color-stone-900:  #1c1917;
-  --color-stone-950:  #0c0b0a;
+  /* Neutral Surface Scale */
+  --color-stone-50:   #ffffff;
+  --color-stone-100:  #fafafa;
+  --color-stone-200:  #f4f4f5;
+  --color-stone-300:  #e4e4e7;
+  --color-stone-400:  #a1a1aa;
+  --color-stone-500:  #71717a;
+  --color-stone-600:  #52525b;
+  --color-stone-700:  #3f3f46;
+  --color-stone-800:  #27272a;
+  --color-stone-900:  #18181b;
+  --color-stone-950:  #09090b;
 
-  /* 1.3 Surfaces — depth via tone shifts, not shadows */
+  /* Surfaces */
   --color-surface-raised:   #ffffff;
-  --color-surface-level:    #f6f5f2;
-  --color-surface-sunken:   #e9e6e1;
+  --color-surface-level:    #fafafa;
+  --color-surface-sunken:   #f4f4f5;
 
-  /* 1.4 Semantic — restrained saturation */
-  --color-emerald-500: #059669;
-  --color-emerald-600: #047857;
-  --color-amber-500:   #d97706;
-  --color-amber-600:   #b45309;
-  --color-rose-500:    #dc2626;
-  --color-rose-600:    #b91c1c;
-  --color-sky-500:     #0284c7;
-  --color-sky-600:     #0369a1;
+  /* Semantic Feedback — Clean, subdued, functional */
+  --color-emerald-500: #15803d;
+  --color-emerald-600: #166534;
+  --color-amber-500:   #b45309;
+  --color-amber-600:   #92400e;
+  --color-rose-500:    #b91c1c;
+  --color-rose-600:    #991b1b;
+  --color-sky-500:     #0369a1;
+  --color-sky-600:     #075985;
 
-  /* ==========================================================================
-     2. SCORE-BAND TOKENS
-     ========================================================================== */
-  --score-low-bg:     rgba(220, 38, 38, 0.08);
-  --score-low-base:   #dc2626;
-  --score-low-text:   #b91c1c;
-  --score-low-border: rgba(220, 38, 38, 0.2);
+  /* Score-Band Tokens */
+  --score-low-bg:     rgba(185, 28, 28, 0.05);
+  --score-low-base:   #b91c1c;
+  --score-low-text:   #991b1b;
+  --score-low-border: rgba(185, 28, 28, 0.2);
 
-  --score-mid-bg:     rgba(217, 119, 6, 0.08);
-  --score-mid-base:   #d97706;
-  --score-mid-text:   #b45309;
-  --score-mid-border: rgba(217, 119, 6, 0.2);
+  --score-mid-bg:     rgba(180, 83, 9, 0.05);
+  --score-mid-base:   #b45309;
+  --score-mid-text:   #92400e;
+  --score-mid-border: rgba(180, 83, 9, 0.2);
 
-  --score-high-bg:    rgba(5, 150, 105, 0.08);
-  --score-high-base:  #059669;
-  --score-high-text:  #047857;
-  --score-high-border: rgba(5, 150, 105, 0.2);
+  --score-high-bg:    rgba(21, 128, 61, 0.05);
+  --score-high-base:  #15803d;
+  --score-high-text:  #166534;
+  --score-high-border: rgba(21, 128, 61, 0.2);
 
-  /* ==========================================================================
-     3. TYPOGRAPHY — Editorial hierarchy
-     Serif for headings (Source Serif 4), Sans for UI (Inter)
-     ========================================================================== */
-  --font-serif:  'Source Serif 4', 'Iowan Old Style', 'Apple Garamond', serif;
+  /* Typography */
+  --font-serif:  'Source Serif 4', 'Georgia', serif;
   --font-sans:   'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono:   'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono:   'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
 
   --text-xs-size:    0.75rem;
   --text-xs-line:    1rem;
-  --text-xs-letter:  0.02em;
+  --text-xs-letter:  0.01em;
 
   --text-sm-size:    0.875rem;
   --text-sm-line:    1.25rem;
-  --text-sm-letter:  0.01em;
+  --text-sm-letter:  0.005em;
 
   --text-base-size:  1rem;
   --text-base-line:  1.6;
@@ -100,39 +94,18 @@
   --text-xl-letter:  -0.015em;
 
   --text-2xl-size:   1.5rem;
-  --text-2xl-line:   1.45;
+  --text-2xl-line:   1.4;
   --text-2xl-letter: -0.02em;
 
   --text-3xl-size:   1.875rem;
-  --text-3xl-line:   1.4;
+  --text-3xl-line:   1.35;
   --text-3xl-letter: -0.02em;
 
   --text-4xl-size:   2.25rem;
-  --text-4xl-line:   1.3;
+  --text-4xl-line:   1.25;
   --text-4xl-letter: -0.025em;
 
-  --text-display-size: 4rem;
-  --text-display-line: 1.05;
-  --text-display-letter: -0.03em;
-
-  /* ==========================================================================
-     4. SPACING — 4px base grid, generous breathing room
-     ========================================================================== */
-  --space-1:   0.25rem;
-  --space-2:   0.5rem;
-  --space-3:   0.75rem;
-  --space-4:   1rem;
-  --space-5:   1.25rem;
-  --space-6:   1.5rem;
-  --space-8:   2rem;
-  --space-10:  2.5rem;
-  --space-12:  3rem;
-  --space-16:  4rem;
-  --space-20:  5rem;
-
-  /* ==========================================================================
-     5. RADIUS — Intentional, not universal
-     ========================================================================== */
+  /* Radii — Subtle, crisp corners (No pill buttons) */
   --radius-sm:   0.25rem;
   --radius-md:   0.375rem;
   --radius-lg:   0.5rem;
@@ -140,88 +113,115 @@
   --radius-2xl:  1rem;
   --radius-full: 9999px;
 
-  /* ==========================================================================
-     6. SHADOW — Minimal, subtle
-     ========================================================================== */
-  --shadow-sm:   0 1px 2px 0 rgb(0 0 0 / 0.04);
-  --shadow-md:   0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.04);
-  --shadow-lg:   0 10px 15px -3px rgb(0 0 0 / 0.05);
-  --shadow-xl:   0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04);
-  --shadow-inner: inset 0 1px 2px 0 rgb(0 0 0 / 0.06);
+  /* Shadows — Minimal */
+  --shadow-sm:   0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md:   0 2px 4px -1px rgb(0 0 0 / 0.06);
+  --shadow-lg:   0 4px 8px -2px rgb(0 0 0 / 0.08);
   --shadow-none: none;
 
-  /* ==========================================================================
-     7. THEME SEMANTICS — LIGHT MODE
-     ========================================================================== */
-  --bg-canvas:           var(--color-stone-50);
-  --bg-surface:          var(--color-surface-raised);
-  --bg-surface-level:    var(--color-surface-level);
+  /* Theme Semantics — Light */
+  --bg-canvas:           #fafafa;
+  --bg-surface:          #ffffff;
+  --bg-surface-level:    #f4f4f5;
   --bg-surface-elevated: #ffffff;
-  --bg-surface-sunken:   var(--color-surface-sunken);
+  --bg-surface-sunken:   #e4e4e7;
 
-  --text-heading:        var(--color-stone-900);
-  --text-body:           var(--color-stone-800);
+  --text-heading:        #09090b;
+  --text-body:           #27272a;
   --text-primary:        var(--text-heading);
   --text-secondary:      var(--text-body);
-  --text-muted:          var(--color-stone-500);
-  --text-tertiary:       var(--color-stone-400);
+  --text-muted:          #71717a;
+  --text-tertiary:       #a1a1aa;
   --text-inverse:        #ffffff;
 
-  --border-faint:        var(--color-stone-200);
-  --border-base:         var(--color-stone-300);
+  --border-faint:        #e4e4e7;
+  --border-base:         #d4d4d8;
   --border-subtle:       var(--border-faint);
   --border-default:      var(--border-base);
-  --border-strong:       var(--color-stone-500);
-  --border-focus:        var(--color-ink-500);
+  --border-strong:       #71717a;
+  --border-focus:        #09090b;
 
   --ring-focus-offset:   #ffffff;
 
-  /* Semantic banners — light */
-  --banner-success-bg:   rgba(5, 150, 105, 0.06);
-  --banner-success-border: rgba(5, 150, 105, 0.18);
-  --banner-success-text:   #047857;
+  /* Semantic Banners */
+  --banner-success-bg:   rgba(21, 128, 61, 0.05);
+  --banner-success-border: rgba(21, 128, 61, 0.2);
+  --banner-success-text:   #166534;
 
-  --banner-warning-bg:   rgba(217, 119, 6, 0.06);
-  --banner-warning-border: rgba(217, 119, 6, 0.18);
-  --banner-warning-text:   #b45309;
+  --banner-warning-bg:   rgba(180, 83, 9, 0.05);
+  --banner-warning-border: rgba(180, 83, 9, 0.2);
+  --banner-warning-text:   #92400e;
 
-  --banner-error-bg:     rgba(220, 38, 38, 0.06);
-  --banner-error-border:   rgba(220, 38, 38, 0.18);
-  --banner-error-text:     #b91c1c;
+  --banner-error-bg:     rgba(185, 28, 28, 0.05);
+  --banner-error-border:   rgba(185, 28, 28, 0.2);
+  --banner-error-text:     #991b1b;
 
-  --banner-info-bg:      rgba(2, 132, 199, 0.06);
-  --banner-info-border:    rgba(2, 132, 199, 0.18);
-  --banner-info-text:      #0369a1;
+  --banner-info-bg:      rgba(3, 105, 161, 0.05);
+  --banner-info-border:    rgba(3, 105, 161, 0.2);
+  --banner-info-text:      #075985;
 
-  /* Role badges — light */
-  --role-admin-bg:       rgba(220, 38, 38, 0.08);
-  --role-admin-text:     #b91c1c;
-  --role-admin-border:   rgba(220, 38, 38, 0.2);
+  /* Role Badges — Clean Monochrome & Subdued Borders */
+  --role-admin-bg:       rgba(0, 0, 0, 0.04);
+  --role-admin-text:     #09090b;
+  --role-admin-border:   rgba(0, 0, 0, 0.2);
 
-  --role-teacher-bg:     rgba(79, 70, 229, 0.08);
-  --role-teacher-text:   #4338ca;
-  --role-teacher-border: rgba(79, 70, 229, 0.2);
+  --role-teacher-bg:     rgba(0, 0, 0, 0.04);
+  --role-teacher-text:   #18181b;
+  --role-teacher-border: rgba(0, 0, 0, 0.2);
 
-  --role-ml-bg:          rgba(2, 132, 199, 0.08);
-  --role-ml-text:        #0369a1;
-  --role-ml-border:      rgba(2, 132, 199, 0.2);
+  --role-ml-bg:          rgba(0, 0, 0, 0.04);
+  --role-ml-text:        #27272a;
+  --role-ml-border:      rgba(0, 0, 0, 0.2);
 
-  --role-viewer-bg:      rgba(119, 114, 110, 0.08);
-  --role-viewer-text:    #57524e;
-  --role-viewer-border:  rgba(119, 114, 110, 0.2);
-
-  /* ==========================================================================
-     8. MOTION — Purposeful, restrained
-     ========================================================================== */
-  --motion-fast:   120ms cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-normal: 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-slow:   300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --role-viewer-bg:      rgba(0, 0, 0, 0.02);
+  --role-viewer-text:    #52525b;
+  --role-viewer-border:  rgba(0, 0, 0, 0.15);
 }
 
-/* ==========================================================================
-   9. GLOBAL BASE STYLES
-   ========================================================================== */
-html {
+.dark {
+  --bg-canvas:           #09090b;
+  --bg-surface:          #121215;
+  --bg-surface-level:    #18181b;
+  --bg-surface-elevated: #27272a;
+  --bg-surface-sunken:   #09090b;
+
+  --text-heading:        #fafafa;
+  --text-body:           #e4e4e7;
+  --text-primary:        var(--text-heading);
+  --text-secondary:      var(--text-body);
+  --text-muted:          #a1a1aa;
+  --text-tertiary:       #71717a;
+  --text-inverse:        #09090b;
+
+  --border-faint:        #27272a;
+  --border-base:         #3f3f46;
+  --border-subtle:       var(--border-faint);
+  --border-default:      var(--border-base);
+  --border-strong:       #71717a;
+  --border-focus:        #fafafa;
+
+  --ring-focus-offset:   #09090b;
+
+  /* Dark Role Badges */
+  --role-admin-bg:       rgba(255, 255, 255, 0.08);
+  --role-admin-text:     #fafafa;
+  --role-admin-border:   rgba(255, 255, 255, 0.2);
+
+  --role-teacher-bg:     rgba(255, 255, 255, 0.08);
+  --role-teacher-text:   #f4f4f5;
+  --role-teacher-border: rgba(255, 255, 255, 0.2);
+
+  --role-ml-bg:          rgba(255, 255, 255, 0.08);
+  --role-ml-text:        #e4e4e7;
+  --role-ml-border:      rgba(255, 255, 255, 0.2);
+
+  --role-viewer-bg:      rgba(255, 255, 255, 0.05);
+  --role-viewer-text:    #a1a1aa;
+  --role-viewer-border:  rgba(255, 255, 255, 0.15);
+}
+
+/* Base resets preventing horizontal scrolling */
+html, body {
   font-family: var(--font-sans);
   font-size: var(--text-base-size);
   line-height: var(--text-base-line);
@@ -229,37 +229,27 @@ html {
   background-color: var(--bg-canvas);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
   overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
 }
 
-/* Typography classes — editorial */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Typography classes */
 .text-serif { font-family: var(--font-serif); }
 .text-sans  { font-family: var(--font-sans); }
 
-.text-xs { font-size: var(--text-xs-size); line-height: var(--text-xs-line); letter-spacing: var(--text-xs-letter); }
-.text-sm { font-size: var(--text-sm-size); line-height: var(--text-sm-line); letter-spacing: var(--text-sm-letter); }
-.text-base { font-size: var(--text-base-size); line-height: var(--text-base-line); letter-spacing: var(--text-base-letter); }
-.text-lg { font-size: var(--text-lg-size); line-height: var(--text-lg-line); letter-spacing: var(--text-lg-letter); }
-.text-xl { font-size: var(--text-xl-size); line-height: var(--text-xl-line); letter-spacing: var(--text-xl-letter); }
-.text-2xl { font-size: var(--text-2xl-size); line-height: var(--text-2xl-line); letter-spacing: var(--text-2xl-letter); }
-.text-3xl { font-size: var(--text-3xl-size); line-height: var(--text-3xl-line); letter-spacing: var(--text-3xl-letter); }
-.text-4xl { font-size: var(--text-4xl-size); line-height: var(--text-4xl-line); letter-spacing: var(--text-4xl-letter); }
-
-/* Utility: surface backgrounds */
 .bg-surface-raised { background-color: var(--color-surface-raised); }
 .bg-surface-level { background-color: var(--color-surface-level); }
 .bg-surface-sunken { background-color: var(--color-surface-sunken); }
 
-/* Utility: borders */
 .border-faint { border-color: var(--border-faint); }
 .border-base { border-color: var(--border-base); }
 
-/* Focus ring — consistent, accessible */
+/* Focus ring: Clean, high-contrast monochrome */
 *:focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 2px;

@@ -240,7 +240,7 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
       {/* Title & Status Badge */}
       <div className="space-y-1">
         {formatted?.statusCode && (
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-500 uppercase font-bold tracking-wider inline-block mb-1">
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-500 uppercase font-bold tracking-wider inline-block mb-1">
             HTTP {formatted.statusCode}
           </span>
         )}

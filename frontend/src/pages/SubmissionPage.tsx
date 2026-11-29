@@ -201,7 +201,7 @@ export const SubmissionPage: React.FC = () => {
               <li key={s} className="flex items-center gap-2">
                 {i > 0 && <span className="h-px w-6 bg-[color:var(--border-base)]" aria-hidden />}
                 <span
-                  className={`flex items-center justify-center w-7 h-7 rounded-full text-xs font-semibold border
+                  className={`flex items-center justify-center w-7 h-7 rounded-md text-xs font-semibold border
                     ${isDone ? 'bg-ink-500 border-ink-500 text-white' : ''}
                     ${isCurrent ? 'bg-surface border-ink-500 text-ink-500' : ''}
                     ${!isDone && !isCurrent ? 'border-faint text-tertiary' : ''}`}
@@ -256,7 +256,7 @@ export const SubmissionPage: React.FC = () => {
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-mono text-xs font-bold text-tertiary">P{prompt.asap_set_id}</span>
                             <span className="text-xs font-medium text-muted">
-                              {prompt.rubric_min} – {prompt.rubric_max}
+                              {prompt.rubric_min} - {prompt.rubric_max}
                             </span>
                           </div>
                           <span className="text-sm font-semibold text-heading">{prompt.title}</span>
@@ -367,14 +367,14 @@ export const SubmissionPage: React.FC = () => {
                 <div>
                   <dt className="text-xs font-semibold text-tertiary uppercase tracking-wider">Rubric Prompt</dt>
                   <dd className="mt-1 text-body">
-                    <span className="font-mono text-tertiary mr-2">P{selectedPrompt?.asap_set_id ?? '—'}</span>
-                    {selectedPrompt?.title ?? '—'}
+                    <span className="font-mono text-tertiary mr-2">P{selectedPrompt?.asap_set_id ?? 'N/A'}</span>
+                    {selectedPrompt?.title ?? 'N/A'}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-xs font-semibold text-tertiary uppercase tracking-wider">Rubric Scale</dt>
                   <dd className="mt-1 text-body font-mono">
-                    {selectedPrompt ? `${selectedPrompt.rubric_min} – ${selectedPrompt.rubric_max}` : '—'}
+                    {selectedPrompt ? `${selectedPrompt.rubric_min} - ${selectedPrompt.rubric_max}` : 'N/A'}
                   </dd>
                 </div>
                 <div>

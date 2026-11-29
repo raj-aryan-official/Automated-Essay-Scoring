@@ -1,37 +1,33 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Check, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { UserRole } from '../api';
 
-const DEMO_ACCOUNTS: { role: UserRole; label: string; email: string; pass: string; color: string }[] = [
+const DEMO_ACCOUNTS: { role: UserRole; label: string; email: string; pass: string }[] = [
   {
     role: 'TEACHER',
-    label: 'Teacher — Submit & Review',
+    label: 'Teacher: Submit and Review',
     email: 'teacher@aes.local',
     pass: 'Teacher123!',
-    color: 'bg-ink-50 border-ink-300/50 text-ink-900 hover:bg-ink-100',
   },
   {
     role: 'ADMIN',
-    label: 'Administrator — Full Access',
+    label: 'Administrator: Full System Access',
     email: 'admin@aes.local',
     pass: 'Admin123!',
-    color: 'bg-rose-50 border-rose-300/50 text-rose-900 hover:bg-rose-100',
   },
   {
     role: 'ML_ENGINEER',
-    label: 'ML Engineer — Model Registry',
+    label: 'ML Engineer: Diagnostics & Telemetry',
     email: 'ml_engineer@aes.local',
     pass: 'Engineer123!',
-    color: 'bg-sky-50 border-sky-300/50 text-sky-900 hover:bg-sky-100',
   },
   {
     role: 'VIEWER',
-    label: 'Viewer — Read-Only',
+    label: 'Viewer: Read-Only Access',
     email: 'viewer@aes.local',
     pass: 'Viewer123!',
-    color: 'bg-stone-100 border-stone-300 text-stone-800 hover:bg-stone-200',
   },
 ];
 
@@ -46,6 +42,10 @@ export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  useEffect(() => {
+    document.title = 'Sign In - Automated Essay Scoring';
+  }, []);
+
   const from = (location.state as any)?.from?.pathname || '/dashboard';
 
   const handleLogin = async (e?: React.FormEvent, customEmail?: string, customPass?: string) => {
@@ -56,7 +56,7 @@ export const LoginPage: React.FC = () => {
     const loginPass = customPass || password;
 
     if (!loginEmail || !loginPass) {
-      setError('Please enter both email and password.');
+      setError('Please enter both email address and password.');
       return;
     }
 
@@ -68,13 +68,13 @@ export const LoginPage: React.FC = () => {
       console.error('[LoginPage] Login error:', err);
       if (err.code === 'ECONNABORTED' || (err.message && err.message.toLowerCase().includes('timeout'))) {
         setError(
-          'Server is waking up from idle sleep (Render free tier cold start takes ~50s). Please wait a moment and try again.'
+          'Server instance is spinning up from standby. Please retry in a few moments.'
         );
       } else {
         setError(
           err.response?.data?.detail ||
             err.message ||
-            'Authentication failed. Please check your credentials.'
+            'Authentication failed. Please verify your credentials.'
         );
       }
     } finally {
@@ -89,153 +89,157 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <main className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-canvas px-4 text-sans">
-      {/* Editorial Left Panel — Brand & Purpose */}
-      <div className="hidden lg:flex lg:w-1/2 flex-col justify-center p-8 border-r border-faint">
-        <div className="inline-flex items-center gap-2 mb-6">
-          <div className="w-10 h-10 rounded-lg bg-ink-100 border border-ink-300/50 flex items-center justify-center">
-            <span className="text-xl font-black text-ink-700">A</span>
-          </div>
-          <span className="text-serif text-2xl font-bold text-heading tracking-tight">AES</span>
-        </div>
-
-        <h1 className="text-serif text-4xl font-bold text-heading leading-tight mb-4">
-          Automated Essay Scoring
-        </h1>
-        <p className="text-lg text-muted leading-relaxed max-w-lg mb-8">
-          A platform for automated essay evaluation, model diagnostics, and
-          teacher-led score overrides. Built for educators, researchers, and
-          institutions.
-        </p>
-
-        <div className="space-y-3 text-sm text-muted font-serif">
-          <div className="flex items-start gap-3">
-            <Check className="mt-1 w-3.5 h-3.5 text-ink-500 shrink-0" aria-hidden="true" />
-            <span>Role-based access for teachers, admins, ML engineers, and viewers</span>
-          </div>
-          <div className="flex items-start gap-3">
-            <Check className="mt-1 w-3.5 h-3.5 text-ink-500 shrink-0" aria-hidden="true" />
-            <span>ASAP benchmark rubrics with multi-trait dimension feedback</span>
-          </div>
-          <div className="flex items-start gap-3">
-            <Check className="mt-1 w-3.5 h-3.5 text-ink-500 shrink-0" aria-hidden="true" />
-            <span>Human-in-the-loop reviewer overrides with audit trail</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Right Panel — Sign In Form */}
-      <div className="w-full max-w-md mt-8 lg:mt-0 lg:w-1/2 p-8 flex flex-col justify-center">
-        <div className="flex items-center gap-2 mb-2">
-          <div className="w-8 h-8 rounded-md bg-ink-100 border border-ink-300/50 flex items-center justify-center">
-            <span className="text-lg font-black text-ink-700">A</span>
-          </div>
-          <span className="text-serif text-xl font-bold text-heading">Sign In</span>
-        </div>
-        <p className="text-xs text-tertiary mb-8">
-          Sign in to continue to your dashboard
-        </p>
-
-        {error && (
-          <div
-            id="login-error-banner"
-            className="p-3 mb-4 rounded-lg border border-error-border bg-error-bg text-error-text text-xs leading-relaxed"
-          >
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={(e) => handleLogin(e)} className="space-y-5">
+    <main className="min-h-screen flex items-center justify-center bg-canvas px-4 py-8 text-sans">
+      <div className="w-full max-w-4xl bg-surface border border-base rounded-xl shadow-sm overflow-hidden flex flex-col lg:flex-row">
+        {/* Left Academic Overview Column */}
+        <div className="lg:w-1/2 p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-faint bg-surface-level flex flex-col justify-between">
           <div>
-            <label
-              htmlFor="login-email-input"
-              className="block text-xs font-medium text-body mb-1.5"
-            >
-              Email Address
-            </label>
-            <input
-              id="login-email-input"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@institution.edu"
-              required
-              disabled={isSubmitting}
-              className="w-full bg-surface border border-base rounded-lg px-3 py-2.5 min-h-[44px] text-body placeholder:text-tertiary focus:outline-none focus-visible:ring-2 focus-visible:ring-ink-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-            />
-          </div>
+            <div className="inline-flex items-center gap-2.5 mb-8">
+              <div className="w-9 h-9 rounded-md bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center font-bold text-sm tracking-wider">
+                AES
+              </div>
+              <span className="font-serif text-xl font-bold text-heading tracking-tight">
+                Automated Essay Scoring
+              </span>
+            </div>
 
-          <div>
-            <label
-              htmlFor="login-password-input"
-              className="block text-xs font-medium text-body mb-1.5"
-            >
-              Password
-            </label>
-            <div className="relative">
-              <input
-                id="login-password-input"
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                required
-                disabled={isSubmitting}
-                className="w-full bg-surface border border-base rounded-lg px-3 py-2.5 pr-10 min-h-[44px] text-body placeholder:text-tertiary focus:outline-none focus-visible:ring-2 focus-visible:ring-ink-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-tertiary hover:text-body focus:outline-none focus-visible:ring-2 focus-visible:ring-ink-500 p-1 transition-colors"
-                disabled={isSubmitting}
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
-              </button>
+            <h1 className="font-serif text-2xl md:text-3xl font-bold text-heading leading-tight mb-4">
+              Academic Assessment Platform
+            </h1>
+
+            <p className="text-sm text-muted leading-relaxed mb-6">
+              A high-precision evaluation framework utilizing fine-tuned transformer language models, benchmark ASAP prompt rubrics, and certified human-in-the-loop audit overrides.
+            </p>
+
+            <div className="space-y-3 text-xs text-body font-sans">
+              <div className="flex items-start gap-2.5">
+                <Check className="mt-0.5 w-4 h-4 text-zinc-900 dark:text-zinc-100 shrink-0" aria-hidden="true" />
+                <span>Four-tier role-based access control (Admin, Teacher, ML Engineer, Viewer)</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Check className="mt-0.5 w-4 h-4 text-zinc-900 dark:text-zinc-100 shrink-0" aria-hidden="true" />
+                <span>Multi-dimensional trait evaluation: grammar, discourse coherence, argumentation</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Check className="mt-0.5 w-4 h-4 text-zinc-900 dark:text-zinc-100 shrink-0" aria-hidden="true" />
+                <span>Human reviewer overrides with complete timestamped audit logging</span>
+              </div>
             </div>
           </div>
 
-          <button
-            id="btn-login"
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full py-2.5 min-h-[44px] bg-ink-500 text-white hover:bg-ink-600 disabled:bg-stone-300 dark:disabled:bg-stone-800 text-xs font-bold rounded-lg transition-colors flex items-center justify-center space-x-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink-500"
-          >
-            {isSubmitting ? (
-              <>
-                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                <span>Signing in</span>
-              </>
-            ) : (
-              <span>Sign in</span>
-            )}
-          </button>
-        </form>
+          <div className="mt-8 pt-6 border-t border-faint text-[11px] text-muted flex items-center justify-between">
+            <span>Fine-tuned BERT + Regression Head</span>
+            <span>ASAP Rubrics 1 through 8</span>
+          </div>
+        </div>
 
-        {/* Demo Accounts */}
-        <div className="mt-10 border-t border-base pt-6 space-y-3">
-          <div className="flex items-center gap-1.5">
-            <span className="flex-1 border-t border-base"></span>
-            <span className="text-xs font-medium text-muted uppercase tracking-wider bg-surface px-2">Demo accounts</span>
-            <span className="flex-1 border-t border-base"></span>
+        {/* Right Sign-In Form Column */}
+        <div className="lg:w-1/2 p-8 md:p-10 flex flex-col justify-center bg-surface">
+          <div className="mb-6">
+            <h2 className="font-serif text-xl font-bold text-heading">Sign In</h2>
+            <p className="text-xs text-muted mt-1">
+              Enter your credentials or choose a pre-configured role below.
+            </p>
           </div>
 
-          {DEMO_ACCOUNTS.map((acc) => (
-            <button
-              key={acc.role}
-              type="button"
-              id={`btn-demo-${acc.role.toLowerCase()}`}
-              onClick={() => handleDemoLogin(acc.email, acc.pass)}
-              disabled={isSubmitting}
-              className={`w-full p-2.5 min-h-[44px] rounded-lg border border-base text-left flex items-center justify-between transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink-500 ${acc.color}`}
+          {error && (
+            <div
+              id="login-error-banner"
+              className="p-3 mb-5 rounded-md border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-200 text-xs leading-relaxed"
             >
-              <div>
-                <div className="text-xs font-semibold text-heading">{acc.label}</div>
-                <div className="text-[11px] font-mono text-tertiary">{acc.email}</div>
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={(e) => handleLogin(e)} className="space-y-4">
+            <div>
+              <label
+                htmlFor="login-email-input"
+                className="block text-xs font-semibold text-heading mb-1"
+              >
+                Email Address
+              </label>
+              <input
+                id="login-email-input"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="name@institution.edu"
+                required
+                disabled={isSubmitting}
+                className="w-full bg-surface border border-base rounded-md px-3 py-2 text-xs md:text-sm text-heading placeholder:text-tertiary focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100 min-h-[44px]"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="login-password-input"
+                className="block text-xs font-semibold text-heading mb-1"
+              >
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  id="login-password-input"
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  required
+                  disabled={isSubmitting}
+                  className="w-full bg-surface border border-base rounded-md px-3 py-2 pr-10 text-xs md:text-sm text-heading placeholder:text-tertiary focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100 min-h-[44px]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-tertiary hover:text-heading p-1.5 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+                  disabled={isSubmitting}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
               </div>
-              <span className="text-xs font-medium text-muted">→</span>
+            </div>
+
+            <button
+              id="btn-login"
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full py-2.5 min-h-[44px] bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:bg-black dark:hover:bg-white text-xs font-bold rounded-md transition-colors flex items-center justify-center space-x-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100 disabled:opacity-40"
+            >
+              {isSubmitting ? (
+                <>
+                  <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                  <span>Signing in...</span>
+                </>
+              ) : (
+                <span>Sign In</span>
+              )}
             </button>
-          ))}
+          </form>
+
+          {/* Clean Monochrome Demo Role Accounts */}
+          <div className="mt-8 border-t border-faint pt-5 space-y-2.5">
+            <div className="text-[11px] font-semibold text-muted uppercase tracking-wider text-center mb-2">
+              Select Demo Account
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {DEMO_ACCOUNTS.map((acc) => (
+                <button
+                  key={acc.role}
+                  type="button"
+                  id={`btn-demo-${acc.role.toLowerCase()}`}
+                  onClick={() => handleDemoLogin(acc.email, acc.pass)}
+                  disabled={isSubmitting}
+                  className="p-2.5 rounded-md border border-base bg-surface-level hover:bg-zinc-100 dark:hover:bg-zinc-800 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100"
+                >
+                  <div className="text-xs font-bold text-heading truncate">{acc.label}</div>
+                  <div className="text-[10px] font-mono text-muted truncate">{acc.email}</div>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </main>

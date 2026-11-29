@@ -71,7 +71,7 @@ const statusBadge = (status: string) => {
 };
 
 const bandBadge = (band?: string | null) => {
-  if (!band) return <span className="text-tertiary font-mono text-xs">—</span>;
+  if (!band) return <span className="text-tertiary font-mono text-xs">-</span>;
   const upper = band.toUpperCase();
   if (upper.includes('HIGH')) return <Badge variant="score-high" size="sm">High</Badge>;
   if (upper.includes('MID')) return <Badge variant="score-mid" size="sm">Mid</Badge>;
@@ -461,9 +461,9 @@ export const EssayManagerPage: React.FC = () => {
                             {essay.prompt_title ?? `Prompt ${essay.prompt_id.slice(0, 8)}`}
                           </span>
                           <span className="text-[11px] text-muted font-mono">
-                            {essay.asap_set_id ? `P${essay.asap_set_id}` : '—'}
+                            {essay.asap_set_id ? `P${essay.asap_set_id}` : 'N/A'}
                             {essay.rubric_min != null && essay.rubric_max != null
-                              ? ` · ${essay.rubric_min}–${essay.rubric_max}`
+                              ? ` · ${essay.rubric_min}-${essay.rubric_max}`
                               : ''}
                           </span>
                         </div>
@@ -473,7 +473,7 @@ export const EssayManagerPage: React.FC = () => {
                         {essay.reviewer_override_score != null ? (
                           <div className="flex flex-col">
                             <span className="font-mono font-bold text-sm text-heading">{essay.reviewer_override_score.toFixed(2)}</span>
-                            <span className="text-[10px] text-muted font-mono">Automated: {essay.holistic_score?.toFixed(2) ?? '—'}</span>
+                            <span className="text-[10px] text-muted font-mono">Automated: {essay.holistic_score?.toFixed(2) ?? 'N/A'}</span>
                           </div>
                         ) : essay.holistic_score != null ? (
                           <div className="flex flex-col">
@@ -490,7 +490,7 @@ export const EssayManagerPage: React.FC = () => {
                         {new Date(essay.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                       </TableCell>
                       <TableCell className="text-xs text-body truncate max-w-[160px]">
-                        {essay.submitter_email ?? '—'}
+                        {essay.submitter_email ?? 'N/A'}
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end gap-2">
@@ -559,7 +559,7 @@ export const EssayManagerPage: React.FC = () => {
                         </h3>
                       </div>
                       {essay.rubric_min != null && essay.rubric_max != null && (
-                        <p className="text-[11px] text-muted font-mono">Rubric scale: {essay.rubric_min}–{essay.rubric_max}</p>
+                        <p className="text-[11px] text-muted font-mono">Rubric scale: {essay.rubric_min}-{essay.rubric_max}</p>
                       )}
                     </div>
 
@@ -583,7 +583,7 @@ export const EssayManagerPage: React.FC = () => {
                     <div className="flex items-center justify-between text-[11px] text-muted pt-1">
                       <div className="flex items-center gap-1.5 truncate max-w-[60%]">
                         <User className="w-3 h-3 shrink-0" />
-                        <span className="truncate">{essay.submitter_email ?? '—'}</span>
+                        <span className="truncate">{essay.submitter_email ?? 'N/A'}</span>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
                         <Calendar className="w-3 h-3" />
@@ -625,7 +625,7 @@ export const EssayManagerPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-base text-xs text-muted">
             <div className="flex items-center gap-2 flex-wrap">
               <span>
-                Showing <strong className="text-heading">{startIndex}</strong>–<strong className="text-heading">{endIndex}</strong> of{' '}
+                Showing <strong className="text-heading">{startIndex}</strong>-<strong className="text-heading">{endIndex}</strong> of{' '}
                 <strong className="text-heading">{total}</strong>
               </span>
               <span className="text-tertiary">•</span>
@@ -683,7 +683,7 @@ export const EssayManagerPage: React.FC = () => {
       {selectedIds.length > 0 && canScore && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-surface border border-primary rounded-xl px-5 py-3 shadow-lg flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold font-mono">
+            <span className="w-6 h-6 rounded-md bg-zinc-900 text-white flex items-center justify-center text-xs font-bold font-mono">
               {selectedIds.length}
             </span>
             <span className="text-xs font-semibold text-heading">

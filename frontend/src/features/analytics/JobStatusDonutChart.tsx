@@ -197,7 +197,7 @@ const JobStatusDonutChartComponent: React.FC<JobStatusDonutChartProps> = ({
               Jobs settled: <strong className="text-slate-900 dark:text-white">{settled}</strong> of{' '}
               <strong className="text-slate-900 dark:text-white">{total}</strong> &bull; Success Rate:{' '}
               <strong className="text-emerald-600 dark:text-emerald-400 font-mono">
-                {successRate !== null ? `${successRate}%` : '—'}
+                {successRate !== null ? `${successRate}%` : 'N/A'}
               </strong>
             </span>
           </div>

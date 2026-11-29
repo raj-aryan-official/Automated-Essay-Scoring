@@ -168,7 +168,7 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
                 Holistic Score
               </span>
               <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/60">
-                Scale {rubricMin.toFixed(0)} – {rubricMax.toFixed(0)} pts
+                Scale {rubricMin.toFixed(0)} - {rubricMax.toFixed(0)} pts
               </span>
             </div>
 
@@ -203,7 +203,7 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
             <div className="flex items-center gap-2">
               <span
                 id="rubric-band-badge"
-                className={`inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold border ${activeBand.badgeClass}`}
+                className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold border ${activeBand.badgeClass}`}
               >
                 <CheckCircle2 className="w-3.5 h-3.5 mr-1.5" />
                 {rubricBand || activeBand.label}
@@ -252,7 +252,7 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
             {/* Confidence Badge */}
             <div
               id="confidence-badge"
-              className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold border whitespace-nowrap ${confidenceColor}`}
+              className={`inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border whitespace-nowrap ${confidenceColor}`}
             >
               <span className={`w-2 h-2 rounded-full ${dotColor}`} />
               <span className="font-mono font-bold">{(confidence * 100).toFixed(1)}%</span>
@@ -328,7 +328,7 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
 
                   <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[10px] sm:text-[11px] pt-0.5">
                     <span className="font-mono text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                      {band.min.toFixed(1)} – {band.max.toFixed(1)} pts
+                      {band.min.toFixed(1)} - {band.max.toFixed(1)} pts
                     </span>
                     <span className={`text-[10px] font-semibold whitespace-nowrap ${isCurrent ? 'text-slate-700 dark:text-white/80' : 'text-slate-500 dark:text-slate-400'}`}>
                       {band.descriptor}
@@ -370,7 +370,7 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
       )}
 
       {/* ===================================================================
-          ROW 4: "Low confidence — recommend human review" Warning Banner
+          ROW 4: "Low confidence - recommend human review" Warning Banner
           =================================================================== */}
       {isBelowThreshold && (
         <div
@@ -381,8 +381,8 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
           <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <div className="flex-1 space-y-1">
             <div className="font-bold text-amber-800 dark:text-amber-300 text-sm flex items-center gap-2">
-              <span>Low confidence — recommend human review</span>
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40">
+              <span>Low confidence - recommend human review</span>
+              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40">
                 {(confidence * 100).toFixed(1)}% &lt; {(confidenceThreshold * 100).toFixed(0)}%
               </span>
             </div>

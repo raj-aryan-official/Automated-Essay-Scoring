@@ -79,8 +79,8 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
           <div className="font-bold text-slate-900 dark:text-white flex items-center justify-between border-b border-slate-200 dark:border-slate-700/60 pb-1.5">
             <span className="font-mono">Training Step {label}</span>
             {isBest && (
-              <span className="flex items-center gap-1 bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/40 px-1.5 py-0.5 rounded text-[10px] font-semibold">
-                <Trophy className="w-3 h-3 text-purple-600 dark:text-purple-400" /> Best Epoch
+              <span className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-700 px-1.5 py-0.5 rounded text-[10px] font-semibold">
+                <Trophy className="w-3 h-3 text-zinc-900 dark:text-zinc-100" /> Best Epoch
               </span>
             )}
           </div>
@@ -98,10 +98,10 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
 
             <div className="flex justify-between items-center">
               <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                <span className="w-2.5 h-2.5 rounded-full bg-purple-500 dark:bg-purple-400 inline-block" />
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-800 dark:bg-zinc-200 inline-block" />
                 <span className="text-slate-500 dark:text-slate-400">Val Loss:</span>
               </span>
-              <span className="font-mono font-bold text-purple-600 dark:text-purple-400">
+              <span className="font-mono font-bold text-zinc-900 dark:text-zinc-100">
                 {val.toFixed(4)}
               </span>
             </div>
@@ -124,11 +124,11 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
       <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
         <div>
           <CardTitle className="text-base flex items-center gap-2">
-            <Activity className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-            <span>Loss Curves & Generalization Convergence — Prompt {selectedPrompt}</span>
+            <Activity className="w-4 h-4 text-zinc-900 dark:text-zinc-100" />
+            <span>Loss Curves & Generalization Convergence - Prompt {selectedPrompt}</span>
           </CardTitle>
           <CardDescription>
-            BERT encoder with regression head — training and validation loss per step for Prompt {selectedPrompt}.
+            BERT encoder with regression head - training and validation loss per step for Prompt {selectedPrompt}.
           </CardDescription>
         </div>
 
@@ -138,7 +138,7 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
             onClick={() => setViewMode('chart')}
             className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] text-xs font-medium rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
               viewMode === 'chart'
-                ? 'bg-white dark:bg-slate-800 text-purple-600 dark:text-purple-400 shadow-sm font-semibold'
+                ? 'bg-white dark:bg-slate-800 text-zinc-900 dark:text-zinc-100 shadow-sm font-semibold'
                 : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
             }`}
             title="Switch to Line Chart"
@@ -151,7 +151,7 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
             onClick={() => setViewMode('table')}
             className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] text-xs font-medium rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
               viewMode === 'table'
-                ? 'bg-white dark:bg-slate-800 text-purple-600 dark:text-purple-400 shadow-sm font-semibold'
+                ? 'bg-white dark:bg-slate-800 text-zinc-900 dark:text-zinc-100 shadow-sm font-semibold'
                 : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
             }`}
             title="Switch to Accessible Table View"
@@ -184,7 +184,7 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
                 onClick={() => handleSelectPrompt(pid)}
                 className={`px-3 py-2 min-h-[44px] text-xs font-mono font-bold rounded-lg border transition-all flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
                   selectedPrompt === pid
-                    ? 'bg-purple-50 dark:bg-purple-600/20 text-purple-700 dark:text-purple-300 border-purple-300 dark:border-purple-500 shadow-sm'
+                    ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border-zinc-400 dark:border-zinc-600 shadow-sm'
                     : 'bg-white dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
@@ -199,19 +199,19 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
           <div>
             <div className="text-slate-500 dark:text-slate-400 text-[11px]">Best Checkpoint</div>
             <div className="font-mono font-bold text-slate-900 dark:text-white flex items-center gap-1">
-              Step {bestPoint?.step ?? '—'}
+              Step {bestPoint?.step ?? '-'}
             </div>
           </div>
           <div>
             <div className="text-slate-500 dark:text-slate-400 text-[11px]">Best Val Loss</div>
-            <div className="font-mono font-bold text-purple-600 dark:text-purple-400">
-              {bestPoint?.val_loss?.toFixed(4) ?? '—'}
+            <div className="font-mono font-bold text-zinc-900 dark:text-zinc-100">
+              {bestPoint?.val_loss?.toFixed(4) ?? '-'}
             </div>
           </div>
           <div>
             <div className="text-slate-500 dark:text-slate-400 text-[11px]">Final Train Loss</div>
             <div className="font-mono font-bold text-sky-600 dark:text-sky-400">
-              {latestPoint?.train_loss?.toFixed(4) ?? '—'}
+              {latestPoint?.train_loss?.toFixed(4) ?? '-'}
             </div>
           </div>
           <div>
@@ -320,13 +320,13 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
                     <tr
                       key={row.step}
                       className={`hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors ${
-                        isBest ? 'bg-purple-50/50 dark:bg-purple-950/20' : ''
+                        isBest ? 'bg-zinc-100/60 dark:bg-zinc-800/40' : ''
                       }`}
                     >
                       <td className="py-2.5 px-3 font-medium text-slate-900 dark:text-white flex items-center gap-1.5">
                         <span>{row.step}</span>
                         {isBest && (
-                          <Badge variant="outline" className="text-[10px] bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border-purple-300 dark:border-purple-500/30">
+                          <Badge variant="outline" className="text-[10px] bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border-zinc-300 dark:border-zinc-700">
                             Best
                           </Badge>
                         )}
@@ -334,7 +334,7 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
                       <td className="py-2.5 px-3 text-right text-sky-600 dark:text-sky-400 font-semibold">
                         {train.toFixed(4)}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-purple-600 dark:text-purple-400 font-bold">
+                      <td className="py-2.5 px-3 text-right text-zinc-900 dark:text-zinc-100 font-bold">
                         {val.toFixed(4)}
                       </td>
                       <td className="py-2.5 px-3 text-right text-slate-700 dark:text-slate-300">
@@ -369,7 +369,7 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
               <span>Train Loss (Cross-Entropy)</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block" />
+              <span className="w-2.5 h-2.5 rounded-full bg-zinc-800 dark:bg-zinc-200 inline-block" />
               <span>Validation Loss</span>
             </span>
           </div>

@@ -113,17 +113,17 @@ export const DashboardPage: React.FC = () => {
   const averageScore =
     summary?.average_score !== null && summary?.average_score !== undefined
       ? summary.average_score.toFixed(2)
-      : '—';
+      : 'N/A';
   const averageConfidence =
     summary?.average_confidence !== null && summary?.average_confidence !== undefined
       ? `${(summary.average_confidence * 100).toFixed(1)}%`
-      : '—';
+      : 'N/A';
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-page-enter">
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 rounded-full border border-base px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted">
+          <div className="inline-flex items-center gap-2 rounded-md border border-base px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted">
             {roleLabel}
           </div>
           <h1 className="font-serif text-2xl md:text-3xl font-semibold text-heading tracking-tight">
@@ -290,7 +290,7 @@ export const DashboardPage: React.FC = () => {
                             <td className="py-3 px-2 sm:px-4 font-mono text-body whitespace-nowrap">
                               {score !== null && score !== undefined
                                 ? `${score.toFixed(1)}${essay.rubric_max ? ` / ${essay.rubric_max}` : ''}`
-                                : '—'}
+                                : 'N/A'}
                             </td>
                             <td className="py-3 px-2 sm:px-4 text-muted text-[11px] hidden md:table-cell whitespace-nowrap">
                               {new Date(essay.created_at).toLocaleDateString()}

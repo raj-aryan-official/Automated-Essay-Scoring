@@ -12,22 +12,22 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_STYLES: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary:
-    'bg-ink-500 text-white hover:bg-ink-600 active:bg-ink-700 border border-transparent focus-visible:ring-ink-500 shadow-sm',
+    'bg-zinc-900 text-white hover:bg-black dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white border border-transparent focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100 shadow-sm',
   secondary:
-    'bg-stone-100 dark:bg-stone-800 text-stone-900 dark:text-stone-100 hover:bg-stone-200 dark:hover:bg-stone-700 border border-stone-300 dark:border-stone-600 focus-visible:ring-stone-500 shadow-sm',
+    'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-300 dark:border-zinc-700 focus-visible:ring-zinc-500 shadow-sm',
   outline:
-    'bg-transparent text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-700 hover:bg-stone-200 dark:hover:bg-stone-800 focus-visible:ring-ink-500',
+    'bg-transparent text-zinc-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100',
   ghost:
-    'bg-transparent text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-800/50 hover:text-stone-900 dark:hover:text-stone-100 border border-transparent focus-visible:ring-ink-500',
+    'bg-transparent text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 hover:text-zinc-950 dark:hover:text-white border border-transparent focus-visible:ring-zinc-900',
   danger:
-    'bg-rose-500 text-white hover:bg-rose-600 active:bg-rose-700 border border-transparent focus-visible:ring-rose-500 shadow-sm',
+    'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 border border-transparent focus-visible:ring-rose-600 shadow-sm',
 };
 
 const SIZE_STYLES: Record<NonNullable<ButtonProps['size']>, string> = {
   xs: 'text-xs px-2.5 py-1.5 rounded-md gap-1.5 font-medium',
   sm: 'text-xs px-3 py-2 rounded-md gap-1.5 font-medium',
-  md: 'text-sm px-4 py-2.5 rounded-lg gap-2 font-medium',
-  lg: 'text-base px-5 py-3 rounded-lg gap-2.5 font-semibold',
+  md: 'text-sm px-4 py-2.5 rounded-md gap-2 font-medium',
+  lg: 'text-base px-5 py-3 rounded-md gap-2.5 font-semibold',
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -55,9 +55,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={type}
         disabled={isDisabled}
         aria-busy={isLoading}
-        className={`inline-flex items-center justify-center transition-colors duration-150 ease-out select-none active:scale-[0.97] motion-reduce:active:scale-100
-          focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-stone-950
-          disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none
+        className={`inline-flex items-center justify-center transition-colors duration-150 ease-out select-none active:scale-[0.98] motion-reduce:active:scale-100
+          focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950
+          disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none
           ${VARIANT_STYLES[variant]}
           ${SIZE_STYLES[size]}
           ${className}`}
@@ -65,7 +65,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {isLoading ? (
           <>
-            <Spinner size={size === 'lg' ? 'md' : 'sm'} variant="white" />
+            <Spinner size={size === 'lg' ? 'md' : 'sm'} variant={variant === 'primary' || variant === 'danger' ? 'white' : 'muted'} />
             {loadingText ? <span>{loadingText}</span> : children}
           </>
         ) : (

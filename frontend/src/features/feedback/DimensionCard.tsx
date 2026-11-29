@@ -248,7 +248,7 @@ const DimensionCardComponent: React.FC<DimensionCardProps> = ({
                 </h4>
                 <ContextHelp topic={dimKey} position="bottom" />
                 <span
-                  className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${severityBadge.badgeClass}`}
+                  className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border ${severityBadge.badgeClass}`}
                 >
                   {severityBadge.label}
                 </span>
@@ -364,7 +364,7 @@ const DimensionCardComponent: React.FC<DimensionCardProps> = ({
                           </span>
                         </div>
                         <span
-                          className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${item.chipClass}`}
+                          className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${item.chipClass}`}
                         >
                           {item.chipLabel}
                         </span>

@@ -165,7 +165,7 @@ const AnnotatedEssayReaderComponent: React.FC<AnnotatedEssayReaderProps> = ({
                 <IconComp className="w-3.5 h-3.5 text-primary-500 dark:text-primary-400" />
                 <span>{dimTitle}</span>
               </div>
-              <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-full border ${chipBg}`}>
+              <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-md border ${chipBg}`}>
                 {span.severity || 'Observation'}
               </span>
             </div>

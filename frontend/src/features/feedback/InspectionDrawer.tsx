@@ -122,7 +122,7 @@ export const InspectionDrawer: React.FC<InspectionDrawerProps> = ({
             <h2 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider whitespace-nowrap">
               Dimension Inspector
             </h2>
-            <span className="text-[10px] font-mono font-medium px-2 py-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full text-slate-700 dark:text-slate-300 whitespace-nowrap">
+            <span className="text-[10px] font-mono font-medium px-2 py-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md text-slate-700 dark:text-slate-300 whitespace-nowrap">
               {activeCount} of 3 Active
             </span>
           </div>

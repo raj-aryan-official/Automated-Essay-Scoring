@@ -176,7 +176,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
           =================================================================== */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800/80 pb-3">
         <div className="flex items-center space-x-2">
-          <div className="p-1.5 rounded-lg bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400">
+          <div className="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100">
             <ShieldCheck className="w-4 h-4" />
           </div>
           <div>
@@ -184,7 +184,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
               Reviewer Override Panel
             </h3>
             <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
-              Rubric Range: {rubricMin.toFixed(1)} – {rubricMax.toFixed(1)}
+              Rubric Range: {rubricMin.toFixed(1)} - {rubricMax.toFixed(1)}
             </p>
           </div>
         </div>
@@ -219,15 +219,15 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
               =================================================================== */}
           {hasExistingOverride && !isEditing ? (
             <div id="override-finalized-card" className="space-y-4">
-              <div className="p-4 bg-purple-50/70 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-500/30 rounded-xl space-y-3.5">
-                <div className="flex items-center justify-between border-b border-purple-200 dark:border-purple-500/20 pb-2">
+              <div className="p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 rounded-xl space-y-3.5">
+                <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-purple-800 dark:text-purple-300">
+                    <ShieldCheck className="w-4 h-4 text-zinc-900 dark:text-zinc-100" />
+                    <span className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
                       Audit Trail Timeline
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-500/20 border border-purple-200 dark:border-purple-500/40 text-purple-800 dark:text-purple-300 font-bold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-bold">
                     FINALIZED
                   </span>
                 </div>
@@ -256,11 +256,11 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
 
                   {/* Event 2: Human Educator Override */}
                   <div className="relative text-xs space-y-1.5">
-                    <div className="absolute -left-6 top-0.5 w-4 h-4 rounded-full bg-purple-600 border-2 border-white flex items-center justify-center">
+                    <div className="absolute -left-6 top-0.5 w-4 h-4 rounded-full bg-zinc-900 dark:bg-zinc-100 border-2 border-white dark:border-zinc-900 flex items-center justify-center">
                       <UserCheck className="w-2.5 h-2.5 text-white" />
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-purple-800 dark:text-purple-300">
+                      <span className="font-bold text-zinc-900 dark:text-zinc-100">
                         {user?.email || 'Teacher (Reviewer)'}
                       </span>
                       <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1">
@@ -280,7 +280,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
                       <span className="text-slate-900 dark:text-white font-mono font-bold text-sm">
                         {scoreData.reviewerOverrideScore?.toFixed(2)}
                       </span>
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 font-semibold border border-purple-200 dark:border-purple-500/30">
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 font-semibold border border-zinc-300 dark:border-zinc-700">
                         {deltaFormatted}
                       </span>
                     </div>
@@ -298,7 +298,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
                   type="button"
                   id="btn-edit-override"
                   onClick={() => setIsEditing(true)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-purple-700 dark:text-purple-300 hover:text-purple-800 dark:hover:text-purple-200 text-xs font-semibold border border-slate-300 dark:border-slate-700 transition flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white text-xs font-semibold border border-slate-300 dark:border-slate-700 transition flex items-center gap-1.5"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Modify Override</span>
@@ -323,7 +323,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
                       / {rubricMax.toFixed(0)}
                     </span>
                   </div>
-                  <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                  <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
                     {scoreData.rubricBand}
                   </span>
                 </div>
@@ -352,17 +352,17 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
                 </div>
 
                 {/* Override Score */}
-                <div className="col-span-5 text-center p-2 rounded-lg bg-purple-50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-500/40">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 mb-0.5">
+                <div className="col-span-5 text-center p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-0.5">
                     Adjusted Override
                   </div>
-                  <div className="text-lg font-black font-mono text-purple-900 dark:text-purple-200">
+                  <div className="text-lg font-black font-mono text-zinc-900 dark:text-zinc-100">
                     {overrideScoreNum.toFixed(2)}
-                    <span className="text-xs font-normal text-purple-600/70 dark:text-purple-400/60 ml-1">
+                    <span className="text-xs font-normal text-zinc-500 dark:text-zinc-400 ml-1">
                       / {rubricMax.toFixed(0)}
                     </span>
                   </div>
-                  <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-500/30">
+                  <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-700">
                     Human Calibrated
                   </span>
                 </div>
@@ -377,7 +377,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
                   >
                     <span>Override Score</span>
                     <span className="text-[10px] font-normal text-slate-400 dark:text-slate-500">
-                      ({rubricMin} – {rubricMax})
+                      ({rubricMin} - {rubricMax})
                     </span>
                   </label>
 
@@ -410,7 +410,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
                         }
                       }}
                       disabled={isSubmitting}
-                      className="w-16 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-2 py-1 text-center font-mono text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-purple-500"
+                      className="w-16 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-2 py-1 text-center font-mono text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100"
                     />
 
                     <button
@@ -451,7 +451,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
 
                   {/* Character Counter */}
                   <span
-                    className={`text-[10px] font-mono px-2 py-0.5 rounded-full border transition-colors ${
+                    className={`text-[10px] font-mono px-2 py-0.5 rounded-md border transition-colors ${
                       isReasonValid
                         ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300 font-semibold'
                         : 'bg-amber-50 dark:bg-amber-500/10 border-amber-300 dark:border-amber-500/30 text-amber-800 dark:text-amber-300'
@@ -471,7 +471,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
                   }}
                   placeholder="Explain why the automated score was adjusted (required for pedagogical auditing)..."
                   disabled={isSubmitting}
-                  className="w-full bg-white dark:bg-slate-950/80 border border-slate-300 dark:border-slate-700 rounded-lg p-2.5 text-xs text-slate-900 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-purple-500 focus:border-purple-500 transition leading-relaxed"
+                  className="w-full bg-white dark:bg-slate-950/80 border border-slate-300 dark:border-slate-700 rounded-lg p-2.5 text-xs text-slate-900 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100 focus:border-zinc-900 dark:focus:border-zinc-100 transition leading-relaxed"
                 />
 
                 {/* Quick-Select Reason Chips */}
@@ -485,7 +485,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
                         key={chip}
                         type="button"
                         onClick={() => handleSelectChip(chip)}
-                        className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white border border-slate-300 dark:border-slate-700/80 transition-colors"
+                        className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white border border-slate-300 dark:border-slate-700/80 transition-colors"
                       >
                         + {chip}
                       </button>
@@ -510,7 +510,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
                   id="btn-submit-override"
                   type="submit"
                   disabled={isSubmitting || !isReasonValid}
-                  className="ml-auto px-4 py-2 bg-purple-600 hover:bg-purple-500 disabled:bg-slate-200 disabled:text-slate-400 dark:disabled:bg-slate-800 dark:disabled:text-slate-500 text-white text-xs font-semibold rounded-lg shadow-md transition flex items-center gap-1.5"
+                  className="ml-auto px-4 py-2 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:bg-black dark:hover:bg-white disabled:opacity-40 text-xs font-semibold rounded-md shadow-sm transition flex items-center gap-1.5"
                 >
                   <ClipboardCheck className="w-3.5 h-3.5" />
                   <span>Review &amp; Submit Override</span>
@@ -544,7 +544,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
               type="button"
               onClick={executeSubmit}
               disabled={isSubmitting}
-              className="px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white text-xs font-bold transition flex items-center gap-2 shadow-lg"
+              className="px-4 py-1.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:bg-black dark:hover:bg-white disabled:opacity-40 text-xs font-bold transition flex items-center gap-2 shadow-sm"
             >
               {isSubmitting ? (
                 <>
@@ -566,7 +566,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
           <div className="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2.5">
             <div className="flex items-center justify-between text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 pb-2">
               <span className="font-semibold">Target Essay:</span>
-              <span className="font-mono text-purple-600 dark:text-purple-300 font-bold">
+              <span className="font-mono text-zinc-900 dark:text-zinc-100 font-bold">
                 #essay-{essayId.slice(0, 8)}
               </span>
             </div>
@@ -594,9 +594,9 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
                 </span>
               </div>
 
-              <div className="p-2 rounded bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-500/30">
-                <span className="text-[10px] text-purple-700 dark:text-purple-300 block mb-0.5">New Score</span>
-                <span className="font-mono text-sm font-bold text-purple-900 dark:text-purple-200">
+              <div className="p-2 rounded bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700">
+                <span className="text-[10px] text-zinc-700 dark:text-zinc-300 block mb-0.5">New Score</span>
+                <span className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">
                   {overrideScoreNum.toFixed(2)}
                 </span>
               </div>

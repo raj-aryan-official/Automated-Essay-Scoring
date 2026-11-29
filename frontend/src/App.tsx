@@ -16,6 +16,7 @@ const EssayManagerPage = React.lazy(() => import('./pages/EssayManagerPage').the
 const EssayDetailPage = React.lazy(() => import('./pages/EssayDetailPage').then(m => ({ default: m.EssayDetailPage })));
 const InferenceJobsPage = React.lazy(() => import('./pages/InferenceJobsPage').then(m => ({ default: m.InferenceJobsPage })));
 const ModelEvaluationPage = React.lazy(() => import('./pages/ModelEvaluationPage').then(m => ({ default: m.ModelEvaluationPage })));
+const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 
 /**
  * RouteLoadingFallback provides an accessible, non-jarring skeleton state
@@ -29,17 +30,17 @@ const RouteLoadingFallback: React.FC = () => (
   >
     <div className="flex items-center justify-between">
       <div className="space-y-2">
-        <div className="h-8 w-64 bg-slate-200 dark:bg-slate-800 rounded-lg" />
-        <div className="h-4 w-96 bg-slate-100 dark:bg-slate-800/60 rounded" />
+        <div className="h-8 w-64 bg-zinc-200 dark:bg-zinc-800 rounded" />
+        <div className="h-4 w-96 bg-zinc-100 dark:bg-zinc-800/60 rounded" />
       </div>
-      <div className="h-10 w-32 bg-slate-200 dark:bg-slate-800 rounded-xl" />
+      <div className="h-10 w-32 bg-zinc-200 dark:bg-zinc-800 rounded" />
     </div>
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div className="h-32 bg-slate-200 dark:bg-slate-800 rounded-2xl" />
-      <div className="h-32 bg-slate-200 dark:bg-slate-800 rounded-2xl" />
-      <div className="h-32 bg-slate-200 dark:bg-slate-800 rounded-2xl" />
+      <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
+      <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
+      <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
     </div>
-    <div className="h-96 bg-slate-200 dark:bg-slate-800 rounded-2xl" />
+    <div className="h-96 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
     <span className="sr-only">Loading application view...</span>
   </div>
 );
@@ -53,93 +54,94 @@ export const App: React.FC = () => {
             <ErrorBoundary>
               <BrowserRouter>
                 <Suspense fallback={<RouteLoadingFallback />}>
-                    <Routes>
-                      {/* Public Authentication Route */}
-                      <Route path="/login" element={<LoginPage />} />
+                  <Routes>
+                    {/* Public Authentication Route */}
+                    <Route path="/login" element={<LoginPage />} />
 
-                      {/* Authenticated Application Shell Routes */}
-                      <Route
-                        path="/*"
-                        element={
-                          <AppShell>
-                            <Suspense fallback={<RouteLoadingFallback />}>
-                              <Routes>
-                                {/* Role-aware landing: every authenticated role starts at the dashboard */}
-                                <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                    {/* Authenticated Application Shell Routes */}
+                    <Route
+                      path="/*"
+                      element={
+                        <AppShell>
+                          <Suspense fallback={<RouteLoadingFallback />}>
+                            <Routes>
+                              {/* Role-aware landing */}
+                              <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
-                                {/* Central Dashboard Hub */}
-                                <Route
-                                  path="/dashboard"
-                                  element={
-                                    <ProtectedRoute allowedRoles={['VIEWER', 'TEACHER', 'ML_ENGINEER', 'ADMIN']}>
-                                      <DashboardPage />
-                                    </ProtectedRoute>
-                                  }
-                                />
+                              {/* Central Dashboard */}
+                              <Route
+                                path="/dashboard"
+                                element={
+                                  <ProtectedRoute allowedRoles={['VIEWER', 'TEACHER', 'ML_ENGINEER', 'ADMIN']}>
+                                    <DashboardPage />
+                                  </ProtectedRoute>
+                                }
+                              />
 
-                                {/* Essay Submission Explicit Route */}
-                                <Route
-                                  path="/submit"
-                                  element={
-                                    <ProtectedRoute allowedRoles={['TEACHER', 'ADMIN']}>
-                                      <SubmissionPage />
-                                    </ProtectedRoute>
-                                  }
-                                />
+                              {/* Essay Submission */}
+                              <Route
+                                path="/submit"
+                                element={
+                                  <ProtectedRoute allowedRoles={['TEACHER', 'ADMIN']}>
+                                    <SubmissionPage />
+                                  </ProtectedRoute>
+                                }
+                              />
 
-                                {/* Essay Explorer & Management */}
-                                <Route
-                                  path="/essays"
-                                  element={
-                                    <ProtectedRoute allowedRoles={['VIEWER', 'TEACHER', 'ML_ENGINEER', 'ADMIN']}>
-                                      <EssayManagerPage />
-                                    </ProtectedRoute>
-                                  }
-                                />
+                              {/* Essay Explorer & Management */}
+                              <Route
+                                path="/essays"
+                                element={
+                                  <ProtectedRoute allowedRoles={['VIEWER', 'TEACHER', 'ML_ENGINEER', 'ADMIN']}>
+                                    <EssayManagerPage />
+                                  </ProtectedRoute>
+                                }
+                              />
 
-                                {/* Essay Detail / Score Workspace */}
-                                <Route
-                                  path="/essays/:id"
-                                  element={
-                                    <ProtectedRoute allowedRoles={['VIEWER', 'TEACHER', 'ML_ENGINEER', 'ADMIN']}>
-                                      <EssayDetailPage />
-                                    </ProtectedRoute>
-                                  }
-                                />
+                              {/* Essay Detail / Score Workspace */}
+                              <Route
+                                path="/essays/:id"
+                                element={
+                                  <ProtectedRoute allowedRoles={['VIEWER', 'TEACHER', 'ML_ENGINEER', 'ADMIN']}>
+                                    <EssayDetailPage />
+                                  </ProtectedRoute>
+                                }
+                              />
 
-                                {/* Inference Jobs Telemetry — ML_ENGINEER / ADMIN only (PRD §4.1 worker logs) */}
-                                <Route
-                                  path="/jobs"
-                                  element={
-                                    <ProtectedRoute allowedRoles={['ML_ENGINEER', 'ADMIN']}>
-                                      <InferenceJobsPage />
-                                    </ProtectedRoute>
-                                  }
-                                />
+                              {/* Inference Jobs Telemetry */}
+                              <Route
+                                path="/jobs"
+                                element={
+                                  <ProtectedRoute allowedRoles={['ML_ENGINEER', 'ADMIN']}>
+                                    <InferenceJobsPage />
+                                  </ProtectedRoute>
+                                }
+                              />
 
-                                {/* Model Evaluation & QWK Diagnostics — ML_ENGINEER / ADMIN only (PRD §11.1) */}
-                                <Route
-                                  path="/evaluation"
-                                  element={
-                                    <ProtectedRoute allowedRoles={['ML_ENGINEER', 'ADMIN']}>
-                                      <ModelEvaluationPage />
-                                    </ProtectedRoute>
-                                  }
-                                />
+                              {/* Model Evaluation & Diagnostics */}
+                              <Route
+                                path="/evaluation"
+                                element={
+                                  <ProtectedRoute allowedRoles={['ML_ENGINEER', 'ADMIN']}>
+                                    <ModelEvaluationPage />
+                                  </ProtectedRoute>
+                                }
+                              />
 
-                                {/* Fallback */}
-                                <Route path="*" element={<Navigate to="/dashboard" replace />} />
-                              </Routes>
-                            </Suspense>
-                          </AppShell>
-                        }
-                      />
-                    </Routes>
-                  </Suspense>
-                </BrowserRouter>
-              </ErrorBoundary>
-            </ToastProvider>
-          </A11yAnnouncerProvider>
+                              {/* Dedicated Custom 404 Route */}
+                              <Route path="/404" element={<NotFoundPage />} />
+                              <Route path="*" element={<NotFoundPage />} />
+                            </Routes>
+                          </Suspense>
+                        </AppShell>
+                      }
+                    />
+                  </Routes>
+                </Suspense>
+              </BrowserRouter>
+            </ErrorBoundary>
+          </ToastProvider>
+        </A11yAnnouncerProvider>
       </AuthProvider>
     </ThemeProvider>
   );
