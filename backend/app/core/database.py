@@ -46,9 +46,18 @@ def _create_sync_engine():
 # WHY: Creates all declared tables on initial startup to ensure relational schemas are ready before handling requests
 def init_db(target_engine=None):
     """Initialize all database tables from declared ORM entities."""
+    from sqlalchemy import text
     from app.models.entities import Base as ModelsBase
 
     eng = target_engine or engine
+    if not str(eng.url).startswith("sqlite"):
+        try:
+            with eng.connect() as conn:
+                conn.execute(text('CREATE EXTENSION IF NOT EXISTS "uuid-ossp";'))
+                conn.commit()
+        except Exception as ext_err:
+            logger.warning(f"Could not initialize uuid-ossp extension: {ext_err}")
+
     ModelsBase.metadata.create_all(bind=eng)
     logger.info("Database schema verified / initialized successfully.")
 
@@ -62,7 +71,7 @@ def _create_async_engine():
         engine_kwargs["connect_args"] = {"check_same_thread": False}
     else:
         engine_kwargs.update({"pool_size": 10, "max_overflow": 20})
-        if "render.com" in async_url and "ssl=" not in async_url:
+        if "render.com" in async_url:
             engine_kwargs["connect_args"] = {"ssl": "require"}
 
     try:

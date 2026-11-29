@@ -139,9 +139,14 @@ class Settings(BaseSettings):
                 "@dpg-dc3i1nsipgvc738njchg-a.singapore-postgres.render.com"
             )
 
-        # asyncpg requires 'ssl=' instead of 'sslmode='
-        if "sslmode=" in normalized_async:
-            normalized_async = normalized_async.replace("sslmode=", "ssl=")
+        # Strip ssl/sslmode from asyncpg URL because asyncpg receives ssl via connect_args
+        if "?" in normalized_async:
+            base_url, query_str = normalized_async.split("?", 1)
+            query_params = [
+                p for p in query_str.split("&")
+                if not (p.startswith("ssl=") or p.startswith("sslmode="))
+            ]
+            normalized_async = base_url + ("?" + "&".join(query_params) if query_params else "")
         data["DATABASE_URL"] = normalized_async
 
         if raw_sync_url == "sqlite:///./local_dev.db":
