@@ -4,48 +4,30 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 import bcrypt
-
-# Fix passlib 1.7.4 compatibility with bcrypt >= 4.0.0 (Win ARM64 / modern wheels)
-if not hasattr(bcrypt, "__about__"):
-
-    class _About:
-        __version__ = getattr(bcrypt, "__version__", "5.0.0")
-
-    setattr(bcrypt, "__about__", _About())
-
-_orig_hashpw = bcrypt.hashpw
-
-
-# WHY: Bcrypt algorithms have a hard 72-byte input limit; we truncate oversized inputs to prevent DoS attacks and compatibility crashes
-def _safe_hashpw(password, salt):
-    if isinstance(password, (bytes, bytearray)) and len(password) > 72:
-        password = password[:72]
-    elif isinstance(password, str) and len(password.encode("utf-8")) > 72:
-        password = password.encode("utf-8")[:72]
-    return _orig_hashpw(password, salt)
-
-
-bcrypt.hashpw = _safe_hashpw
-
+from datetime import datetime, timedelta, timezone
+from typing import Any
 from jose import jwt
-from passlib.context import CryptContext
 
 from app.core.config import settings
-
-# WHY: We use bcrypt via passlib for adaptive, salted, slow-by-design password hashing resistant to rainbow table and brute-force attacks
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
 # WHY: Performs constant-time comparison of plaintext input against the stored salted bcrypt hash
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """Verify a raw password against its stored hash."""
-    return pwd_context.verify(plain_password, hashed_password)
+    try:
+        pwd_bytes = plain_password.encode("utf-8")[:72]
+        hash_bytes = hashed_password.encode("utf-8")
+        return bcrypt.checkpw(pwd_bytes, hash_bytes)
+    except Exception:
+        return False
 
 
 # WHY: Automatically generates a cryptographic salt and hashes user passwords before persisting to PostgreSQL
 def get_password_hash(password: str) -> str:
     """Generate a bcrypt hash of a plain password."""
-    return pwd_context.hash(password)
+    pwd_bytes = password.encode("utf-8")[:72]
+    salt = bcrypt.gensalt()
+    return bcrypt.hashpw(pwd_bytes, salt).decode("utf-8")
 
 
 # WHY: Issues a cryptographically signed JWT containing user ID (sub) and role tier for stateless REST authorization

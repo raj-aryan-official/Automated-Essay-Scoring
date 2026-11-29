@@ -31,9 +31,13 @@ async def lifespan(app: FastAPI):
             from app.scripts.seed_prompts import seed_prompts
             from app.scripts.seed_users import seed_users
 
+            logger.info("Verifying database schema...")
             init_db()
+            logger.info("Seeding prompts...")
             seed_prompts()
+            logger.info("Seeding users...")
             seed_users()
+            logger.info("All startup database initialization completed successfully.")
         except Exception as exc:
             logger.warning("Startup seeding skipped: %s", exc)
 
@@ -52,6 +56,7 @@ async def lifespan(app: FastAPI):
                 logger.info("Embedded scoring worker daemon thread started successfully.")
             except Exception as w_exc:
                 logger.warning("Could not start embedded worker thread: %s", w_exc)
+    logger.info("FastAPI application startup ready, serving requests.")
     yield
 
 
