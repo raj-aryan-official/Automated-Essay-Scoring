@@ -41,41 +41,55 @@ DEFAULT_ASAP_RUBRICS: dict[str, dict[str, float]] = {
     "8": {"min_score": 0.0, "max_score": 60.0},
 }
 
-# Optional torch / transformers support with graceful runtime fallback
-try:
-    import torch
-    import torch.nn as nn
+LOW_MEMORY_MODE = os.getenv("LOW_MEMORY_MODE", "false").lower() in ("1", "true", "yes")
 
-    TORCH_AVAILABLE = True
-    _ModuleBase = nn.Module
-except ImportError:
+# Optional torch / transformers support with graceful runtime fallback
+if not LOW_MEMORY_MODE:
+    try:
+        import torch
+        import torch.nn as nn
+
+        TORCH_AVAILABLE = True
+        _ModuleBase = nn.Module
+    except ImportError:
+        torch = None  # type: ignore
+        nn = None  # type: ignore
+        TORCH_AVAILABLE = False
+        _ModuleBase = object  # type: ignore
+
+    try:
+        from transformers import AutoConfig, AutoModel, AutoTokenizer  # type: ignore
+
+        TRANSFORMERS_AVAILABLE = True
+    except ImportError:
+        AutoConfig = None  # type: ignore
+        AutoModel = None  # type: ignore
+        AutoTokenizer = None  # type: ignore
+        TRANSFORMERS_AVAILABLE = False
+
+    try:
+        import onnxruntime as ort
+
+        ORT_AVAILABLE = True
+    except ImportError:
+        ort = None  # type: ignore
+        ORT_AVAILABLE = False
+else:
     torch = None  # type: ignore
     nn = None  # type: ignore
     TORCH_AVAILABLE = False
     _ModuleBase = object  # type: ignore
-
-try:
-    from transformers import AutoConfig, AutoModel, AutoTokenizer  # type: ignore
-
-    TRANSFORMERS_AVAILABLE = True
-except ImportError:
     AutoConfig = None  # type: ignore
     AutoModel = None  # type: ignore
     AutoTokenizer = None  # type: ignore
     TRANSFORMERS_AVAILABLE = False
+    ort = None  # type: ignore
+    ORT_AVAILABLE = False
 
 try:
     import numpy as np
 except ImportError:
     np = None  # type: ignore
-
-try:
-    import onnxruntime as ort
-
-    ORT_AVAILABLE = True
-except ImportError:
-    ort = None  # type: ignore
-    ORT_AVAILABLE = False
 
 
 # WHY: Two-layer MLP regression head projecting the 768-dim pooled [CLS] representation to an unconstrained scalar logit
