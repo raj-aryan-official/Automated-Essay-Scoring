@@ -297,53 +297,57 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
           /* TEACHER OVERRIDE FORM */
           <form onSubmit={handleOpenConfirmModal} className="space-y-4">
             {/* 1. Comparison */}
-            <div className="grid grid-cols-11 items-center gap-2 p-3 bg-zinc-50 border border-zinc-200 rounded-xl">
-              {/* Model Score */}
-              <div className="col-span-5 text-center p-2 rounded-lg bg-white border border-zinc-200 shadow-sm">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-0.5">
-                  Model Score
+            <div className="p-3 bg-zinc-50 border border-zinc-200 rounded-xl space-y-2">
+              <div className="grid grid-cols-2 gap-2.5">
+                {/* Model Score */}
+                <div className="text-center p-2.5 rounded-lg bg-white border border-zinc-200 shadow-xs flex flex-col justify-between min-w-0">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-0.5 truncate">
+                    Model Score
+                  </div>
+                  <div className="text-lg sm:text-xl font-black font-mono text-zinc-900 truncate">
+                    {scoreData.holisticScore.toFixed(2)}
+                    <span className="text-xs font-normal text-zinc-400 ml-1">
+                      / {rubricMax.toFixed(0)}
+                    </span>
+                  </div>
+                  <div className="mt-1">
+                    <span className="inline-block text-[9px] px-1.5 py-0.5 rounded-md bg-zinc-100 text-zinc-700 border border-zinc-200 font-medium truncate max-w-full">
+                      {scoreData.rubricBand}
+                    </span>
+                  </div>
                 </div>
-                <div className="text-lg font-black font-mono text-zinc-900">
-                  {scoreData.holisticScore.toFixed(2)}
-                  <span className="text-xs font-normal text-zinc-400 ml-1">
-                    / {rubricMax.toFixed(0)}
-                  </span>
+
+                {/* Override Score */}
+                <div className="text-center p-2.5 rounded-lg bg-zinc-900 text-white border border-zinc-900 shadow-xs flex flex-col justify-between min-w-0">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-300 mb-0.5 truncate">
+                    Adjusted Override
+                  </div>
+                  <div className="text-lg sm:text-xl font-black font-mono text-white truncate">
+                    {overrideScoreNum.toFixed(2)}
+                    <span className="text-xs font-normal text-zinc-400 ml-1">
+                      / {rubricMax.toFixed(0)}
+                    </span>
+                  </div>
+                  <div className="mt-1">
+                    <span className="inline-block text-[9px] px-1.5 py-0.5 rounded-md bg-zinc-800 text-zinc-200 border border-zinc-700 font-medium truncate max-w-full">
+                      Human Calibrated
+                    </span>
+                  </div>
                 </div>
-                <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-zinc-100 text-zinc-700 border border-zinc-200 font-medium">
-                  {scoreData.rubricBand}
-                </span>
               </div>
 
-              {/* Delta Pill */}
-              <div className="col-span-1 flex flex-col items-center justify-center">
-                <div
-                  className="flex flex-col items-center justify-center px-1.5 py-1 rounded-md border text-[10px] font-mono font-bold bg-zinc-100 border-zinc-300 text-zinc-800"
-                  title="Score difference between human override and model baseline"
-                >
+              {/* Delta Comparison Bar */}
+              <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-white border border-zinc-200 text-xs">
+                <span className="text-zinc-500 font-medium text-[11px]">Adjustment Delta:</span>
+                <span className="inline-flex items-center gap-1 font-mono font-bold text-xs text-zinc-900">
                   {delta > 0 ? (
-                    <TrendingUp className="w-3 h-3 text-zinc-800" />
+                    <TrendingUp className="w-3.5 h-3.5 text-zinc-900" />
                   ) : delta < 0 ? (
-                    <TrendingDown className="w-3 h-3 text-zinc-800" />
+                    <TrendingDown className="w-3.5 h-3.5 text-zinc-900" />
                   ) : (
-                    <span className="text-[10px] leading-none">±</span>
+                    <span className="text-[11px] leading-none text-zinc-500">±</span>
                   )}
-                  <span className="text-[9px] mt-0.5 leading-none">{deltaFormatted}</span>
-                </div>
-              </div>
-
-              {/* Override Score */}
-              <div className="col-span-5 text-center p-2 rounded-lg bg-zinc-900 text-white border border-zinc-900 shadow-sm">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-300 mb-0.5">
-                  Adjusted Override
-                </div>
-                <div className="text-lg font-black font-mono text-white">
-                  {overrideScoreNum.toFixed(2)}
-                  <span className="text-xs font-normal text-zinc-400 ml-1">
-                    / {rubricMax.toFixed(0)}
-                  </span>
-                </div>
-                <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-zinc-800 text-zinc-200 border border-zinc-700 font-medium">
-                  Human Calibrated
+                  <span>{deltaFormatted} pts</span>
                 </span>
               </div>
             </div>

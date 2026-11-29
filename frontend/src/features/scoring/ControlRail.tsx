@@ -1,6 +1,5 @@
 import React from 'react';
 import { Sliders, RotateCcw, Eye, EyeOff } from 'lucide-react';
-import { ContextHelp } from '../../components/ui';
 
 export type DimensionKey = 'grammar' | 'coherence' | 'argumentation';
 
@@ -264,12 +263,9 @@ export const ControlRail: React.FC<ControlRailProps> = ({
 
       {/* 1. Dimension Toggles */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <label className="block text-xs font-semibold text-zinc-700">
-            Dimension Focus Toggles
-          </label>
-          <ContextHelp topic="rubricBand" position="left" />
-        </div>
+        <label className="block text-xs font-semibold text-zinc-700">
+          Dimension Focus Toggles
+        </label>
         <div className="grid grid-cols-1 gap-2">
           {DIMENSIONS.map(({ key, label, description }) => {
             const isActive = activeDimensions[key];
@@ -307,12 +303,9 @@ export const ControlRail: React.FC<ControlRailProps> = ({
       {/* 2. Confidence Threshold Slider */}
       <div className="space-y-2 pt-1 border-t border-zinc-200">
         <div className="flex justify-between items-center text-xs">
-          <div className="flex items-center gap-1.5">
-            <label htmlFor="confidence-threshold-slider" className="font-semibold text-zinc-700">
-              Confidence Threshold
-            </label>
-            <ContextHelp topic="confidence" position="right" />
-          </div>
+          <label htmlFor="confidence-threshold-slider" className="font-semibold text-zinc-700">
+            Confidence Threshold
+          </label>
           <span
             id="confidence-threshold-display"
             className="font-mono px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200 text-zinc-900 font-semibold"
@@ -335,9 +328,9 @@ export const ControlRail: React.FC<ControlRailProps> = ({
           className="w-full h-1.5 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-zinc-900"
         />
         <div className="flex justify-between text-[10px] text-zinc-500 font-mono">
-          <span>50% (Permissive)</span>
-          <span>80% (Standard)</span>
-          <span>99% (Strict)</span>
+          <span>50% Min</span>
+          <span>80% Std</span>
+          <span>99% Max</span>
         </div>
       </div>
 
