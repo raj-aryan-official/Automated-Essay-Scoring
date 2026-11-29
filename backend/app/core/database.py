@@ -23,6 +23,8 @@ def _create_sync_engine():
         engine_kwargs["connect_args"] = {"check_same_thread": False}
     else:
         engine_kwargs.update({"pool_size": 10, "max_overflow": 20})
+        if "render.com" in sync_url and "sslmode" not in sync_url:
+            engine_kwargs["connect_args"] = {"sslmode": "require"}
 
     try:
         eng = create_engine(sync_url, **engine_kwargs)
@@ -60,6 +62,8 @@ def _create_async_engine():
         engine_kwargs["connect_args"] = {"check_same_thread": False}
     else:
         engine_kwargs.update({"pool_size": 10, "max_overflow": 20})
+        if "render.com" in async_url and "ssl=" not in async_url:
+            engine_kwargs["connect_args"] = {"ssl": "require"}
 
     try:
         eng = create_async_engine(async_url, **engine_kwargs)
