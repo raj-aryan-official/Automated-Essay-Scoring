@@ -366,9 +366,9 @@ const PipelineRow: React.FC<{ label: string; value: string; tone?: 'default' | '
   value,
   tone = 'default',
 }) => (
-  <div className="flex items-center justify-between gap-4 border-b border-faint pb-2 last:border-0 last:pb-0">
-    <span className="text-muted">{label}</span>
-    <span className={`font-mono font-semibold ${tone === 'danger' ? 'text-danger-600' : 'text-heading'}`}>
+  <div className="flex items-center justify-between gap-4 border-b border-zinc-200 pb-2 last:border-0 last:pb-0">
+    <span className="text-zinc-600">{label}</span>
+    <span className={`font-mono font-bold ${tone === 'danger' ? 'text-rose-700' : 'text-zinc-950'}`}>
       {value}
     </span>
   </div>
@@ -381,8 +381,8 @@ const NextStep: React.FC<{
   onAction: () => void;
 }> = ({ title, description, actionLabel, onAction }) => (
   <div className="space-y-2">
-    <div className="text-sm font-semibold text-heading">{title}</div>
-    <p className="text-xs text-muted leading-relaxed">{description}</p>
+    <div className="text-sm font-bold text-zinc-950">{title}</div>
+    <p className="text-xs text-zinc-600 leading-relaxed">{description}</p>
     <Button variant="outline" size="sm" onClick={onAction} rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
       {actionLabel}
     </Button>

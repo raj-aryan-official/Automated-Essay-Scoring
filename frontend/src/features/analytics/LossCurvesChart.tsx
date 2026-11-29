@@ -13,7 +13,6 @@ import {
 import { LossCurvePoint } from '../../api';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, Badge } from '../../components/ui';
 import { Table as TableIcon, LineChart as LineChartIcon, Activity, Trophy } from 'lucide-react';
-import { useTheme } from '../../context/ThemeContext';
 import { useReducedMotion } from '../../hooks';
 
 export interface LossCurvesChartProps {
@@ -29,7 +28,6 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
   onPromptSelect,
   className = '',
 }) => {
-  const { isDark } = useTheme();
   const prefersReducedMotion = useReducedMotion();
   const curvesData = lossCurves ?? {};
   const promptIds = React.useMemo(
@@ -79,37 +77,37 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
           <div className="font-bold text-slate-900 dark:text-white flex items-center justify-between border-b border-slate-200 dark:border-slate-700/60 pb-1.5">
             <span className="font-mono">Training Step {label}</span>
             {isBest && (
-              <span className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-700 px-1.5 py-0.5 rounded text-[10px] font-semibold">
-                <Trophy className="w-3 h-3 text-zinc-900 dark:text-zinc-100" /> Best Epoch
+              <span className="flex items-center gap-1 bg-zinc-100 text-zinc-900 border border-zinc-300 px-1.5 py-0.5 rounded text-[10px] font-semibold">
+                <Trophy className="w-3 h-3 text-zinc-900" /> Best Epoch
               </span>
             )}
           </div>
 
           <div className="space-y-1">
             <div className="flex justify-between items-center">
-              <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                <span className="w-2.5 h-2.5 rounded-full bg-sky-500 dark:bg-sky-400 inline-block" />
-                <span className="text-slate-500 dark:text-slate-400">Train Loss:</span>
+              <span className="flex items-center gap-1.5 text-zinc-600">
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-900 inline-block" />
+                <span className="text-zinc-500">Train Loss:</span>
               </span>
-              <span className="font-mono font-bold text-sky-600 dark:text-sky-400">
+              <span className="font-mono font-bold text-zinc-950">
                 {train.toFixed(4)}
               </span>
             </div>
 
             <div className="flex justify-between items-center">
-              <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                <span className="w-2.5 h-2.5 rounded-full bg-zinc-800 dark:bg-zinc-200 inline-block" />
-                <span className="text-slate-500 dark:text-slate-400">Val Loss:</span>
+              <span className="flex items-center gap-1.5 text-zinc-600">
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-500 inline-block" />
+                <span className="text-zinc-500">Val Loss:</span>
               </span>
-              <span className="font-mono font-bold text-zinc-900 dark:text-zinc-100">
+              <span className="font-mono font-bold text-zinc-950">
                 {val.toFixed(4)}
               </span>
             </div>
           </div>
 
-          <div className="pt-1.5 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-slate-500 dark:text-slate-400">
+          <div className="pt-1.5 border-t border-zinc-200 flex justify-between items-center text-zinc-500">
             <span>Gen Gap:</span>
-            <span className={`font-mono font-semibold ${diff > 0.08 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+            <span className="font-mono font-semibold text-zinc-900">
               +{diff.toFixed(4)}
             </span>
           </div>
@@ -120,44 +118,44 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
   };
 
   return (
-    <Card id="loss-curves-section" className={className}>
-      <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+    <Card id="loss-curves-section" className={`bg-white border border-zinc-200 shadow-sm ${className}`}>
+      <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200">
         <div>
           <CardTitle className="text-base flex items-center gap-2">
-            <Activity className="w-4 h-4 text-zinc-900 dark:text-zinc-100" />
-            <span>Loss Curves & Generalization Convergence - Prompt {selectedPrompt}</span>
+            <Activity className="w-4 h-4 text-zinc-700" />
+            <span className="text-zinc-950">Loss Curves & Generalization Convergence - Prompt {selectedPrompt}</span>
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="text-zinc-500">
             BERT encoder with regression head - training and validation loss per step for Prompt {selectedPrompt}.
           </CardDescription>
         </div>
 
         {/* View Toggle */}
-        <div className="flex items-center bg-slate-100 dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-800 self-start sm:self-auto">
+        <div className="flex items-center bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 self-start sm:self-auto text-xs">
           <button
             onClick={() => setViewMode('chart')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] text-xs font-medium rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 ${
               viewMode === 'chart'
-                ? 'bg-white dark:bg-slate-800 text-zinc-900 dark:text-zinc-100 shadow-sm font-semibold'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                ? 'bg-zinc-900 text-white shadow-sm font-semibold'
+                : 'text-zinc-600 hover:text-zinc-900'
             }`}
             title="Switch to Line Chart"
             aria-label="Switch to Line Chart"
           >
-            <LineChartIcon className="w-4 h-4" />
+            <LineChartIcon className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Curves</span>
           </button>
           <button
             onClick={() => setViewMode('table')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] text-xs font-medium rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 ${
               viewMode === 'table'
-                ? 'bg-white dark:bg-slate-800 text-zinc-900 dark:text-zinc-100 shadow-sm font-semibold'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                ? 'bg-zinc-900 text-white shadow-sm font-semibold'
+                : 'text-zinc-600 hover:text-zinc-900'
             }`}
             title="Switch to Accessible Table View"
             aria-label="Switch to Accessible Table View"
           >
-            <TableIcon className="w-4 h-4" />
+            <TableIcon className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Table</span>
           </button>
         </div>
@@ -172,7 +170,7 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
         <>
         {/* Prompt Selector Bar */}
         <div className="flex items-center justify-between flex-wrap gap-2 pb-2">
-          <div className="flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-1 text-xs font-semibold text-zinc-500">
             <span>Select Prompt:</span>
           </div>
 
@@ -182,10 +180,10 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
                 key={pid}
                 id={`tab-prompt-${pid}`}
                 onClick={() => handleSelectPrompt(pid)}
-                className={`px-3 py-2 min-h-[44px] text-xs font-mono font-bold rounded-lg border transition-all flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
+                className={`px-3 py-1.5 min-h-[38px] text-xs font-mono font-bold rounded-md border transition-all flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 ${
                   selectedPrompt === pid
-                    ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border-zinc-400 dark:border-zinc-600 shadow-sm'
-                    : 'bg-white dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                    ? 'bg-zinc-900 text-white border-zinc-900 shadow-sm'
+                    : 'bg-white text-zinc-700 border-zinc-200 hover:text-zinc-950 hover:bg-zinc-50'
                 }`}
               >
                 Prompt {pid}
@@ -195,28 +193,28 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
         </div>
 
         {/* Model Metrics Status Banner */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-lg bg-zinc-50 border border-zinc-200 text-xs">
           <div>
-            <div className="text-slate-500 dark:text-slate-400 text-[11px]">Best Checkpoint</div>
-            <div className="font-mono font-bold text-slate-900 dark:text-white flex items-center gap-1">
+            <div className="text-zinc-500 text-[11px]">Best Checkpoint</div>
+            <div className="font-mono font-bold text-zinc-950 flex items-center gap-1">
               Step {bestPoint?.step ?? '-'}
             </div>
           </div>
           <div>
-            <div className="text-slate-500 dark:text-slate-400 text-[11px]">Best Val Loss</div>
-            <div className="font-mono font-bold text-zinc-900 dark:text-zinc-100">
+            <div className="text-zinc-500 text-[11px]">Best Val Loss</div>
+            <div className="font-mono font-bold text-zinc-950">
               {bestPoint?.val_loss?.toFixed(4) ?? '-'}
             </div>
           </div>
           <div>
-            <div className="text-slate-500 dark:text-slate-400 text-[11px]">Final Train Loss</div>
-            <div className="font-mono font-bold text-sky-600 dark:text-sky-400">
+            <div className="text-zinc-500 text-[11px]">Final Train Loss</div>
+            <div className="font-mono font-bold text-zinc-950">
               {latestPoint?.train_loss?.toFixed(4) ?? '-'}
             </div>
           </div>
           <div>
-            <div className="text-slate-500 dark:text-slate-400 text-[11px]">Overfitting Gap</div>
-            <div className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+            <div className="text-zinc-500 text-[11px]">Overfitting Gap</div>
+            <div className="font-mono font-bold text-zinc-950">
               +{gap.toFixed(4)}
             </div>
           </div>
@@ -229,22 +227,22 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
                 data={currentPoints}
                 margin={{ top: 12, right: 12, left: -10, bottom: 0 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#1E293B' : '#E2E8F0'} vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e4e4e7" vertical={false} />
                 <XAxis
                   dataKey="step"
-                  stroke={isDark ? '#64748B' : '#94A3B8'}
+                  stroke="#a1a1aa"
                   fontSize={11}
                   tickLine={false}
-                  tick={{ fill: isDark ? '#94A3B8' : '#64748B' }}
-                  axisLine={{ stroke: isDark ? '#334155' : '#CBD5E1' }}
+                  tick={{ fill: '#52525b' }}
+                  axisLine={{ stroke: '#d4d4d8' }}
                   tickFormatter={(val) => `${val}`}
                 />
                 <YAxis
-                  stroke={isDark ? '#64748B' : '#94A3B8'}
+                  stroke="#a1a1aa"
                   fontSize={11}
                   tickLine={false}
-                  tick={{ fill: isDark ? '#94A3B8' : '#64748B' }}
-                  axisLine={{ stroke: isDark ? '#334155' : '#CBD5E1' }}
+                  tick={{ fill: '#52525b' }}
+                  axisLine={{ stroke: '#d4d4d8' }}
                   domain={['auto', 'auto']}
                   tickFormatter={(val) => val.toFixed(2)}
                 />
@@ -255,17 +253,17 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
                   height={32}
                   wrapperStyle={{ fontSize: '11px', paddingBottom: '8px' }}
                   formatter={(value) => (
-                    <span className="text-slate-700 dark:text-slate-300 font-medium">{value}</span>
+                    <span className="text-zinc-700 font-medium">{value}</span>
                   )}
                 />
                 <Line
                   name="Train Loss"
                   type="monotone"
                   dataKey="train_loss"
-                  stroke="#0EA5E9"
-                  strokeWidth={2.5}
-                  dot={{ r: 3, fill: '#0EA5E9', strokeWidth: 0 }}
-                  activeDot={{ r: 5, stroke: '#38BDF8', strokeWidth: 2 }}
+                  stroke="#18181b"
+                  strokeWidth={2}
+                  dot={{ r: 2.5, fill: '#18181b', strokeWidth: 0 }}
+                  activeDot={{ r: 4, stroke: '#18181b', strokeWidth: 2 }}
                   isAnimationActive={!prefersReducedMotion}
                   animationDuration={300}
                   animationEasing="ease-out"
@@ -274,10 +272,11 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
                   name="Validation Loss"
                   type="monotone"
                   dataKey="val_loss"
-                  stroke="#8B5CF6"
-                  strokeWidth={2.5}
-                  dot={{ r: 3, fill: '#8B5CF6', strokeWidth: 0 }}
-                  activeDot={{ r: 5, stroke: '#A78BFA', strokeWidth: 2 }}
+                  stroke="#71717a"
+                  strokeWidth={2}
+                  strokeDasharray="4 4"
+                  dot={{ r: 2.5, fill: '#71717a', strokeWidth: 0 }}
+                  activeDot={{ r: 4, stroke: '#71717a', strokeWidth: 2 }}
                   isAnimationActive={!prefersReducedMotion}
                   animationDuration={300}
                   animationEasing="ease-out"
@@ -286,9 +285,9 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
                   <ReferenceDot
                     x={bestPoint.step}
                     y={bestPoint.val_loss}
-                    r={6}
-                    fill="#C084FC"
-                    stroke={isDark ? '#1E1B4B' : '#FFFFFF'}
+                    r={5}
+                    fill="#18181b"
+                    stroke="#FFFFFF"
                     strokeWidth={2}
                   />
                 )}
@@ -297,9 +296,9 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
           </div>
         ) : (
           /* Accessible Text / Table Alternative */
-          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60">
-            <table className="w-full text-left text-xs text-slate-700 dark:text-slate-300">
-              <thead className="bg-slate-50 dark:bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 font-semibold">
+          <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
+            <table className="w-full text-left text-xs text-zinc-700">
+              <thead className="bg-zinc-50 text-[11px] uppercase tracking-wider text-zinc-500 border-b border-zinc-200 font-semibold">
                 <tr>
                   <th scope="col" className="py-2.5 px-3">Step</th>
                   <th scope="col" className="py-2.5 px-3 text-right">Train Loss</th>
@@ -309,7 +308,7 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
                   <th scope="col" className="py-2.5 px-3 text-center">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 font-mono">
+              <tbody className="divide-y divide-zinc-200 font-mono">
                 {currentPoints.map((row) => {
                   const train = row.train_loss ?? 0;
                   const val = row.val_loss ?? 0;
@@ -319,39 +318,39 @@ const LossCurvesChartComponent: React.FC<LossCurvesChartProps> = ({
                   return (
                     <tr
                       key={row.step}
-                      className={`hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors ${
-                        isBest ? 'bg-zinc-100/60 dark:bg-zinc-800/40' : ''
+                      className={`hover:bg-zinc-50 transition-colors ${
+                        isBest ? 'bg-zinc-100/70 font-semibold' : ''
                       }`}
                     >
-                      <td className="py-2.5 px-3 font-medium text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <td className="py-2.5 px-3 font-medium text-zinc-950 flex items-center gap-1.5">
                         <span>{row.step}</span>
                         {isBest && (
-                          <Badge variant="outline" className="text-[10px] bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border-zinc-300 dark:border-zinc-700">
+                          <Badge variant="outline" className="text-[10px] bg-zinc-900 text-white border-zinc-900">
                             Best
                           </Badge>
                         )}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-sky-600 dark:text-sky-400 font-semibold">
+                      <td className="py-2.5 px-3 text-right text-zinc-900 font-medium">
                         {train.toFixed(4)}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-zinc-900 dark:text-zinc-100 font-bold">
+                      <td className="py-2.5 px-3 text-right text-zinc-950 font-bold">
                         {val.toFixed(4)}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-slate-700 dark:text-slate-300">
+                      <td className="py-2.5 px-3 text-right text-zinc-700">
                         +{diff.toFixed(4)}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-slate-500 dark:text-slate-400">
+                      <td className="py-2.5 px-3 text-right text-zinc-500">
                         {row.learning_rate ? String(row.learning_rate) : '2e-5'}
                       </td>
                       <td className="py-2.5 px-3 text-center">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-sans font-semibold ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-sans font-semibold border ${
                             diff <= 0.05
-                              ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-500/20'
-                              : 'bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-300 dark:border-amber-500/20'
+                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                              : 'bg-zinc-100 text-zinc-800 border-zinc-200'
                           }`}
                         >
-                          {diff <= 0.05 ? 'Optimal' : 'Slight Gap'}
+                          {diff <= 0.05 ? 'Optimal' : 'Nominal'}
                         </span>
                       </td>
                     </tr>

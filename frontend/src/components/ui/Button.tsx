@@ -12,13 +12,13 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_STYLES: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary:
-    'bg-zinc-900 text-white hover:bg-black dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white border border-transparent focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100 shadow-sm',
+    'bg-zinc-900 text-white hover:bg-black border border-transparent focus-visible:ring-zinc-900 shadow-sm',
   secondary:
-    'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-300 dark:border-zinc-700 focus-visible:ring-zinc-500 shadow-sm',
+    'bg-zinc-100 text-zinc-900 hover:bg-zinc-200 border border-zinc-300 focus-visible:ring-zinc-500 shadow-sm',
   outline:
-    'bg-transparent text-zinc-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100',
+    'bg-white text-zinc-900 border border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950 focus-visible:ring-zinc-900 shadow-sm',
   ghost:
-    'bg-transparent text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 hover:text-zinc-950 dark:hover:text-white border border-transparent focus-visible:ring-zinc-900',
+    'bg-transparent text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 border border-transparent focus-visible:ring-zinc-900',
   danger:
     'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 border border-transparent focus-visible:ring-rose-600 shadow-sm',
 };
@@ -56,7 +56,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isDisabled}
         aria-busy={isLoading}
         className={`inline-flex items-center justify-center transition-colors duration-150 ease-out select-none active:scale-[0.98] motion-reduce:active:scale-100
-          focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950
+          focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white
           disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none
           ${VARIANT_STYLES[variant]}
           ${SIZE_STYLES[size]}

@@ -30,17 +30,17 @@ const RouteLoadingFallback: React.FC = () => (
   >
     <div className="flex items-center justify-between">
       <div className="space-y-2">
-        <div className="h-8 w-64 bg-zinc-200 dark:bg-zinc-800 rounded" />
-        <div className="h-4 w-96 bg-zinc-100 dark:bg-zinc-800/60 rounded" />
+        <div className="h-8 w-64 bg-zinc-200 rounded" />
+        <div className="h-4 w-96 bg-zinc-100 rounded" />
       </div>
-      <div className="h-10 w-32 bg-zinc-200 dark:bg-zinc-800 rounded" />
+      <div className="h-10 w-32 bg-zinc-200 rounded" />
     </div>
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
-      <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
-      <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
+      <div className="h-32 bg-zinc-200 rounded-lg" />
+      <div className="h-32 bg-zinc-200 rounded-lg" />
+      <div className="h-32 bg-zinc-200 rounded-lg" />
     </div>
-    <div className="h-96 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
+    <div className="h-96 bg-zinc-200 rounded-lg" />
     <span className="sr-only">Loading application view...</span>
   </div>
 );

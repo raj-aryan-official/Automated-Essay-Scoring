@@ -86,14 +86,14 @@ export const ConfusionMatrix: React.FC<ConfusionMatrixProps> = ({
 
   if (scoreLevels.length === 0) {
     return (
-      <Card>
-        <CardHeader className="pb-3 border-b border-base">
+      <Card className="bg-white border border-zinc-200">
+        <CardHeader className="pb-3 border-b border-zinc-200">
           <CardTitle className="text-sm flex items-center gap-2">
-            <Grid className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
-            <span>Confusion Matrix Heatmap - Prompt {promptId}</span>
+            <Grid className="w-4 h-4 text-zinc-700" />
+            <span className="text-zinc-950">Confusion Matrix Heatmap - Prompt {promptId}</span>
           </CardTitle>
         </CardHeader>
-        <CardContent className="p-6 text-center text-xs text-muted">
+        <CardContent className="p-6 text-center text-xs text-zinc-500">
           No test sample predictions available for Prompt {promptId}.
         </CardContent>
       </Card>
@@ -104,16 +104,16 @@ export const ConfusionMatrix: React.FC<ConfusionMatrixProps> = ({
   const adjacentRate = totalCount > 0 ? ((adjacentCount / totalCount) * 100).toFixed(1) : '0.0';
 
   return (
-    <Card className="overflow-hidden">
-      <CardHeader className="pb-3 border-b border-base flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <Card className="overflow-hidden bg-white border border-zinc-200 shadow-sm">
+      <CardHeader className="pb-3 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Grid className="w-4 h-4 text-zinc-900 dark:text-zinc-100" />
-            <CardTitle className="text-sm font-semibold text-heading">
+            <Grid className="w-4 h-4 text-zinc-900" />
+            <CardTitle className="text-sm font-semibold text-zinc-950">
               Confusion Matrix: Ground Truth vs Model Prediction (Prompt {promptId})
             </CardTitle>
           </div>
-          <p className="text-xs text-muted">
+          <p className="text-xs text-zinc-500">
             Diagonal cells represent exact agreement. Shading indicates prediction density across test essays.
           </p>
         </div>
@@ -157,12 +157,12 @@ export const ConfusionMatrix: React.FC<ConfusionMatrixProps> = ({
                       {scoreLevels.map((lvl) => (
                         <th
                           key={lvl}
-                          className="w-12 h-9 p-1 font-mono text-xs font-bold text-heading bg-surface-level border border-zinc-200 dark:border-zinc-800"
+                          className="w-12 h-9 p-1 font-mono text-xs font-bold text-zinc-950 bg-zinc-50 border border-zinc-200"
                         >
                           {lvl}
                         </th>
                       ))}
-                      <th className="w-14 p-1 font-mono text-[10px] text-muted bg-surface-level border border-zinc-200 dark:border-zinc-800">
+                      <th className="w-14 p-1 font-mono text-[10px] text-zinc-500 bg-zinc-50 border border-zinc-200">
                         Total
                       </th>
                     </tr>
@@ -175,7 +175,7 @@ export const ConfusionMatrix: React.FC<ConfusionMatrixProps> = ({
                       );
                       return (
                         <tr key={act}>
-                          <th className="w-10 h-10 p-1 font-mono text-xs font-bold text-heading bg-surface-level border border-zinc-200 dark:border-zinc-800">
+                          <th className="w-10 h-10 p-1 font-mono text-xs font-bold text-zinc-950 bg-zinc-50 border border-zinc-200">
                             {act}
                           </th>
                           {scoreLevels.map((pred) => {
@@ -184,28 +184,28 @@ export const ConfusionMatrix: React.FC<ConfusionMatrixProps> = ({
                             const isAdjacent = Math.abs(act - pred) === 1;
 
                             // Monochrome shade based on count
-                            let cellBg = 'bg-surface';
+                            let cellBg = 'bg-white';
                             if (count > 0) {
                               if (isDiagonal) {
-                                cellBg = 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-bold';
+                                cellBg = 'bg-zinc-900 text-white font-bold';
                               } else if (isAdjacent) {
-                                cellBg = 'bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 font-medium';
+                                cellBg = 'bg-zinc-200 text-zinc-950 font-medium';
                               } else {
-                                cellBg = 'bg-rose-100 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 font-medium';
+                                cellBg = 'bg-rose-100 text-rose-950 font-medium';
                               }
                             }
 
                             return (
                               <td
                                 key={pred}
-                                className={`w-12 h-10 p-1 font-mono text-xs border border-zinc-200 dark:border-zinc-800 transition-colors ${cellBg}`}
+                                className={`w-12 h-10 p-1 font-mono text-xs border border-zinc-200 transition-colors ${cellBg}`}
                                 title={`Actual: ${act}, Predicted: ${pred} (${count} essays)`}
                               >
                                 {count > 0 ? count : ''}
                               </td>
                             );
                           })}
-                          <td className="w-14 p-1 font-mono text-xs text-muted bg-surface-level/50 border border-zinc-200 dark:border-zinc-800">
+                          <td className="w-14 p-1 font-mono text-xs text-zinc-500 bg-zinc-50/50 border border-zinc-200">
                             {rowTotal}
                           </td>
                         </tr>
@@ -219,24 +219,24 @@ export const ConfusionMatrix: React.FC<ConfusionMatrixProps> = ({
         </div>
 
         {/* Legend */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-faint text-xs text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-zinc-200 text-xs text-zinc-500">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 rounded bg-zinc-900 dark:bg-zinc-100 border border-zinc-900 dark:border-zinc-100 shrink-0" />
+              <span className="w-3.5 h-3.5 rounded bg-zinc-900 border border-zinc-900 shrink-0" />
               <span>Exact Agreement</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 rounded bg-zinc-200 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 shrink-0" />
+              <span className="w-3.5 h-3.5 rounded bg-zinc-200 border border-zinc-300 shrink-0" />
               <span>Adjacent Agreement (&plusmn;1 point)</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 rounded bg-surface border border-zinc-200 dark:border-zinc-800 shrink-0" />
+              <span className="w-3.5 h-3.5 rounded bg-white border border-zinc-200 shrink-0" />
               <span>Zero count</span>
             </span>
           </div>
 
           <div className="font-mono text-[11px]">
-            Total Test Essays: <span className="font-bold text-heading">{totalCount}</span>
+            Total Test Essays: <span className="font-bold text-zinc-950">{totalCount}</span>
           </div>
         </div>
       </CardContent>

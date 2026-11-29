@@ -34,16 +34,16 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-xs font-semibold text-slate-700 dark:text-slate-300 tracking-wide select-none"
+            className="text-xs font-semibold text-zinc-700 tracking-wide select-none"
           >
             {label}
-            {props.required && <span className="text-rose-500 dark:text-rose-400 ml-0.5">*</span>}
+            {props.required && <span className="text-rose-600 ml-0.5">*</span>}
           </label>
         )}
 
         <div className="relative flex items-center">
           {leftIcon && (
-            <div className="absolute left-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+            <div className="absolute left-3 flex items-center pointer-events-none text-zinc-400">
               {leftIcon}
             </div>
           )}
@@ -54,23 +54,23 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             disabled={disabled}
             aria-invalid={!!error}
             aria-describedby={error ? errorId : helperText ? helperId : undefined}
-            className={`w-full text-sm bg-white dark:bg-slate-900 border rounded-lg transition-colors placeholder:text-slate-400 dark:placeholder:text-slate-500 text-slate-900 dark:text-slate-100
-              focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-slate-900
-              disabled:opacity-50 disabled:bg-slate-100 dark:disabled:bg-slate-950 disabled:cursor-not-allowed
+            className={`w-full text-sm bg-white border rounded-md transition-colors placeholder:text-zinc-400 text-zinc-950
+              focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-white
+              disabled:opacity-50 disabled:bg-zinc-100 disabled:cursor-not-allowed
               ${leftIcon ? 'pl-9' : 'pl-3.5'}
               ${rightIcon ? 'pr-9' : 'pr-3.5'}
               py-2
               ${
                 error
-                  ? 'border-rose-500/80 focus:border-rose-500 focus:ring-rose-500/30'
-                  : 'border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 focus:border-primary-500 focus:ring-primary-500/30'
+                  ? 'border-rose-500 focus:border-rose-600'
+                  : 'border-zinc-300 hover:border-zinc-400 focus:border-zinc-900'
               }
               ${className}`}
             {...props}
           />
 
           {rightIcon && (
-            <div className="absolute right-3 flex items-center text-slate-400 dark:text-slate-500">
+            <div className="absolute right-3 flex items-center text-zinc-400">
               {rightIcon}
             </div>
           )}

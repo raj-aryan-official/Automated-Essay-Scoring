@@ -7,13 +7,13 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const VARIANT_STYLES: Record<NonNullable<CardProps['variant']>, string> = {
   default:
-    'bg-surface border border-base text-stone-900 dark:text-stone-200 shadow-sm',
+    'bg-white border border-zinc-200 text-zinc-900 shadow-sm',
   elevated:
-    'bg-surface border border-base shadow-md text-stone-900 dark:text-stone-200',
+    'bg-white border border-zinc-200 shadow-md text-zinc-900',
   sunken:
-    'bg-surface-level border border-faint shadow-inner text-stone-900 dark:text-stone-200',
+    'bg-zinc-50 border border-zinc-200 shadow-inner text-zinc-900',
   bordered:
-    'bg-transparent border border-strong text-stone-900 dark:text-stone-200 shadow-none',
+    'bg-transparent border border-zinc-300 text-zinc-900 shadow-none',
 };
 
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
@@ -56,7 +56,7 @@ export const CardTitle: React.FC<
 > = ({ as: Component = 'h3', className = '', children, ...props }) => {
   return (
     <Component
-      className={`text-serif text-base font-bold tracking-tight text-heading ${className}`}
+      className={`text-base font-bold tracking-tight text-zinc-950 ${className}`}
       {...props}
     >
       {children}
@@ -70,7 +70,7 @@ export const CardDescription: React.FC<React.HTMLAttributes<HTMLParagraphElement
   ...props
 }) => {
   return (
-    <p className={`text-xs text-muted ${className}`} {...props}>
+    <p className={`text-xs text-zinc-500 ${className}`} {...props}>
       {children}
     </p>
   );

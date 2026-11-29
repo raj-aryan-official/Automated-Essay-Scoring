@@ -217,7 +217,7 @@ def _get_live_job_counts(db: Session) -> JobStatusCounts:
 )
 def get_evaluation_dashboard(
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_ml_engineer),
+    current_user: User = Depends(require_viewer),
 ) -> EvaluationDashboardResponse:
     """Return aggregated QWK evaluation report, per-prompt loss curves, and live job counts."""
     qwk_summary = _load_qwk_summary()

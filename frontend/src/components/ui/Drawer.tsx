@@ -18,7 +18,7 @@ const POSITION_STYLES = {
   right: {
     container: 'inset-y-0 right-0',
     translateClosed: 'translate-x-full',
-    border: 'border-l border-slate-200 dark:border-slate-700/80',
+    border: 'border-l border-zinc-200',
     width: {
       sm: 'w-full max-w-sm',
       md: 'w-full max-w-md',
@@ -30,7 +30,7 @@ const POSITION_STYLES = {
   left: {
     container: 'inset-y-0 left-0',
     translateClosed: '-translate-x-full',
-    border: 'border-r border-slate-200 dark:border-slate-700/80',
+    border: 'border-r border-zinc-200',
     width: {
       sm: 'w-full max-w-sm',
       md: 'w-full max-w-md',
@@ -42,7 +42,7 @@ const POSITION_STYLES = {
   bottom: {
     container: 'inset-x-0 bottom-0',
     translateClosed: 'translate-y-full',
-    border: 'border-t border-slate-200 dark:border-slate-700/80',
+    border: 'border-t border-zinc-200',
     width: {
       sm: 'h-64',
       md: 'h-96',
@@ -100,7 +100,7 @@ export const Drawer: React.FC<DrawerProps> = ({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/60 dark:bg-slate-950/75 backdrop-blur-sm animate-backdrop-in"
+        className="fixed inset-0 bg-black/40 backdrop-blur-xs animate-backdrop-in"
         onClick={() => closeOnOverlayClick && onClose()}
         aria-hidden="true"
       />
@@ -108,18 +108,18 @@ export const Drawer: React.FC<DrawerProps> = ({
       {/* Drawer Panel */}
       <div
         ref={drawerPanelRef}
-        className={`fixed ${styles.container} ${sizeClass} ${styles.border} bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xl flex flex-col z-10 transform ${ANIMATION_BY_POSITION[position]}`}
+        className={`fixed ${styles.container} ${sizeClass} ${styles.border} bg-white text-zinc-950 shadow-2xl flex flex-col z-10 transform ${ANIMATION_BY_POSITION[position]}`}
       >
         {/* Header */}
-        <div className="flex items-start justify-between p-5 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex items-start justify-between p-5 pb-4 border-b border-zinc-200">
           <div className="flex flex-col space-y-1 pr-6">
             {title && (
-              <h2 id={titleId} className="text-base font-bold text-slate-900 dark:text-white tracking-tight">
+              <h2 id={titleId} className="text-base font-bold text-zinc-950 tracking-tight">
                 {title}
               </h2>
             )}
             {description && (
-              <p id={descId} className="text-xs text-slate-500 dark:text-slate-400">
+              <p id={descId} className="text-xs text-zinc-500">
                 {description}
               </p>
             )}
@@ -129,20 +129,20 @@ export const Drawer: React.FC<DrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close drawer"
-            className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg p-1 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
+            className="text-zinc-500 hover:text-zinc-950 rounded-md p-1 hover:bg-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto p-5 text-sm text-slate-700 dark:text-slate-200">
+        <div className="flex-1 overflow-y-auto p-5 text-sm text-zinc-800">
           {children}
         </div>
 
         {/* Footer */}
         {footer && (
-          <div className="p-4 bg-slate-50 dark:bg-slate-950/50 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
+          <div className="p-4 bg-zinc-50 border-t border-zinc-200 flex items-center justify-end gap-3">
             {footer}
           </div>
         )}
