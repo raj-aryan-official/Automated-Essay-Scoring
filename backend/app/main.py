@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+import os
+import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -34,6 +36,22 @@ async def lifespan(app: FastAPI):
             seed_users()
         except Exception as exc:
             logger.warning("Startup seeding skipped: %s", exc)
+
+        # WHY: Spawns the scoring worker as a background daemon thread in the same process, saving ~200MB RAM and avoiding OOM crashes on 512MB hosting
+        enable_embedded = os.getenv("EMBEDDED_WORKER", "true").lower() in ("1", "true", "yes")
+        if enable_embedded:
+            try:
+                from worker import run_worker_daemon
+                worker_thread = threading.Thread(
+                    target=run_worker_daemon,
+                    kwargs={"poll_interval": 3.0},
+                    daemon=True,
+                    name="embedded-scoring-worker",
+                )
+                worker_thread.start()
+                logger.info("Embedded scoring worker daemon thread started successfully.")
+            except Exception as w_exc:
+                logger.warning("Could not start embedded worker thread: %s", w_exc)
     yield
 
 
