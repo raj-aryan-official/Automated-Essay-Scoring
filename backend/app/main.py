@@ -20,43 +20,53 @@ logger = logging.getLogger(__name__)
 _startup_seeded = False
 
 
-# WHY: Guarantees the schema, prompts, and demo role accounts exist on any fresh boot (idempotent)
+def _background_startup():
+    """Background startup task to ensure fast port binding (<100ms) without blocking Render health check."""
+    try:
+        from app.core.database import init_db
+        from app.scripts.seed_prompts import seed_prompts
+        from app.scripts.seed_users import seed_users
+
+        logger.info("Verifying database schema...")
+        init_db()
+        logger.info("Seeding prompts...")
+        seed_prompts()
+        logger.info("Seeding users...")
+        seed_users()
+        logger.info("All startup database initialization completed successfully.")
+    except Exception as exc:
+        logger.warning("Startup seeding skipped: %s", exc)
+
+    enable_embedded = os.getenv("EMBEDDED_WORKER", "true").lower() in ("1", "true", "yes")
+    if enable_embedded:
+        try:
+            from worker import run_worker_daemon
+            worker_thread = threading.Thread(
+                target=run_worker_daemon,
+                kwargs={"poll_interval": 3.0},
+                daemon=True,
+                name="embedded-scoring-worker",
+            )
+            worker_thread.start()
+            logger.info("Embedded scoring worker daemon thread started successfully.")
+        except Exception as w_exc:
+            logger.warning("Could not start embedded worker thread: %s", w_exc)
+
+
+# WHY: Guarantees immediate (<100ms) port binding while running schema and seed checks asynchronously
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global _startup_seeded
     if not _startup_seeded:
         _startup_seeded = True
-        try:
-            from app.core.database import init_db
-            from app.scripts.seed_prompts import seed_prompts
-            from app.scripts.seed_users import seed_users
+        init_thread = threading.Thread(
+            target=_background_startup,
+            daemon=True,
+            name="startup-init-thread",
+        )
+        init_thread.start()
 
-            logger.info("Verifying database schema...")
-            init_db()
-            logger.info("Seeding prompts...")
-            seed_prompts()
-            logger.info("Seeding users...")
-            seed_users()
-            logger.info("All startup database initialization completed successfully.")
-        except Exception as exc:
-            logger.warning("Startup seeding skipped: %s", exc)
-
-        # WHY: Spawns the scoring worker as a background daemon thread in the same process, saving ~200MB RAM and avoiding OOM crashes on 512MB hosting
-        enable_embedded = os.getenv("EMBEDDED_WORKER", "true").lower() in ("1", "true", "yes")
-        if enable_embedded:
-            try:
-                from worker import run_worker_daemon
-                worker_thread = threading.Thread(
-                    target=run_worker_daemon,
-                    kwargs={"poll_interval": 3.0},
-                    daemon=True,
-                    name="embedded-scoring-worker",
-                )
-                worker_thread.start()
-                logger.info("Embedded scoring worker daemon thread started successfully.")
-            except Exception as w_exc:
-                logger.warning("Could not start embedded worker thread: %s", w_exc)
-    logger.info("FastAPI application startup ready, serving requests.")
+    logger.info("FastAPI application startup ready, serving requests immediately.")
     yield
 
 

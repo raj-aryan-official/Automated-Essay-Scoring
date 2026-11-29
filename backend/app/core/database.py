@@ -23,15 +23,13 @@ def _create_sync_engine():
         engine_kwargs["connect_args"] = {"check_same_thread": False}
     else:
         engine_kwargs.update({"pool_size": 10, "max_overflow": 20})
+        conn_args = engine_kwargs.setdefault("connect_args", {})
+        conn_args.setdefault("connect_timeout", 10)
         if "render.com" in sync_url and "sslmode" not in sync_url:
-            engine_kwargs["connect_args"] = {"sslmode": "require"}
+            conn_args["sslmode"] = "require"
 
     try:
         eng = create_engine(sync_url, **engine_kwargs)
-        # Probe connection if not sqlite
-        if not is_sqlite:
-            with eng.connect():
-                pass
         return eng
     except Exception as exc:
         # WHY: Fallback to SQLite ensures local development and test runs never crash when PostgreSQL container is offline
