@@ -3,7 +3,6 @@ import {
   PieChart,
   Pie,
   Cell,
-  Tooltip,
   ResponsiveContainer,
   Legend,
 } from 'recharts';
@@ -45,7 +44,6 @@ const JobStatusDonutChartComponent: React.FC<JobStatusDonutChartProps> = ({
 }) => {
   const prefersReducedMotion = useReducedMotion();
   const [viewMode, setViewMode] = useState<'chart' | 'table'>('chart');
-  const [hoveredSlice, setHoveredSlice] = useState<string | null>(null);
 
   const dataCounts = counts || EMPTY_JOB_COUNTS;
   const total = dataCounts.total || dataCounts.queued + dataCounts.processing + dataCounts.completed + dataCounts.failed;
@@ -93,50 +91,15 @@ const JobStatusDonutChartComponent: React.FC<JobStatusDonutChartProps> = ({
   const settled = dataCounts.completed + dataCounts.failed;
   const successRate = settled > 0 ? ((dataCounts.completed / settled) * 100).toFixed(1) : null;
 
-  // Custom Glassmorphism Tooltip
-  const CustomTooltip = ({ active, payload }: any) => {
-    if (active && payload && payload.length) {
-      const item: SliceData = payload[0].payload;
-      const pct = ((item.value / denominator) * 100).toFixed(1);
-
-      return (
-        <div className="bg-white border border-zinc-200 p-3.5 rounded-xl shadow-lg text-xs space-y-1.5 min-w-[190px]">
-          <div className="font-bold text-zinc-950 flex items-center justify-between border-b border-zinc-200 pb-1.5">
-            <span className="flex items-center gap-1.5">
-              <span
-                className="w-2.5 h-2.5 rounded-full inline-block"
-                style={{ backgroundColor: item.color }}
-              />
-              <span>{item.name}</span>
-            </span>
-            <span className="font-mono text-zinc-950 font-bold">{item.value.toLocaleString()}</span>
-          </div>
-
-          <div className="text-zinc-600 flex justify-between">
-            <span className="text-zinc-500">Proportion:</span>
-            <span className="font-mono font-semibold" style={{ color: item.color }}>
-              {pct}%
-            </span>
-          </div>
-
-          <p className="text-[11px] text-zinc-500 pt-1 border-t border-zinc-200">
-            {item.description}
-          </p>
-        </div>
-      );
-    }
-    return null;
-  };
-
   return (
     <Card className={`bg-white border border-zinc-200 shadow-sm ${className}`}>
       <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200">
         <div>
           <CardTitle className="text-base flex items-center gap-2">
             <Layers className="w-4 h-4 text-zinc-700" />
-            <span className="text-zinc-950">Job Distribution</span>
+            <span className="text-zinc-950 font-bold">Job Distribution</span>
           </CardTitle>
-          <CardDescription className="text-zinc-500">
+          <CardDescription className="text-zinc-600 text-xs">
             Scoring jobs grouped by their current queue status.
           </CardDescription>
         </div>
@@ -146,11 +109,10 @@ const JobStatusDonutChartComponent: React.FC<JobStatusDonutChartProps> = ({
             <button
               onClick={onRefresh}
               disabled={isRefreshing}
-              className="min-w-[40px] min-h-[40px] flex items-center justify-center text-zinc-600 hover:text-zinc-950 rounded-lg hover:bg-zinc-100 border border-zinc-200 transition-colors disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
-              title="Refresh Queue Metrics"
+              className="h-8 px-2.5 flex items-center justify-center text-zinc-700 hover:text-zinc-950 rounded-md hover:bg-zinc-100 border border-zinc-200 transition-colors disabled:opacity-50"
               aria-label="Refresh Queue Metrics"
             >
-              <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-zinc-900' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-zinc-900' : ''}`} />
             </button>
           )}
 
@@ -158,12 +120,11 @@ const JobStatusDonutChartComponent: React.FC<JobStatusDonutChartProps> = ({
           <div className="flex items-center bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 text-xs">
             <button
               onClick={() => setViewMode('chart')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 ${
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-md font-medium transition-colors ${
                 viewMode === 'chart'
                   ? 'bg-zinc-900 text-white shadow-sm font-semibold'
-                  : 'text-zinc-600 hover:text-zinc-900'
+                  : 'text-zinc-700 hover:text-zinc-950 hover:bg-zinc-200'
               }`}
-              title="Switch to Donut Chart"
               aria-label="Switch to Donut Chart"
             >
               <PieChartIcon className="w-3.5 h-3.5" />
@@ -171,12 +132,11 @@ const JobStatusDonutChartComponent: React.FC<JobStatusDonutChartProps> = ({
             </button>
             <button
               onClick={() => setViewMode('table')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 ${
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-md font-medium transition-colors ${
                 viewMode === 'table'
                   ? 'bg-zinc-900 text-white shadow-sm font-semibold'
-                  : 'text-zinc-600 hover:text-zinc-900'
+                  : 'text-zinc-700 hover:text-zinc-950 hover:bg-zinc-200'
               }`}
-              title="Switch to Accessible Table View"
               aria-label="Switch to Accessible Table View"
             >
               <TableIcon className="w-3.5 h-3.5" />
@@ -216,14 +176,13 @@ const JobStatusDonutChartComponent: React.FC<JobStatusDonutChartProps> = ({
               <span className="text-3xl font-black text-zinc-950 font-mono tracking-tight">
                 {total.toLocaleString()}
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-zinc-500">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-zinc-600">
                 Total Jobs
               </span>
             </div>
 
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Tooltip content={<CustomTooltip />} />
                 <Legend
                   verticalAlign="bottom"
                   align="center"
@@ -233,7 +192,7 @@ const JobStatusDonutChartComponent: React.FC<JobStatusDonutChartProps> = ({
                   formatter={(value) => {
                     const slice = slices.find((s) => s.name === value);
                     return (
-                      <span className="text-zinc-700 font-medium mr-2">
+                      <span className="text-zinc-800 font-medium mr-2">
                         {value}: <strong className="text-zinc-950 font-mono font-bold">{slice?.value.toLocaleString()}</strong>
                       </span>
                     );
@@ -251,8 +210,6 @@ const JobStatusDonutChartComponent: React.FC<JobStatusDonutChartProps> = ({
                   isAnimationActive={!prefersReducedMotion}
                   animationDuration={300}
                   animationEasing="ease-out"
-                  onMouseEnter={(_, index) => setHoveredSlice(slices[index]?.name || null)}
-                  onMouseLeave={() => setHoveredSlice(null)}
                 >
                   {slices.map((entry) => (
                     <Cell
@@ -260,8 +217,6 @@ const JobStatusDonutChartComponent: React.FC<JobStatusDonutChartProps> = ({
                       fill={entry.color}
                       stroke="#FFFFFF"
                       strokeWidth={2}
-                      className="cursor-pointer transition-opacity duration-200"
-                      opacity={hoveredSlice === null || hoveredSlice === entry.name ? 1 : 0.6}
                     />
                   ))}
                 </Pie>
