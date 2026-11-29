@@ -267,6 +267,12 @@ class BertEssayScoringModel(EssayScoringModel):
 
     def _initialize_default_components(self) -> None:
         """Initialize default encoder and tokenizer if dependencies are available."""
+        low_memory = os.getenv("LOW_MEMORY_MODE", "false").lower() in ("1", "true", "yes")
+        if low_memory:
+            logger.info("LOW_MEMORY_MODE active: using lightweight feature scoring engine (<50MB RAM) for resource-constrained hosting.")
+            self.is_loaded = True
+            return
+
         if (
             TRANSFORMERS_AVAILABLE
             and TORCH_AVAILABLE
