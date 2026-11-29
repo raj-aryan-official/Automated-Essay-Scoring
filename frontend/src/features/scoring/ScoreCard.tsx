@@ -1,16 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { EssayScoreResponse, EssayDetailResponse } from '../../api';
-import { ContextHelp } from '../../components/ui';
 import { useCountUp } from '../../hooks';
-import {
-  AlertTriangle,
-  AlertCircle,
-  Award,
-  Clock,
-  CheckCircle2,
-  Gauge,
-  ArrowRight,
-} from 'lucide-react';
+import { AlertTriangle, ArrowRight } from 'lucide-react';
 
 export interface ScoreCardProps {
   scoreData: EssayScoreResponse;
@@ -44,22 +35,20 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
   const rubricMax = scoreData.rubricMax ?? 12.0;
   const rubricSpan = Math.max(1, rubricMax - rubricMin);
 
-  // Animate the holistic score counting up (300ms cubic ease-out, zero delay)
+  // Count-up animation
   const animatedScore = useCountUp(holisticScore, rubricMin, 300);
 
-  // Normalized score between 0% and 100% of the rubric range
   const normalizedPercent = Math.round(
     Math.max(0, Math.min(1, (holisticScore - rubricMin) / rubricSpan)) * 100
   );
 
-  // Segmented Rubric Bands definition (4 standard academic tiers)
+  // Rubric Bands definition
   const bands = useMemo(() => {
     return [
       {
         key: 'below_basic',
         label: 'Below Basic',
         descriptor: 'Needs Revision',
-        icon: <AlertCircle className="w-3.5 h-3.5 text-zinc-500 shrink-0" aria-hidden="true" />,
         min: rubricMin,
         max: rubricMin + 0.25 * rubricSpan,
       },
@@ -67,7 +56,6 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
         key: 'basic',
         label: 'Basic',
         descriptor: 'Developing',
-        icon: <Clock className="w-3.5 h-3.5 text-zinc-500 shrink-0" aria-hidden="true" />,
         min: rubricMin + 0.25 * rubricSpan,
         max: rubricMin + 0.50 * rubricSpan,
       },
@@ -75,7 +63,6 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
         key: 'proficient',
         label: 'Proficient',
         descriptor: 'Meets Standard',
-        icon: <CheckCircle2 className="w-3.5 h-3.5 text-zinc-600 shrink-0" aria-hidden="true" />,
         min: rubricMin + 0.50 * rubricSpan,
         max: rubricMin + 0.75 * rubricSpan,
       },
@@ -83,14 +70,12 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
         key: 'advanced',
         label: 'Advanced',
         descriptor: 'Exceeds Standard',
-        icon: <Award className="w-3.5 h-3.5 text-zinc-800 shrink-0" aria-hidden="true" />,
         min: rubricMin + 0.75 * rubricSpan,
         max: rubricMax,
       },
     ];
   }, [rubricMin, rubricMax, rubricSpan]);
 
-  // Determine which band is active
   const activeBandIndex = useMemo(() => {
     const bandLower = (rubricBand || '').toLowerCase().replace(/\s+/g, '_');
     const indexByLabel = bands.findIndex(
@@ -98,7 +83,6 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
     );
     if (indexByLabel !== -1) return indexByLabel;
 
-    // Fallback: match by score range
     return bands.findIndex((b, idx) => {
       if (idx === bands.length - 1) return holisticScore >= b.min;
       return holisticScore >= b.min && holisticScore < b.max;
@@ -107,7 +91,6 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
 
   const activeBand = bands[activeBandIndex >= 0 ? activeBandIndex : 2];
 
-  // Model Confidence Categorization
   let confidenceLabel = 'High Confidence';
   if (confidence < 0.70) {
     confidenceLabel = 'Low Confidence';
@@ -116,8 +99,6 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
   }
 
   const [isScaleOpenMobile, setIsScaleOpenMobile] = useState<boolean>(true);
-
-  // Warning check: confidence drops below reviewer's slider threshold
   const isBelowThreshold = confidence < confidenceThreshold;
 
   return (
@@ -129,12 +110,9 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
           : 'bg-white'
       } border border-zinc-200 rounded-xl p-4 sm:p-5 transition-all mb-6 space-y-4 ${className}`}
     >
-      {/* ===================================================================
-          ROW 1: Dedicated 2-Section Layout: Score Group (Left) & Context/Confidence (Right)
-          Prevents any text collision across all screen sizes
-          =================================================================== */}
+      {/* ROW 1: Score & Metrics Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-200 pb-4">
-        {/* Score & Rubric Band Group */}
+        {/* Score & Rubric Band */}
         <div className="flex flex-wrap items-center gap-4 sm:gap-6 min-w-0">
           <div>
             <div className="flex items-center gap-2 mb-1">
@@ -168,25 +146,21 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
 
           {/* Assigned Band Pill */}
           <div className="flex flex-col gap-1">
-            <div className="flex items-center gap-1.5">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-zinc-600">
-                Assigned Band
-              </span>
-              <ContextHelp topic="rubricBand" position="bottom" />
-            </div>
+            <span className="text-[10px] uppercase font-bold tracking-wider text-zinc-600">
+              Assigned Band
+            </span>
             <div className="flex items-center">
               <span
                 id="rubric-band-badge"
-                className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-zinc-100 text-zinc-900 border border-zinc-300"
+                className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-zinc-900 text-white border border-zinc-900"
               >
-                <CheckCircle2 className="w-3.5 h-3.5 mr-1.5 text-zinc-700" />
                 {rubricBand || activeBand.label}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Right Section: Essay Details & Confidence Meter */}
+        {/* Right Section: Essay Details & Model Confidence Meter */}
         <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row items-start sm:items-center md:items-end lg:items-center gap-4">
           {essay && (
             <div className="flex flex-col text-xs text-zinc-600 space-y-1 max-w-xs">
@@ -208,12 +182,9 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
 
           {/* Model Confidence Meter */}
           <div className="flex flex-col items-start sm:items-end gap-1.5 shrink-0">
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600">
-                Model confidence
-              </span>
-              <ContextHelp topic="confidence" position="bottom" />
-            </div>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+              Model Confidence
+            </span>
 
             <div className="flex items-center gap-2.5">
               <div className="w-28 sm:w-32 h-2.5 bg-zinc-100 rounded-full overflow-hidden border border-zinc-200 p-0.5 flex items-center">
@@ -236,16 +207,12 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
         </div>
       </div>
 
-      {/* ===================================================================
-          ROW 2: Segmented Rubric-Band Bar
-          =================================================================== */}
+      {/* ROW 2: Segmented Rubric Band Scale */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between text-xs">
-          <div className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-zinc-800">
-            <Gauge className="w-3.5 h-3.5 text-zinc-700" />
-            <span>Rubric Band Scale</span>
-            <ContextHelp topic="rubricBand" position="bottom" />
-          </div>
+          <span className="font-bold uppercase tracking-wider text-zinc-800">
+            Rubric Band Scale
+          </span>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -276,18 +243,13 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1 gap-1">
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <span className={isCurrent ? 'text-white' : 'text-zinc-500'}>
-                        {band.icon}
-                      </span>
-                      <span
-                        className={`text-xs font-bold tracking-tight truncate ${
-                          isCurrent ? 'text-white font-black' : 'text-zinc-800'
-                        }`}
-                      >
-                        {band.label}
-                      </span>
-                    </div>
+                    <span
+                      className={`text-xs font-bold tracking-tight truncate ${
+                        isCurrent ? 'text-white font-black' : 'text-zinc-800'
+                      }`}
+                    >
+                      {band.label}
+                    </span>
                     {isCurrent && (
                       <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white text-zinc-950 uppercase tracking-wider shrink-0">
                         Current
@@ -310,16 +272,14 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
         )}
       </div>
 
-      {/* ===================================================================
-          ROW 3: Human Reviewer Override Chip (if applied)
-          =================================================================== */}
+      {/* ROW 3: Human Reviewer Override Chip */}
       {reviewerOverrideScore !== null && reviewerOverrideScore !== undefined && (
         <div
           id="reviewer-override-box"
           className="p-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs text-zinc-900 flex flex-wrap items-center justify-between gap-3 shadow-sm"
         >
           <div className="flex items-center gap-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-zinc-900" />
+            <div className="w-2 h-2 rounded-full bg-zinc-900" />
             <div>
               <span className="font-bold text-zinc-900 uppercase tracking-wider text-[11px]">
                 Teacher Reviewer Override:
@@ -338,19 +298,17 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
         </div>
       )}
 
-      {/* ===================================================================
-          ROW 4: "Low confidence - recommend human review" Warning Banner
-          =================================================================== */}
+      {/* ROW 4: Low Confidence Alert */}
       {isBelowThreshold && (
         <div
           id="confidence-threshold-warning"
           role="alert"
           className="p-4 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-950 flex items-start gap-3 shadow-sm animate-fade-in"
         >
-          <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+          <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
           <div className="flex-1 space-y-1">
-            <div className="font-bold text-amber-900 text-sm flex items-center gap-2">
-              <span>Low confidence - recommend human review</span>
+            <div className="font-bold text-amber-900 text-xs flex items-center gap-2">
+              <span>Low model confidence - teacher inspection recommended</span>
               <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-950 border border-amber-300">
                 {(confidence * 100).toFixed(1)}% &lt; {(confidenceThreshold * 100).toFixed(0)}%
               </span>
@@ -358,16 +316,15 @@ const ScoreCardComponent: React.FC<ScoreCardProps> = ({
             <p className="text-xs text-amber-900 leading-relaxed font-sans">
               The model certainty of{' '}
               <strong className="font-mono text-zinc-900">{(confidence * 100).toFixed(1)}%</strong> is below
-              your active confidence threshold (
+              the active confidence threshold (
               <strong className="font-mono text-zinc-900">{(confidenceThreshold * 100).toFixed(0)}%</strong>
-              ). This essay presents non-standard syntactical structures or borderline rubric traits.
-              Manual inspection in the Reviewer Override Panel is recommended before finalization.
+              ). Please review in the Teacher Review panel before finalization.
             </p>
           </div>
         </div>
       )}
 
-      {/* Footer Model Telemetry & Feedback Drawer Toggle */}
+      {/* Footer Model Telemetry */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 pt-2 border-t border-zinc-200">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] min-w-0">
           <span>Model:</span>

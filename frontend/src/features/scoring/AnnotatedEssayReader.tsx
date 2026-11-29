@@ -6,8 +6,6 @@ import {
   PenTool,
   Layers,
   Scale,
-  Eye,
-  EyeOff,
   Info,
 } from 'lucide-react';
 
@@ -211,7 +209,7 @@ const AnnotatedEssayReaderComponent: React.FC<AnnotatedEssayReaderProps> = ({
   return (
     <div className={`space-y-4 ${className}`}>
       {/* ===================================================================
-          TOOLBAR: Master Toggle + Visual Highlighting Legend
+          TOOLBAR: Highlights Toggle + Visual Dimension Legend
           =================================================================== */}
       <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs">
         {/* Left: Master Highlights Toggle */}
@@ -220,13 +218,8 @@ const AnnotatedEssayReaderComponent: React.FC<AnnotatedEssayReaderProps> = ({
             checked={showHighlights}
             onChange={onToggleHighlights}
             label={
-              <span className="flex items-center gap-1.5 font-bold text-xs text-zinc-800">
-                {showHighlights ? (
-                  <Eye className="w-3.5 h-3.5 text-zinc-700" />
-                ) : (
-                  <EyeOff className="w-3.5 h-3.5 text-zinc-400" />
-                )}
-                <span>Show Highlights</span>
+              <span className="font-semibold text-xs text-zinc-800">
+                Show Highlights
               </span>
             }
             size="sm"
@@ -242,7 +235,7 @@ const AnnotatedEssayReaderComponent: React.FC<AnnotatedEssayReaderProps> = ({
               </span>
             ) : (
               <span className="text-zinc-500">
-                {spans.length === 0 ? 'No API annotations' : 'Highlights disabled'}
+                {spans.length === 0 ? 'No annotations' : 'Highlights disabled'}
               </span>
             )}
           </span>
@@ -251,27 +244,27 @@ const AnnotatedEssayReaderComponent: React.FC<AnnotatedEssayReaderProps> = ({
         {/* Right: Legend Pills */}
         <div className="flex items-center gap-2 flex-wrap text-[11px]">
           <span
-            className="flex items-center gap-1 px-2 py-0.5 rounded border border-rose-200 bg-rose-50 text-rose-900"
-            title="Grammar: wavy underline"
+            className="flex items-center gap-1.5 px-2 py-0.5 rounded border border-rose-200 bg-rose-50 text-rose-900"
+            title="Grammar: underline"
           >
-            <span className="font-serif font-bold text-rose-600 text-xs leading-none">~</span>
-            <span>Grammar (Wavy)</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-600" />
+            <span>Grammar</span>
           </span>
 
           <span
-            className="flex items-center gap-1 px-2 py-0.5 rounded border border-amber-200 bg-amber-50 text-amber-900"
-            title="Coherence: soft background highlight"
+            className="flex items-center gap-1.5 px-2 py-0.5 rounded border border-amber-200 bg-amber-50 text-amber-900"
+            title="Coherence: background highlight"
           >
-            <span className="w-2 h-2 rounded-sm bg-amber-400" />
-            <span>Coherence (Soft BG)</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+            <span>Coherence</span>
           </span>
 
           <span
-            className="flex items-center gap-1 px-2 py-0.5 rounded border border-emerald-200 bg-emerald-50 text-emerald-900"
-            title="Argumentation: colored side marker"
+            className="flex items-center gap-1.5 px-2 py-0.5 rounded border border-emerald-200 bg-emerald-50 text-emerald-900"
+            title="Argumentation: side marker"
           >
-            <span className="w-1 h-2.5 bg-emerald-600 rounded-sm" />
-            <span>Argumentation (Marker)</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+            <span>Argumentation</span>
           </span>
         </div>
       </div>
@@ -288,11 +281,11 @@ const AnnotatedEssayReaderComponent: React.FC<AnnotatedEssayReaderProps> = ({
             >
               {/* Paragraph number in margin */}
               <span
-                className="w-10 pr-4 pt-0.5 text-right font-mono text-xs text-zinc-400 select-none shrink-0 group-hover:text-zinc-700 transition-colors"
+                className="w-8 pr-3 pt-0.5 text-right font-mono text-xs text-zinc-400 select-none shrink-0 group-hover:text-zinc-700 transition-colors"
                 title={`Paragraph ${para.index}`}
                 aria-label={`Paragraph ${para.index}`}
               >
-                ¶ {para.index}
+                {para.index}
               </span>
 
               {/* Paragraph body with crisp black readable text */}

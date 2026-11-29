@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react';
 import { DimensionScoreDetail } from '../../api';
 import { DimensionKey } from '../scoring/ControlRail';
-import { ContextHelp } from '../../components/ui';
 import {
   PenTool,
   Layers,
@@ -232,7 +231,6 @@ const DimensionCardComponent: React.FC<DimensionCardProps> = ({
                 <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-900">
                   {meta.title}
                 </h4>
-                <ContextHelp topic={dimKey} position="bottom" />
                 <span
                   className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border ${severityBadge.badgeClass}`}
                 >

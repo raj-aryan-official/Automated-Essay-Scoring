@@ -164,22 +164,22 @@ export const ContextHelp: React.FC<ContextHelpProps> = ({
         <div
           id={popoverId}
           role="tooltip"
-          className={`absolute z-50 w-72 sm:w-80 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 shadow-2xl text-left transform animate-modal-in select-text ${positionClasses}`}
+          className={`absolute z-50 w-72 sm:w-80 max-w-[calc(100vw-32px)] p-4 rounded-xl bg-white border border-zinc-200 shadow-xl text-left transform animate-modal-in select-text right-0 sm:right-auto ${positionClasses}`}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex items-start justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex items-start justify-between gap-2 pb-2 border-b border-zinc-100">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="p-1 rounded bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 shrink-0">
+              <div className="p-1 rounded bg-zinc-100 text-zinc-800 shrink-0">
                 <IconComponent className="w-3.5 h-3.5" />
               </div>
               <div className="min-w-0">
-                <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                <h4 className="text-xs font-bold text-zinc-900 truncate">
                   {title}
                 </h4>
                 {data?.badge && (
                   <span
-                    className={`inline-block text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded border ${data.badgeColor}`}
+                    className="inline-block text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border border-zinc-200 bg-zinc-50 text-zinc-700"
                   >
                     {data.badge}
                   </span>
@@ -191,22 +191,22 @@ export const ContextHelp: React.FC<ContextHelpProps> = ({
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Close help popover"
-              className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              className="text-zinc-400 hover:text-zinc-700 p-0.5 rounded hover:bg-zinc-100 focus:outline-none"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
 
           {/* Body */}
-          <div className="py-2.5 space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-            <p className="font-medium text-slate-800 dark:text-slate-200">{summary}</p>
-            {details && <p className="text-[11px] text-slate-500 dark:text-slate-400">{details}</p>}
+          <div className="py-2.5 space-y-2 text-xs text-zinc-600 leading-relaxed font-sans">
+            <p className="font-medium text-zinc-900">{summary}</p>
+            {details && <p className="text-[11px] text-zinc-500">{details}</p>}
           </div>
 
           {/* Footer Tip */}
           {tip && (
-            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-start gap-1.5 text-[10px] text-primary-700 dark:text-primary-300 bg-primary-50/60 dark:bg-primary-950/40 p-2 rounded-lg">
-              <span className="font-bold shrink-0">Teacher Tip:</span>
+            <div className="pt-2 border-t border-zinc-100 flex items-start gap-1.5 text-[10px] text-zinc-800 bg-zinc-50 p-2 rounded-lg">
+              <span className="font-bold shrink-0">Note:</span>
               <span>{tip}</span>
             </div>
           )}
