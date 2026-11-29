@@ -83,9 +83,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           : 'w-64'
       }`}
     >
-      {/* Top Branding Section with Clickable Logo */}
-      <div>
-        <div className="h-16 flex items-center justify-between px-4 border-b border-zinc-200">
+      {/* Top Branding Section with Clickable Logo and Navigation */}
+      <div className="flex-1 flex flex-col min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none]">
+        <div className="h-16 flex items-center justify-between px-4 border-b border-zinc-200 shrink-0 bg-white sticky top-0 z-10">
           <Link
             to="/dashboard"
             onClick={onItemClick}
@@ -180,7 +180,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bottom User Role Summary Badge */}
-      <div className="p-3 border-t border-zinc-200">
+      <div className="p-3 border-t border-zinc-200 shrink-0 bg-white">
         <div
           className={`flex items-center gap-2.5 p-2 rounded-md bg-zinc-50 border border-zinc-200 ${
             isCollapsed && !isMobileDrawer ? 'justify-center p-1' : ''

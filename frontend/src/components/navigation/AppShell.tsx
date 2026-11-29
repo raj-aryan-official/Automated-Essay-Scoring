@@ -57,9 +57,21 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
         Skip to main content
       </a>
 
-      <div className="flex-1 flex overflow-hidden min-w-0 max-w-full">
-        {/* Desktop & Tablet Sidebar */}
-        <div className="hidden md:flex shrink-0 h-screen sticky top-0 z-20">
+      <div className="flex-1 flex min-w-0 max-w-full relative">
+        {/* Frozen Spacer for Desktop/Tablet to prevent content underlap */}
+        <div
+          className={`hidden md:block shrink-0 transition-all duration-200 ${
+            isCollapsed ? 'w-[72px]' : 'w-64'
+          }`}
+          aria-hidden="true"
+        />
+
+        {/* Desktop & Tablet Sidebar - Truly Frozen (position: fixed) */}
+        <div
+          className={`hidden md:flex fixed top-0 left-0 bottom-0 h-screen z-20 transition-all duration-200 ${
+            isCollapsed ? 'w-[72px]' : 'w-64'
+          }`}
+        >
           <Sidebar
             isCollapsed={isCollapsed}
             onToggleCollapse={() => setIsCollapsed((prev) => !prev)}
