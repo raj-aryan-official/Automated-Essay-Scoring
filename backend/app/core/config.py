@@ -114,6 +114,17 @@ class Settings(BaseSettings):
         raw_db_url = data.get("DATABASE_URL") or data.get("database_url") or default_async
         raw_sync_url = data.get("DATABASE_SYNC_URL") or data.get("database_sync_url")
 
+        # If placeholder credentials from examples are detected, fallback to sqlite immediately to prevent 20s DNS blocking
+        if (
+            "@HOST" in raw_db_url
+            or "USERNAME:PASSWORD" in raw_db_url
+            or "HOST:5432" in raw_db_url
+            or "@HOST" in (raw_sync_url or "")
+            or "USERNAME:PASSWORD" in (raw_sync_url or "")
+        ):
+            raw_db_url = "sqlite:///./local_dev.db"
+            raw_sync_url = "sqlite:///./local_dev.db"
+
         # Fix cloud provider formats (e.g. Render / Supabase 'postgres://')
         normalized_async = raw_db_url
         if normalized_async.startswith("postgres://"):
@@ -122,13 +133,17 @@ class Settings(BaseSettings):
             normalized_async = normalized_async.replace("postgresql://", "postgresql+asyncpg://", 1)
         data["DATABASE_URL"] = normalized_async
 
-        if not raw_sync_url or (raw_sync_url == default_sync and raw_db_url != default_async):
+        if raw_sync_url == "sqlite:///./local_dev.db":
+            data["DATABASE_SYNC_URL"] = "sqlite:///./local_dev.db"
+        elif not raw_sync_url or (raw_sync_url == default_sync and raw_db_url != default_async):
             sync_derived = normalized_async.replace("+asyncpg", "").replace("asyncpg://", "postgresql://")
             if sync_derived.startswith("postgres://"):
                 sync_derived = sync_derived.replace("postgres://", "postgresql://", 1)
             data["DATABASE_SYNC_URL"] = sync_derived
         elif raw_sync_url and raw_sync_url.startswith("postgres://"):
             data["DATABASE_SYNC_URL"] = raw_sync_url.replace("postgres://", "postgresql://", 1)
+        elif raw_sync_url:
+            data["DATABASE_SYNC_URL"] = raw_sync_url
 
         # Parse BACKEND_CORS_ORIGINS if string
         cors = data.get("BACKEND_CORS_ORIGINS") or data.get("backend_cors_origins")

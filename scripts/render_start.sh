@@ -11,6 +11,7 @@ echo "=== Automated Essay Scoring — Render Production Startup ==="
 export PYTHONPATH="${PYTHONPATH}:$(pwd)/backend:$(pwd)/inference"
 export INFERENCE_DEVICE="${INFERENCE_DEVICE:-cpu}"
 export EMBEDDED_WORKER="true"
+export LOW_MEMORY_MODE="true"
 
 PORT="${PORT:-8000}"
 echo "Launching FastAPI Uvicorn ASGI server on 0.0.0.0:${PORT}..."
