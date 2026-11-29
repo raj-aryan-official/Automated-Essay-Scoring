@@ -20,12 +20,12 @@ const IN_FLIGHT_STATUSES = ['QUEUED', 'PROCESSING'];
 const FAILED_STATUSES = ['PROCESSING_FAILED', 'FAILED'];
 
 const statusPillClass = (status?: string): string => {
-  if (status === 'FINALIZED') return 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border-zinc-300 dark:border-zinc-700';
-  if (status === 'SCORED' || status === 'FEEDBACK_READY') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-  if (status === 'UNDER_REVIEW') return 'bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border-zinc-300 dark:border-zinc-700';
-  if (status === 'PROCESSING') return 'bg-sky-50 text-sky-700 border-sky-200';
-  if (FAILED_STATUSES.includes(status ?? '')) return 'bg-rose-50 text-rose-700 border-rose-200';
-  return 'bg-amber-50 text-amber-700 border-amber-200';
+  if (status === 'FINALIZED') return 'bg-zinc-100 text-zinc-900 border-zinc-300';
+  if (status === 'SCORED' || status === 'FEEDBACK_READY') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+  if (status === 'UNDER_REVIEW') return 'bg-zinc-100 text-zinc-800 border-zinc-300';
+  if (status === 'PROCESSING') return 'bg-sky-50 text-sky-800 border-sky-200';
+  if (FAILED_STATUSES.includes(status ?? '')) return 'bg-rose-50 text-rose-800 border-rose-200';
+  return 'bg-amber-50 text-amber-800 border-amber-200';
 };
 
 export const EssayDetailPage: React.FC = () => {

@@ -52,11 +52,11 @@ export const Slider: React.FC<SliderProps> = ({
     <div className={`w-full flex flex-col space-y-2 select-none ${containerClassName}`}>
       <div className="flex items-center justify-between text-xs">
         {label && (
-          <label htmlFor={sliderId} className="font-semibold text-slate-700 dark:text-slate-300">
+          <label htmlFor={sliderId} className="font-semibold text-zinc-800">
             {label}
           </label>
         )}
-        <span className="font-mono font-semibold text-primary-700 dark:text-primary-300 bg-primary-50 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-800/40 px-2 py-0.5 rounded text-[11px]">
+        <span className="font-mono font-semibold text-zinc-900 bg-zinc-100 border border-zinc-200 px-2 py-0.5 rounded text-[11px]">
           {formatValue(currentValue)}
         </span>
       </div>
@@ -75,23 +75,23 @@ export const Slider: React.FC<SliderProps> = ({
           aria-valuemax={max}
           aria-valuenow={currentValue}
           aria-valuetext={formatValue(currentValue)}
-          className={`w-full h-2 rounded-lg appearance-none cursor-pointer bg-slate-200 dark:bg-slate-800
-            focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900
+          className={`w-full h-2 rounded-lg appearance-none cursor-pointer bg-zinc-200
+            focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:ring-offset-white
             disabled:opacity-50 disabled:cursor-not-allowed
             [&::-webkit-slider-thumb]:appearance-none
             [&::-webkit-slider-thumb]:w-4
             [&::-webkit-slider-thumb]:h-4
             [&::-webkit-slider-thumb]:rounded-full
-            [&::-webkit-slider-thumb]:bg-primary-500
-            [&::-webkit-slider-thumb]:shadow-md
+            [&::-webkit-slider-thumb]:bg-zinc-900
+            [&::-webkit-slider-thumb]:shadow-sm
             [&::-webkit-slider-thumb]:border-2
-            [&::-webkit-slider-thumb]:border-white dark:[&::-webkit-slider-thumb]:border-slate-900
+            [&::-webkit-slider-thumb]:border-white
             [&::-webkit-slider-thumb]:transition-transform
             [&::-webkit-slider-thumb]:hover:scale-110
             [&::-webkit-slider-thumb]:active:scale-95
             ${className}`}
           style={{
-            background: `linear-gradient(to right, var(--color-primary-600, #6366f1) 0%, var(--color-primary-600, #6366f1) ${percentage}%, var(--color-surface-subtle, rgba(148, 163, 184, 0.25)) ${percentage}%, var(--color-surface-subtle, rgba(148, 163, 184, 0.25)) 100%)`,
+            background: `linear-gradient(to right, #18181b 0%, #18181b ${percentage}%, #e4e4e7 ${percentage}%, #e4e4e7 100%)`,
           }}
           {...props}
         />

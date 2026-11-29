@@ -498,10 +498,10 @@ export const ScoreWorkspace: React.FC<ScoreWorkspaceProps> = ({
                       aria-selected={isSelected}
                       aria-controls={`mobile-tabpanel-${tab.key}`}
                       onClick={() => setMobileDimensionTab(tab.key)}
-                      className={`min-h-[44px] px-2 py-2 rounded-lg flex flex-col items-center justify-center gap-1 transition-all text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
+                      className={`min-h-[44px] px-2 py-2 rounded-lg flex flex-col items-center justify-center gap-1 transition-all text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 ${
                         isSelected
-                          ? 'bg-primary-600 text-white font-bold shadow-md shadow-primary-900/20'
-                          : 'text-slate-600 hover:text-slate-900 hover:bg-white font-medium'
+                          ? 'bg-zinc-900 text-white font-bold shadow-sm'
+                          : 'text-zinc-600 hover:text-zinc-900 hover:bg-white font-medium'
                       }`}
                     >
                       <div className="flex items-center gap-1">

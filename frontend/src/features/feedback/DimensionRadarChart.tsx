@@ -10,15 +10,13 @@ export interface DimensionRadarChartProps {
   className?: string;
 }
 
-// WHY: Lightweight, zero-dependency SVG 3-axis radar chart visualizing Grammar, Coherence, and Argumentation sub-scores.
 const DimensionRadarChartComponent: React.FC<DimensionRadarChartProps> = ({
   dimensions,
-  activeDimensions,
+  activeDimensions: _activeDimensions,
   rubricMin = 2.0,
   rubricMax = 12.0,
   className = '',
 }) => {
-  // Extract sub-scores for the 3 core dimensions
   const getSubScore = (key: DimensionKey): number => {
     const found = dimensions.find((d) => d.dimension.toLowerCase().trim() === key);
     return found?.score ?? found?.subScore ?? (rubricMin + (rubricMax - rubricMin) * 0.7);
@@ -28,7 +26,6 @@ const DimensionRadarChartComponent: React.FC<DimensionRadarChartProps> = ({
   const coherenceScore = getSubScore('coherence');
   const argumentScore = getSubScore('argumentation');
 
-  // Normalize scores to [0.15, 1.0] for visible triangular geometry
   const span = Math.max(1, rubricMax - rubricMin);
   const normalize = (score: number): number => {
     const raw = (score - rubricMin) / span;
@@ -39,17 +36,14 @@ const DimensionRadarChartComponent: React.FC<DimensionRadarChartProps> = ({
   const cNorm = normalize(coherenceScore);
   const aNorm = normalize(argumentScore);
 
-  // SVG Geometry constants
   const cx = 150;
   const cy = 95;
   const maxR = 60;
-  const cos30 = 0.866025; // Math.cos(Math.PI / 6)
-  const sin30 = 0.5; // Math.sin(Math.PI / 6)
+  const cos30 = 0.866025;
+  const sin30 = 0.5;
 
-  // Guideline concentric triangles at 33%, 66%, 100%
   const levels = [0.33, 0.66, 1.0];
 
-  // Data vertices (Angles: Grammar = -90°, Coherence = 30°, Argumentation = 150°)
   const pGrammar = {
     x: cx,
     y: cy - maxR * gNorm,
@@ -64,27 +58,24 @@ const DimensionRadarChartComponent: React.FC<DimensionRadarChartProps> = ({
   };
 
   const dataPolygon = `${pGrammar.x},${pGrammar.y} ${pCoherence.x},${pCoherence.y} ${pArgument.x},${pArgument.y}`;
-
-  // Average sub-score
   const avgSubScore = (grammarScore + coherenceScore + argumentScore) / 3;
 
   return (
     <div
-      className={`bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 rounded-xl p-4 shadow-inner space-y-2 backdrop-blur-sm ${className}`}
+      className={`bg-white border border-zinc-200 rounded-xl p-4 shadow-sm space-y-2 ${className}`}
     >
-      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/80 pb-2">
+      <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
         <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-primary-500 dark:bg-primary-400" />
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+          <div className="w-2 h-2 rounded-full bg-zinc-900" />
+          <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-900">
             Dimensional Profile
           </h3>
         </div>
-        <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-          Avg: <strong className="text-primary-600 dark:text-primary-300">{avgSubScore.toFixed(1)}</strong> / {rubricMax.toFixed(1)}
+        <span className="font-mono text-[11px] text-zinc-600">
+          Avg: <strong className="text-zinc-900">{avgSubScore.toFixed(1)}</strong> / {rubricMax.toFixed(1)}
         </span>
       </div>
 
-      {/* Responsive SVG Radar Chart */}
       <div className="relative flex justify-center py-1">
         <svg
           viewBox="0 0 300 190"
@@ -92,18 +83,6 @@ const DimensionRadarChartComponent: React.FC<DimensionRadarChartProps> = ({
           role="img"
           aria-label="3-axis radar chart summarizing Grammar, Coherence, and Argumentation scores"
         >
-          <defs>
-            <linearGradient id="radarGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#6366f1" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.15" />
-            </linearGradient>
-            <filter id="radarGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
-          </defs>
-
-          {/* Concentric Guide Triangles */}
           {levels.map((lvl) => {
             const p0 = `${cx},${cy - maxR * lvl}`;
             const p1 = `${cx + maxR * lvl * cos30},${cy + maxR * lvl * sin30}`;
@@ -113,158 +92,134 @@ const DimensionRadarChartComponent: React.FC<DimensionRadarChartProps> = ({
                 key={lvl}
                 points={`${p0} ${p1} ${p2}`}
                 fill="none"
-                stroke="currentColor"
-                className="text-slate-300 dark:text-slate-800"
+                stroke="#e4e4e7"
                 strokeWidth="1"
                 strokeDasharray={lvl === 1.0 ? 'none' : '3,3'}
               />
             );
           })}
 
-          {/* Radial Axis Spokes */}
           <line
             x1={cx}
             y1={cy}
             x2={cx}
             y2={cy - maxR}
-            stroke="currentColor"
-            className="text-slate-400 dark:text-slate-700/80"
-            strokeWidth="1.2"
+            stroke="#e4e4e7"
+            strokeWidth="1"
           />
           <line
             x1={cx}
             y1={cy}
             x2={cx + maxR * cos30}
             y2={cy + maxR * sin30}
-            stroke="currentColor"
-            className="text-slate-400 dark:text-slate-700/80"
-            strokeWidth="1.2"
+            stroke="#e4e4e7"
+            strokeWidth="1"
           />
           <line
             x1={cx}
             y1={cy}
             x2={cx - maxR * cos30}
             y2={cy + maxR * sin30}
-            stroke="currentColor"
-            className="text-slate-400 dark:text-slate-700/80"
-            strokeWidth="1.2"
+            stroke="#e4e4e7"
+            strokeWidth="1"
           />
 
-          {/* Shaded Data Polygon */}
           <polygon
             points={dataPolygon}
-            fill="url(#radarGradient)"
-            stroke="#818cf8"
-            strokeWidth="2.5"
+            fill="rgba(24, 24, 27, 0.06)"
+            stroke="#18181b"
+            strokeWidth="1.5"
             strokeLinejoin="round"
-            filter="url(#radarGlow)"
-            className="transition-all duration-300 ease-out motion-reduce:transition-none"
+            className="transition-all duration-500 ease-out"
           />
 
-          {/* Vertex Markers */}
           <circle
             cx={pGrammar.x}
             cy={pGrammar.y}
-            r="4.5"
-            className={`transition-all duration-300 motion-reduce:transition-none ${
-              activeDimensions.grammar ? 'fill-rose-500 dark:fill-rose-400 stroke-white dark:stroke-slate-900' : 'fill-slate-400 dark:fill-slate-600 stroke-white dark:stroke-slate-800'
-            }`}
-            strokeWidth="2"
+            r="3.5"
+            className="transition-all duration-500 fill-zinc-900 stroke-white stroke-2"
           />
           <circle
             cx={pCoherence.x}
             cy={pCoherence.y}
-            r="4.5"
-            className={`transition-all duration-300 motion-reduce:transition-none ${
-              activeDimensions.coherence ? 'fill-amber-500 dark:fill-amber-400 stroke-white dark:stroke-slate-900' : 'fill-slate-400 dark:fill-slate-600 stroke-white dark:stroke-slate-800'
-            }`}
-            strokeWidth="2"
+            r="3.5"
+            className="transition-all duration-500 fill-zinc-900 stroke-white stroke-2"
           />
           <circle
             cx={pArgument.x}
             cy={pArgument.y}
-            r="4.5"
-            className={`transition-all duration-300 motion-reduce:transition-none ${
-              activeDimensions.argumentation ? 'fill-emerald-500 dark:fill-emerald-400 stroke-white dark:stroke-slate-900' : 'fill-slate-400 dark:fill-slate-600 stroke-white dark:stroke-slate-800'
-            }`}
-            strokeWidth="2"
+            r="3.5"
+            className="transition-all duration-500 fill-zinc-900 stroke-white stroke-2"
           />
 
-          {/* Top Axis Label: Grammar */}
-          <g transform={`translate(${cx}, ${cy - maxR - 16})`}>
-            <text
-              textAnchor="middle"
-              className={`text-[11px] font-bold font-sans transition-colors ${
-                activeDimensions.grammar ? 'fill-rose-700 dark:fill-rose-300' : 'fill-slate-500'
-              }`}
-            >
-              Grammar
-            </text>
-            <text
-              textAnchor="middle"
-              y="11"
-              className="text-[10px] font-mono fill-slate-600 dark:fill-slate-400 font-semibold"
-            >
-              {grammarScore.toFixed(1)}
-            </text>
-          </g>
+          <text
+            x={cx}
+            y={cy - maxR - 10}
+            textAnchor="middle"
+            className="text-[11px] font-bold fill-zinc-900"
+          >
+            Grammar
+          </text>
+          <text
+            x={cx}
+            y={cy - maxR - 1}
+            textAnchor="middle"
+            className="text-[10px] font-mono fill-zinc-600 font-semibold"
+          >
+            {grammarScore.toFixed(1)}
+          </text>
 
-          {/* Bottom Right Axis Label: Coherence */}
-          <g transform={`translate(${cx + maxR * cos30 + 14}, ${cy + maxR * sin30 + 10})`}>
-            <text
-              textAnchor="start"
-              className={`text-[11px] font-bold font-sans transition-colors ${
-                activeDimensions.coherence ? 'fill-amber-800 dark:fill-amber-300' : 'fill-slate-500'
-              }`}
-            >
-              Coherence
-            </text>
-            <text
-              textAnchor="start"
-              y="11"
-              className="text-[10px] font-mono fill-slate-600 dark:fill-slate-400 font-semibold"
-            >
-              {coherenceScore.toFixed(1)}
-            </text>
-          </g>
+          <text
+            x={cx + maxR * cos30 + 10}
+            y={cy + maxR * sin30 + 12}
+            textAnchor="start"
+            className="text-[11px] font-bold fill-zinc-900"
+          >
+            Coherence
+          </text>
+          <text
+            x={cx + maxR * cos30 + 10}
+            y={cy + maxR * sin30 + 23}
+            textAnchor="start"
+            className="text-[10px] font-mono fill-zinc-600 font-semibold"
+          >
+            {coherenceScore.toFixed(1)}
+          </text>
 
-          {/* Bottom Left Axis Label: Argumentation */}
-          <g transform={`translate(${cx - maxR * cos30 - 14}, ${cy + maxR * sin30 + 10})`}>
-            <text
-              textAnchor="end"
-              className={`text-[11px] font-bold font-sans transition-colors ${
-                activeDimensions.argumentation ? 'fill-emerald-800 dark:fill-emerald-300' : 'fill-slate-500'
-              }`}
-            >
-              Argumentation
-            </text>
-            <text
-              textAnchor="end"
-              y="11"
-              className="text-[10px] font-mono fill-slate-600 dark:fill-slate-400 font-semibold"
-            >
-              {argumentScore.toFixed(1)}
-            </text>
-          </g>
+          <text
+            x={cx - maxR * cos30 - 10}
+            y={cy + maxR * sin30 + 12}
+            textAnchor="end"
+            className="text-[11px] font-bold fill-zinc-900"
+          >
+            Argumentation
+          </text>
+          <text
+            x={cx - maxR * cos30 - 10}
+            y={cy + maxR * sin30 + 23}
+            textAnchor="end"
+            className="text-[10px] font-mono fill-zinc-600 font-semibold"
+          >
+            {argumentScore.toFixed(1)}
+          </text>
         </svg>
       </div>
 
-      {/* Bottom Dimension Legend Chips */}
-      <div className="grid grid-cols-3 gap-1.5 pt-1 border-t border-slate-200 dark:border-slate-800/60 text-[10px] font-mono">
-        <div className="flex items-center justify-center gap-1.5 py-1 px-2 rounded bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 dark:bg-rose-400" />
-          <span className="text-slate-500 dark:text-slate-400">Grammar:</span>
-          <span className="font-bold text-slate-900 dark:text-white">{grammarScore.toFixed(1)}</span>
+      <div className="grid grid-cols-3 gap-1.5 pt-1 border-t border-zinc-200 text-[10px] font-mono">
+        <div className="flex items-center justify-center gap-1.5 py-1 px-2 rounded bg-zinc-50 border border-zinc-200">
+          <span className="w-1.5 h-1.5 rounded-full bg-zinc-900" />
+          <span className="text-zinc-600">Grammar:</span>
+          <span className="font-bold text-zinc-900">{grammarScore.toFixed(1)}</span>
         </div>
-        <div className="flex items-center justify-center gap-1.5 py-1 px-2 rounded bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-500 dark:bg-amber-400" />
-          <span className="text-slate-500 dark:text-slate-400">Coherence:</span>
-          <span className="font-bold text-slate-900 dark:text-white">{coherenceScore.toFixed(1)}</span>
+        <div className="flex items-center justify-center gap-1.5 py-1 px-2 rounded bg-zinc-50 border border-zinc-200">
+          <span className="w-1.5 h-1.5 rounded-full bg-zinc-900" />
+          <span className="text-zinc-600">Coherence:</span>
+          <span className="font-bold text-zinc-900">{coherenceScore.toFixed(1)}</span>
         </div>
-        <div className="flex items-center justify-center gap-1.5 py-1 px-2 rounded bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
-          <span className="text-slate-500 dark:text-slate-400">Arg:</span>
-          <span className="font-bold text-slate-900 dark:text-white">{argumentScore.toFixed(1)}</span>
+        <div className="flex items-center justify-center gap-1.5 py-1 px-2 rounded bg-zinc-50 border border-zinc-200">
+          <span className="w-1.5 h-1.5 rounded-full bg-zinc-900" />
+          <span className="text-zinc-600">Arg:</span>
+          <span className="font-bold text-zinc-900">{argumentScore.toFixed(1)}</span>
         </div>
       </div>
     </div>

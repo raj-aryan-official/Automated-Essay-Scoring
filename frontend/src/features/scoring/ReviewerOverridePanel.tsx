@@ -8,7 +8,7 @@ import {
   TrendingDown,
   Minus,
   Plus,
-  Bot,
+  FileText,
   UserCheck,
   CheckCircle2,
   AlertCircle,
@@ -48,7 +48,6 @@ const QUICK_REASONS = [
 
 const MIN_REASON_CHARS = 15;
 
-// WHY: Human-in-the-loop Reviewer Override Panel with side-by-side delta, rubric bounds slider/stepper, mandatory rationale with character minimum & chips, confirmation modal, and audit trail timeline.
 export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
   essayId,
   scoreData,
@@ -138,7 +137,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
     setIsConfirmOpen(true);
   };
 
-  // Final submit execution (triggered from Confirm Modal or direct submit)
+  // Final submit execution
   const executeSubmit = async () => {
     setError(null);
     setSuccessMessage(null);
@@ -150,7 +149,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
         reviewer_override_reason: overrideReason.trim(),
       });
 
-      setSuccessMessage('Reviewer override applied and essay finalized successfully!');
+      setSuccessMessage('Reviewer override applied and essay finalized successfully.');
       setIsConfirmOpen(false);
       setIsEditing(false);
       onReviewSubmitted(updatedScore);
@@ -169,360 +168,336 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
   return (
     <div
       id="reviewer-override-panel"
-      className={`bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xl backdrop-blur space-y-4 ${className}`}
+      className={`bg-white border border-zinc-200 rounded-xl p-5 shadow-sm space-y-4 ${className}`}
     >
-      {/* ===================================================================
-          HEADER: Title, Audit Badge, and Role Simulation Selector
-          =================================================================== */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800/80 pb-3">
+      {/* HEADER */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
         <div className="flex items-center space-x-2">
-          <div className="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100">
+          <div className="p-1.5 rounded-lg bg-zinc-100 border border-zinc-200 text-zinc-900">
             <ShieldCheck className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-800">
               Reviewer Override Panel
             </h3>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+            <p className="text-[10px] text-zinc-500 font-mono">
               Rubric Range: {rubricMin.toFixed(1)} - {rubricMax.toFixed(1)}
             </p>
           </div>
         </div>
-
       </div>
 
-      {/* ===================================================================
-          OVERRIDE FORM
-          =================================================================== */}
+      {/* OVERRIDE FORM */}
       <div className="space-y-4">
-          {/* Error Banner */}
-          {error && (
-            <div className="p-3 bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-lg text-xs flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-              <span>{error}</span>
-            </div>
-          )}
+        {error && (
+          <div className="p-3 bg-rose-50 border border-rose-200 text-rose-900 rounded-lg text-xs flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <span>{error}</span>
+          </div>
+        )}
 
-          {/* Success Banner */}
-          {successMessage && (
-            <div
-              id="override-success-banner"
-              className="p-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 rounded-lg text-xs flex items-center gap-2"
-            >
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>{successMessage}</span>
-            </div>
-          )}
+        {successMessage && (
+          <div
+            id="override-success-banner"
+            className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg text-xs flex items-center gap-2"
+          >
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>{successMessage}</span>
+          </div>
+        )}
 
-          {/* ===================================================================
-              AUDIT TRAIL TIMELINE (When override is finalized and not editing)
-              =================================================================== */}
-          {hasExistingOverride && !isEditing ? (
-            <div id="override-finalized-card" className="space-y-4">
-              <div className="p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 rounded-xl space-y-3.5">
-                <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2">
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-zinc-900 dark:text-zinc-100" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
-                      Audit Trail Timeline
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-bold">
-                    FINALIZED
+        {/* AUDIT TRAIL TIMELINE */}
+        {hasExistingOverride && !isEditing ? (
+          <div id="override-finalized-card" className="space-y-4">
+            <div className="p-4 bg-zinc-50 border border-zinc-200 rounded-xl space-y-3.5">
+              <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-zinc-900" />
+                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-900">
+                    Audit Trail Timeline
                   </span>
                 </div>
-
-                {/* Timeline Events */}
-                <div className="relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-300 dark:before:bg-slate-700">
-                  {/* Event 1: Automated Model Inference */}
-                  <div className="relative text-xs space-y-1">
-                    <div className="absolute -left-6 top-0.5 w-4 h-4 rounded-full bg-white dark:bg-slate-900 border-2 border-primary-500 flex items-center justify-center">
-                      <Bot className="w-2.5 h-2.5 text-primary-600 dark:text-primary-400" />
-                    </div>
-                    <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-                      <span className="font-semibold text-slate-700 dark:text-slate-300">Automated AI Assessment</span>
-                      <span className="text-[10px] font-mono">
-                        {scoreData.modelVersion || 'unregistered'}
-                      </span>
-                    </div>
-                    <div className="text-[11px] text-slate-600 dark:text-slate-400 font-mono">
-                      Initial Holistic Score:{' '}
-                      <span className="text-slate-900 dark:text-white font-bold">
-                        {scoreData.holisticScore.toFixed(2)}
-                      </span>{' '}
-                      / {rubricMax.toFixed(1)} ({scoreData.rubricBand})
-                    </div>
-                  </div>
-
-                  {/* Event 2: Human Educator Override */}
-                  <div className="relative text-xs space-y-1.5">
-                    <div className="absolute -left-6 top-0.5 w-4 h-4 rounded-full bg-zinc-900 dark:bg-zinc-100 border-2 border-white dark:border-zinc-900 flex items-center justify-center">
-                      <UserCheck className="w-2.5 h-2.5 text-white" />
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-zinc-900 dark:text-zinc-100">
-                        {user?.email || 'Teacher (Reviewer)'}
-                      </span>
-                      <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-slate-400 dark:text-slate-500" />
-                        {scoreData.reviewerOverrideAt
-                          ? new Date(scoreData.reviewerOverrideAt).toLocaleString()
-                          : 'Recorded'}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-[11px] shadow-sm">
-                      <span className="text-slate-500 dark:text-slate-400">Transition:</span>
-                      <span className="line-through text-slate-400 dark:text-slate-500 font-mono">
-                        {scoreData.holisticScore.toFixed(2)}
-                      </span>
-                      <span className="text-slate-400">&rarr;</span>
-                      <span className="text-slate-900 dark:text-white font-mono font-bold text-sm">
-                        {scoreData.reviewerOverrideScore?.toFixed(2)}
-                      </span>
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 font-semibold border border-zinc-300 dark:border-zinc-700">
-                        {deltaFormatted}
-                      </span>
-                    </div>
-
-                    <p className="text-xs text-slate-700 dark:text-slate-300 italic bg-white/80 dark:bg-slate-950/60 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800/80">
-                      &ldquo;{scoreData.reviewerOverrideReason}&rdquo;
-                    </p>
-                  </div>
-                </div>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-zinc-200 border border-zinc-300 text-zinc-900 font-bold">
+                  FINALIZED
+                </span>
               </div>
 
-              {/* Action Button: Modify Override */}
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  id="btn-edit-override"
-                  onClick={() => setIsEditing(true)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white text-xs font-semibold border border-slate-300 dark:border-slate-700 transition flex items-center gap-1.5"
+              <div className="relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-zinc-300">
+                {/* Event 1: Automated Model Inference */}
+                <div className="relative text-xs space-y-1">
+                  <div className="absolute -left-6 top-0.5 w-4 h-4 rounded-full bg-white border-2 border-zinc-700 flex items-center justify-center">
+                    <FileText className="w-2.5 h-2.5 text-zinc-700" />
+                  </div>
+                  <div className="flex items-center justify-between text-zinc-600">
+                    <span className="font-semibold text-zinc-800">Automated Model Assessment</span>
+                    <span className="text-[10px] font-mono">
+                      {scoreData.modelVersion || 'unregistered'}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-zinc-600 font-mono">
+                    Initial Holistic Score:{' '}
+                    <span className="text-zinc-900 font-bold">
+                      {scoreData.holisticScore.toFixed(2)}
+                    </span>{' '}
+                    / {rubricMax.toFixed(1)} ({scoreData.rubricBand})
+                  </div>
+                </div>
+
+                {/* Event 2: Human Educator Override */}
+                <div className="relative text-xs space-y-1.5">
+                  <div className="absolute -left-6 top-0.5 w-4 h-4 rounded-full bg-zinc-900 border-2 border-white flex items-center justify-center">
+                    <UserCheck className="w-2.5 h-2.5 text-white" />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-zinc-900">
+                      {user?.email || 'Teacher (Reviewer)'}
+                    </span>
+                    <span className="text-[10px] text-zinc-500 font-mono flex items-center gap-1">
+                      <Clock className="w-3 h-3 text-zinc-400" />
+                      {scoreData.reviewerOverrideAt
+                        ? new Date(scoreData.reviewerOverrideAt).toLocaleString()
+                        : 'Recorded'}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2 p-2 rounded-lg bg-white border border-zinc-200 text-[11px] shadow-sm">
+                    <span className="text-zinc-500">Transition:</span>
+                    <span className="line-through text-zinc-400 font-mono">
+                      {scoreData.holisticScore.toFixed(2)}
+                    </span>
+                    <span className="text-zinc-400">&rarr;</span>
+                    <span className="text-zinc-900 font-mono font-bold text-sm">
+                      {scoreData.reviewerOverrideScore?.toFixed(2)}
+                    </span>
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-900 font-semibold border border-zinc-300">
+                      {deltaFormatted}
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-zinc-700 italic bg-white p-2.5 rounded-lg border border-zinc-200">
+                    &ldquo;{scoreData.reviewerOverrideReason}&rdquo;
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-end">
+              <button
+                type="button"
+                id="btn-edit-override"
+                onClick={() => setIsEditing(true)}
+                className="px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-semibold border border-zinc-300 transition flex items-center gap-1.5"
+              >
+                <Edit3 className="w-3.5 h-3.5" />
+                <span>Modify Override</span>
+              </button>
+            </div>
+          </div>
+        ) : (
+          /* TEACHER OVERRIDE FORM */
+          <form onSubmit={handleOpenConfirmModal} className="space-y-4">
+            {/* 1. Comparison */}
+            <div className="grid grid-cols-11 items-center gap-2 p-3 bg-zinc-50 border border-zinc-200 rounded-xl">
+              {/* Model Score */}
+              <div className="col-span-5 text-center p-2 rounded-lg bg-white border border-zinc-200 shadow-sm">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-0.5">
+                  Model Score
+                </div>
+                <div className="text-lg font-black font-mono text-zinc-900">
+                  {scoreData.holisticScore.toFixed(2)}
+                  <span className="text-xs font-normal text-zinc-400 ml-1">
+                    / {rubricMax.toFixed(0)}
+                  </span>
+                </div>
+                <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-zinc-100 text-zinc-700 border border-zinc-200 font-medium">
+                  {scoreData.rubricBand}
+                </span>
+              </div>
+
+              {/* Delta Pill */}
+              <div className="col-span-1 flex flex-col items-center justify-center">
+                <div
+                  className="flex flex-col items-center justify-center px-1.5 py-1 rounded-md border text-[10px] font-mono font-bold bg-zinc-100 border-zinc-300 text-zinc-800"
+                  title="Score difference between human override and model baseline"
                 >
-                  <Edit3 className="w-3.5 h-3.5" />
-                  <span>Modify Override</span>
-                </button>
+                  {delta > 0 ? (
+                    <TrendingUp className="w-3 h-3 text-zinc-800" />
+                  ) : delta < 0 ? (
+                    <TrendingDown className="w-3 h-3 text-zinc-800" />
+                  ) : (
+                    <span className="text-[10px] leading-none">±</span>
+                  )}
+                  <span className="text-[9px] mt-0.5 leading-none">{deltaFormatted}</span>
+                </div>
+              </div>
+
+              {/* Override Score */}
+              <div className="col-span-5 text-center p-2 rounded-lg bg-zinc-900 text-white border border-zinc-900 shadow-sm">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-300 mb-0.5">
+                  Adjusted Override
+                </div>
+                <div className="text-lg font-black font-mono text-white">
+                  {overrideScoreNum.toFixed(2)}
+                  <span className="text-xs font-normal text-zinc-400 ml-1">
+                    / {rubricMax.toFixed(0)}
+                  </span>
+                </div>
+                <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-zinc-800 text-zinc-200 border border-zinc-700 font-medium">
+                  Human Calibrated
+                </span>
               </div>
             </div>
-          ) : (
-            /* ===================================================================
-                TEACHER OVERRIDE FORM: Side-by-side, Stepper/Slider, Chips, Modal
-                =================================================================== */
-            <form onSubmit={handleOpenConfirmModal} className="space-y-4">
-              {/* 1. SIDE-BY-SIDE SCORE & DELTA COMPARISON */}
-              <div className="grid grid-cols-11 items-center gap-2 p-3 bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl">
-                {/* AI Score */}
-                <div className="col-span-5 text-center p-2 rounded-lg bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">
-                    AI Holistic Score
-                  </div>
-                  <div className="text-lg font-black font-mono text-slate-800 dark:text-slate-200">
-                    {scoreData.holisticScore.toFixed(2)}
-                    <span className="text-xs font-normal text-slate-400 dark:text-slate-500 ml-1">
-                      / {rubricMax.toFixed(0)}
-                    </span>
-                  </div>
-                  <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
-                    {scoreData.rubricBand}
+
+            {/* 2. Stepper & Slider */}
+            <div className="space-y-2 p-3 bg-zinc-50 border border-zinc-200 rounded-xl">
+              <div className="flex items-center justify-between text-xs">
+                <label
+                  htmlFor="reviewer-override-score-input"
+                  className="font-bold text-zinc-700 flex items-center gap-1.5"
+                >
+                  <span>Override Score</span>
+                  <span className="text-[10px] font-normal text-zinc-500">
+                    ({rubricMin} - {rubricMax})
                   </span>
-                </div>
+                </label>
 
-                {/* Delta Pill */}
-                <div className="col-span-1 flex flex-col items-center justify-center">
-                  <div
-                    className={`flex flex-col items-center justify-center px-1.5 py-1 rounded-md border text-[10px] font-mono font-bold transition-colors ${
-                      delta > 0
-                        ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-300 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-300'
-                        : delta < 0
-                        ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-300 dark:border-rose-500/40 text-rose-800 dark:text-rose-300'
-                        : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-400'
-                    }`}
-                    title="Score difference between human override and AI baseline"
-                  >
-                    {delta > 0 ? (
-                      <TrendingUp className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                    ) : delta < 0 ? (
-                      <TrendingDown className="w-3 h-3 text-rose-600 dark:text-rose-400" />
-                    ) : (
-                      <span className="text-[10px] leading-none">±</span>
-                    )}
-                    <span className="text-[9px] mt-0.5 leading-none">{deltaFormatted}</span>
-                  </div>
-                </div>
-
-                {/* Override Score */}
-                <div className="col-span-5 text-center p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-0.5">
-                    Adjusted Override
-                  </div>
-                  <div className="text-lg font-black font-mono text-zinc-900 dark:text-zinc-100">
-                    {overrideScoreNum.toFixed(2)}
-                    <span className="text-xs font-normal text-zinc-500 dark:text-zinc-400 ml-1">
-                      / {rubricMax.toFixed(0)}
-                    </span>
-                  </div>
-                  <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-700">
-                    Human Calibrated
-                  </span>
-                </div>
-              </div>
-
-              {/* 2. STEPPER & SLIDER BOUNDED BY RUBRIC RANGE */}
-              <div className="space-y-2 p-3 bg-slate-50/70 dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800/80 rounded-xl">
-                <div className="flex items-center justify-between text-xs">
-                  <label
-                    htmlFor="reviewer-override-score-input"
-                    className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5"
-                  >
-                    <span>Override Score</span>
-                    <span className="text-[10px] font-normal text-slate-400 dark:text-slate-500">
-                      ({rubricMin} - {rubricMax})
-                    </span>
-                  </label>
-
-                  {/* Stepper Buttons & Numeric Input */}
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={handleDecrement}
-                      disabled={isSubmitting || overrideScoreNum <= rubricMin}
-                      className="p-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-40 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 transition"
-                      title="Decrease by 0.5"
-                      aria-label="Decrease score"
-                    >
-                      <Minus className="w-3 h-3" />
-                    </button>
-
-                    <input
-                      id="reviewer-override-score-input"
-                      type="number"
-                      step="0.1"
-                      min={rubricMin}
-                      max={rubricMax}
-                      value={overrideScoreNum}
-                      onChange={(e) => {
-                        const val = parseFloat(e.target.value);
-                        if (!isNaN(val)) {
-                          setOverrideScoreNum(
-                            Math.max(rubricMin, Math.min(rubricMax, +(val).toFixed(2)))
-                          );
-                        }
-                      }}
-                      disabled={isSubmitting}
-                      className="w-16 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-2 py-1 text-center font-mono text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100"
-                    />
-
-                    <button
-                      type="button"
-                      onClick={handleIncrement}
-                      disabled={isSubmitting || overrideScoreNum >= rubricMax}
-                      className="p-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-40 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 transition"
-                      title="Increase by 0.5"
-                      aria-label="Increase score"
-                    >
-                      <Plus className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Slider */}
-                <Slider
-                  min={rubricMin}
-                  max={rubricMax}
-                  step={0.1}
-                  value={overrideScoreNum}
-                  onChange={(val) => setOverrideScoreNum(+val.toFixed(2))}
-                  formatValue={(v) => `${v.toFixed(1)} / ${rubricMax}`}
-                  disabled={isSubmitting}
-                />
-              </div>
-
-              {/* 3. MANDATORY REASON FIELD WITH CHARACTER MINIMUM & QUICK CHIPS */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs">
-                  <label
-                    htmlFor="reviewer-override-reason-input"
-                    className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1"
-                  >
-                    <span>Pedagogical Reason</span>
-                    <span className="text-rose-500">*</span>
-                  </label>
-
-                  {/* Character Counter */}
-                  <span
-                    className={`text-[10px] font-mono px-2 py-0.5 rounded-md border transition-colors ${
-                      isReasonValid
-                        ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300 font-semibold'
-                        : 'bg-amber-50 dark:bg-amber-500/10 border-amber-300 dark:border-amber-500/30 text-amber-800 dark:text-amber-300'
-                    }`}
-                  >
-                    {reasonCharCount} / {MIN_REASON_CHARS} chars min
-                  </span>
-                </div>
-
-                <textarea
-                  id="reviewer-override-reason-input"
-                  rows={3}
-                  value={overrideReason}
-                  onChange={(e) => {
-                    setOverrideReason(e.target.value);
-                    if (error) setError(null);
-                  }}
-                  placeholder="Explain why the automated score was adjusted (required for pedagogical auditing)..."
-                  disabled={isSubmitting}
-                  className="w-full bg-white dark:bg-slate-950/80 border border-slate-300 dark:border-slate-700 rounded-lg p-2.5 text-xs text-slate-900 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100 focus:border-zinc-900 dark:focus:border-zinc-100 transition leading-relaxed"
-                />
-
-                {/* Quick-Select Reason Chips */}
-                <div className="space-y-1">
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
-                    Quick-select rationale:
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {QUICK_REASONS.map((chip) => (
-                      <button
-                        key={chip}
-                        type="button"
-                        onClick={() => handleSelectChip(chip)}
-                        className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white border border-slate-300 dark:border-slate-700/80 transition-colors"
-                      >
-                        + {chip}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* 4. ACTIONS: CANCEL / SUBMIT (Opens Confirmation Modal) */}
-              <div className="flex items-center justify-between pt-1">
-                {hasExistingOverride && (
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={() => setIsEditing(false)}
-                    className="text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300 transition"
+                    onClick={handleDecrement}
+                    disabled={isSubmitting || overrideScoreNum <= rubricMin}
+                    className="p-1 rounded bg-white hover:bg-zinc-100 disabled:opacity-40 text-zinc-700 border border-zinc-300 transition"
+                    title="Decrease by 0.5"
+                    aria-label="Decrease score"
                   >
-                    Cancel
+                    <Minus className="w-3 h-3" />
                   </button>
-                )}
 
-                <button
-                  id="btn-submit-override"
-                  type="submit"
-                  disabled={isSubmitting || !isReasonValid}
-                  className="ml-auto px-4 py-2 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:bg-black dark:hover:bg-white disabled:opacity-40 text-xs font-semibold rounded-md shadow-sm transition flex items-center gap-1.5"
-                >
-                  <ClipboardCheck className="w-3.5 h-3.5" />
-                  <span>Review &amp; Submit Override</span>
-                </button>
+                  <input
+                    id="reviewer-override-score-input"
+                    type="number"
+                    step="0.1"
+                    min={rubricMin}
+                    max={rubricMax}
+                    value={overrideScoreNum}
+                    onChange={(e) => {
+                      const val = parseFloat(e.target.value);
+                      if (!isNaN(val)) {
+                        setOverrideScoreNum(
+                          Math.max(rubricMin, Math.min(rubricMax, +(val).toFixed(2)))
+                        );
+                      }
+                    }}
+                    disabled={isSubmitting}
+                    className="w-16 bg-white border border-zinc-300 rounded px-2 py-1 text-center font-mono text-xs font-bold text-zinc-900 focus:outline-none focus:ring-1 focus:ring-zinc-900"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={handleIncrement}
+                    disabled={isSubmitting || overrideScoreNum >= rubricMax}
+                    className="p-1 rounded bg-white hover:bg-zinc-100 disabled:opacity-40 text-zinc-700 border border-zinc-300 transition"
+                    title="Increase by 0.5"
+                    aria-label="Increase score"
+                  >
+                    <Plus className="w-3 h-3" />
+                  </button>
+                </div>
               </div>
-            </form>
-          )}
-        </div>
 
-      {/* ===================================================================
-          5. CONFIRMATION MODAL BEFORE SUBMIT (Prompt 10)
-          =================================================================== */}
+              {/* Slider */}
+              <Slider
+                min={rubricMin}
+                max={rubricMax}
+                step={0.1}
+                value={overrideScoreNum}
+                onChange={(val) => setOverrideScoreNum(+val.toFixed(2))}
+                formatValue={(v) => `${v.toFixed(1)} / ${rubricMax}`}
+                disabled={isSubmitting}
+              />
+            </div>
+
+            {/* 3. Reason Field */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <label
+                  htmlFor="reviewer-override-reason-input"
+                  className="font-bold text-zinc-700 flex items-center gap-1"
+                >
+                  <span>Pedagogical Reason</span>
+                  <span className="text-zinc-500">*</span>
+                </label>
+
+                <span
+                  className={`text-[10px] font-mono px-2 py-0.5 rounded-md border transition-colors ${
+                    isReasonValid
+                      ? 'bg-zinc-100 border-zinc-300 text-zinc-900 font-semibold'
+                      : 'bg-zinc-50 border-zinc-200 text-zinc-500'
+                  }`}
+                >
+                  {reasonCharCount} / {MIN_REASON_CHARS} chars min
+                </span>
+              </div>
+
+              <textarea
+                id="reviewer-override-reason-input"
+                rows={3}
+                value={overrideReason}
+                onChange={(e) => {
+                  setOverrideReason(e.target.value);
+                  if (error) setError(null);
+                }}
+                placeholder="Explain why the automated score was adjusted (required for pedagogical auditing)..."
+                disabled={isSubmitting}
+                className="w-full bg-white border border-zinc-300 rounded-lg p-2.5 text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-900 transition leading-relaxed"
+              />
+
+              <div className="space-y-1">
+                <span className="text-[10px] text-zinc-500 font-medium">
+                  Quick-select rationale:
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {QUICK_REASONS.map((chip) => (
+                    <button
+                      key={chip}
+                      type="button"
+                      onClick={() => handleSelectChip(chip)}
+                      className="text-[10px] px-2 py-0.5 rounded-md bg-zinc-100 hover:bg-zinc-200 text-zinc-700 hover:text-zinc-900 border border-zinc-300 transition-colors"
+                    >
+                      + {chip}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 4. Actions */}
+            <div className="flex items-center justify-between pt-1">
+              {hasExistingOverride && (
+                <button
+                  type="button"
+                  onClick={() => setIsEditing(false)}
+                  className="text-xs text-zinc-500 hover:text-zinc-800 transition"
+                >
+                  Cancel
+                </button>
+              )}
+
+              <button
+                id="btn-submit-override"
+                type="submit"
+                disabled={isSubmitting || !isReasonValid}
+                className="ml-auto px-4 py-2 bg-zinc-900 text-white hover:bg-black disabled:opacity-40 text-xs font-semibold rounded-md shadow-sm transition flex items-center gap-1.5"
+              >
+                <ClipboardCheck className="w-3.5 h-3.5" />
+                <span>Review &amp; Submit Override</span>
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+
+      {/* 5. CONFIRMATION MODAL */}
       <Modal
         isOpen={isConfirmOpen}
         onClose={() => setIsConfirmOpen(false)}
@@ -535,7 +510,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
               type="button"
               onClick={() => setIsConfirmOpen(false)}
               disabled={isSubmitting}
-              className="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="px-3.5 py-1.5 rounded-lg border border-zinc-300 text-xs text-zinc-700 hover:bg-zinc-100 transition"
             >
               Back to Edit
             </button>
@@ -544,7 +519,7 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
               type="button"
               onClick={executeSubmit}
               disabled={isSubmitting}
-              className="px-4 py-1.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:bg-black dark:hover:bg-white disabled:opacity-40 text-xs font-bold transition flex items-center gap-2 shadow-sm"
+              className="px-4 py-1.5 rounded-lg bg-zinc-900 text-white hover:bg-black disabled:opacity-40 text-xs font-bold transition flex items-center gap-2 shadow-sm"
             >
               {isSubmitting ? (
                 <>
@@ -562,63 +537,52 @@ export const ReviewerOverridePanel: React.FC<ReviewerOverridePanelProps> = ({
         }
       >
         <div id="confirm-override-modal" className="space-y-4 text-xs">
-          {/* Comparison Summary Card */}
-          <div className="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2.5">
-            <div className="flex items-center justify-between text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 pb-2">
+          <div className="p-3 bg-zinc-50 border border-zinc-200 rounded-lg space-y-2.5">
+            <div className="flex items-center justify-between text-zinc-600 border-b border-zinc-200 pb-2">
               <span className="font-semibold">Target Essay:</span>
-              <span className="font-mono text-zinc-900 dark:text-zinc-100 font-bold">
+              <span className="font-mono text-zinc-900 font-bold">
                 #essay-{essayId.slice(0, 8)}
               </span>
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="p-2 rounded bg-white dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block mb-0.5">Original AI</span>
-                <span className="font-mono text-sm font-bold text-slate-800 dark:text-slate-300">
+              <div className="p-2 rounded bg-white border border-zinc-200 shadow-sm">
+                <span className="text-[10px] text-zinc-500 block mb-0.5">Original Model</span>
+                <span className="font-mono text-sm font-bold text-zinc-900">
                   {scoreData.holisticScore.toFixed(2)}
                 </span>
               </div>
 
-              <div className="p-2 rounded bg-white dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block mb-0.5">Adjustment</span>
-                <span
-                  className={`font-mono text-sm font-bold ${
-                    delta > 0
-                      ? 'text-emerald-600 dark:text-emerald-400'
-                      : delta < 0
-                      ? 'text-rose-600 dark:text-rose-400'
-                      : 'text-slate-600 dark:text-slate-400'
-                  }`}
-                >
+              <div className="p-2 rounded bg-white border border-zinc-200 shadow-sm">
+                <span className="text-[10px] text-zinc-500 block mb-0.5">Adjustment</span>
+                <span className="font-mono text-sm font-bold text-zinc-900">
                   {deltaFormatted}
                 </span>
               </div>
 
-              <div className="p-2 rounded bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700">
-                <span className="text-[10px] text-zinc-700 dark:text-zinc-300 block mb-0.5">New Score</span>
-                <span className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              <div className="p-2 rounded bg-zinc-900 text-white border border-zinc-900 shadow-sm">
+                <span className="text-[10px] text-zinc-300 block mb-0.5">New Score</span>
+                <span className="font-mono text-sm font-bold text-white">
                   {overrideScoreNum.toFixed(2)}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Reason Quote */}
           <div className="space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-600">
               Audit Rationale:
             </span>
-            <p className="p-3 rounded-lg bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 italic leading-relaxed">
+            <p className="p-3 rounded-lg bg-zinc-100 border border-zinc-200 text-zinc-900 italic leading-relaxed">
               &ldquo;{overrideReason}&rdquo;
             </p>
           </div>
 
-          {/* Audit Notice */}
-          <div className="p-2.5 rounded-lg bg-primary-50 dark:bg-primary-500/10 border border-primary-200 dark:border-primary-500/30 text-primary-800 dark:text-primary-300 flex items-start gap-2 text-[11px] leading-relaxed">
-            <Clock className="w-4 h-4 shrink-0 mt-0.5 text-primary-600 dark:text-primary-400" />
+          <div className="p-2.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-800 flex items-start gap-2 text-[11px] leading-relaxed">
+            <Clock className="w-4 h-4 shrink-0 mt-0.5 text-zinc-700" />
             <span>
               Submitting this override transitions the essay status to{' '}
-              <strong className="text-slate-900 dark:text-white">FINALIZED</strong> and creates an immutable audit trail entry logged with your reviewer account.
+              <strong className="text-zinc-950">FINALIZED</strong> and creates an immutable audit trail entry logged with your reviewer account.
             </span>
           </div>
         </div>

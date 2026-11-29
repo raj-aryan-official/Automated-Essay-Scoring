@@ -1,6 +1,6 @@
 /* ==========================================================================
-   AES DESIGN SYSTEM — MONOCHROME EDITORIAL TOKENS
-   Version: 3.0.0
+   AES DESIGN SYSTEM — MONOCHROME EDITORIAL TOKENS (LIGHT ONLY)
+   Version: 4.0.0
    Scope: Minimalist Black & White Palette, Editorial Typography, Precision Radii
    ========================================================================== */
 
@@ -8,7 +8,7 @@
 
 :root {
   /* ==========================================================================
-     1. COLOR PALETTE — Crisp Black, White, and Neutral Grays (Zero Purple)
+     1. COLOR PALETTE — Crisp Black, White, and Neutral Grays (Zero Dark Mode)
      ========================================================================== */
 
   /* Primary Monochrome Action Tokens */
@@ -37,12 +37,12 @@
   --color-stone-900:  #18181b;
   --color-stone-950:  #09090b;
 
-  /* Surfaces */
+  /* Surfaces — Pure White Cards & Subtle Paper Neutral Background */
   --color-surface-raised:   #ffffff;
-  --color-surface-level:    #fafafa;
+  --color-surface-level:    #f9fafb;
   --color-surface-sunken:   #f4f4f5;
 
-  /* Semantic Feedback — Clean, subdued, functional */
+  /* Semantic Feedback — Subdued & Academic */
   --color-emerald-500: #15803d;
   --color-emerald-600: #166534;
   --color-amber-500:   #b45309;
@@ -53,20 +53,20 @@
   --color-sky-600:     #075985;
 
   /* Score-Band Tokens */
-  --score-low-bg:     rgba(185, 28, 28, 0.05);
+  --score-low-bg:     #fef2f2;
   --score-low-base:   #b91c1c;
   --score-low-text:   #991b1b;
-  --score-low-border: rgba(185, 28, 28, 0.2);
+  --score-low-border: #fecaca;
 
-  --score-mid-bg:     rgba(180, 83, 9, 0.05);
+  --score-mid-bg:     #fffbeb;
   --score-mid-base:   #b45309;
   --score-mid-text:   #92400e;
-  --score-mid-border: rgba(180, 83, 9, 0.2);
+  --score-mid-border: #fde68a;
 
-  --score-high-bg:    rgba(21, 128, 61, 0.05);
+  --score-high-bg:    #f0fdf4;
   --score-high-base:  #15803d;
   --score-high-text:  #166534;
-  --score-high-border: rgba(21, 128, 61, 0.2);
+  --score-high-border: #bbf7d0;
 
   /* Typography */
   --font-serif:  'Source Serif 4', 'Georgia', serif;
@@ -105,7 +105,7 @@
   --text-4xl-line:   1.25;
   --text-4xl-letter: -0.025em;
 
-  /* Radii — Subtle, crisp corners (No pill buttons) */
+  /* Radii — Subtle, crisp corners */
   --radius-sm:   0.25rem;
   --radius-md:   0.375rem;
   --radius-lg:   0.5rem;
@@ -119,19 +119,19 @@
   --shadow-lg:   0 4px 8px -2px rgb(0 0 0 / 0.08);
   --shadow-none: none;
 
-  /* Theme Semantics — Light */
+  /* Theme Semantics (Always Light) */
   --bg-canvas:           #fafafa;
   --bg-surface:          #ffffff;
-  --bg-surface-level:    #f4f4f5;
+  --bg-surface-level:    #f9fafb;
   --bg-surface-elevated: #ffffff;
-  --bg-surface-sunken:   #e4e4e7;
+  --bg-surface-sunken:   #f4f4f5;
 
   --text-heading:        #09090b;
-  --text-body:           #27272a;
+  --text-body:           #18181b;
   --text-primary:        var(--text-heading);
   --text-secondary:      var(--text-body);
-  --text-muted:          #71717a;
-  --text-tertiary:       #a1a1aa;
+  --text-muted:          #52525b;
+  --text-tertiary:       #71717a;
   --text-inverse:        #ffffff;
 
   --border-faint:        #e4e4e7;
@@ -144,83 +144,24 @@
   --ring-focus-offset:   #ffffff;
 
   /* Semantic Banners */
-  --banner-success-bg:   rgba(21, 128, 61, 0.05);
-  --banner-success-border: rgba(21, 128, 61, 0.2);
+  --banner-success-bg:   #f0fdf4;
+  --banner-success-border: #bbf7d0;
   --banner-success-text:   #166534;
 
-  --banner-warning-bg:   rgba(180, 83, 9, 0.05);
-  --banner-warning-border: rgba(180, 83, 9, 0.2);
+  --banner-warning-bg:   #fffbeb;
+  --banner-warning-border: #fde68a;
   --banner-warning-text:   #92400e;
 
-  --banner-error-bg:     rgba(185, 28, 28, 0.05);
-  --banner-error-border:   rgba(185, 28, 28, 0.2);
+  --banner-error-bg:     #fef2f2;
+  --banner-error-border:   #fecaca;
   --banner-error-text:     #991b1b;
 
-  --banner-info-bg:      rgba(3, 105, 161, 0.05);
-  --banner-info-border:    rgba(3, 105, 161, 0.2);
+  --banner-info-bg:      #f0f9ff;
+  --banner-info-border:    #bae6fd;
   --banner-info-text:      #075985;
-
-  /* Role Badges — Clean Monochrome & Subdued Borders */
-  --role-admin-bg:       rgba(0, 0, 0, 0.04);
-  --role-admin-text:     #09090b;
-  --role-admin-border:   rgba(0, 0, 0, 0.2);
-
-  --role-teacher-bg:     rgba(0, 0, 0, 0.04);
-  --role-teacher-text:   #18181b;
-  --role-teacher-border: rgba(0, 0, 0, 0.2);
-
-  --role-ml-bg:          rgba(0, 0, 0, 0.04);
-  --role-ml-text:        #27272a;
-  --role-ml-border:      rgba(0, 0, 0, 0.2);
-
-  --role-viewer-bg:      rgba(0, 0, 0, 0.02);
-  --role-viewer-text:    #52525b;
-  --role-viewer-border:  rgba(0, 0, 0, 0.15);
 }
 
-.dark {
-  --bg-canvas:           #09090b;
-  --bg-surface:          #121215;
-  --bg-surface-level:    #18181b;
-  --bg-surface-elevated: #27272a;
-  --bg-surface-sunken:   #09090b;
-
-  --text-heading:        #fafafa;
-  --text-body:           #e4e4e7;
-  --text-primary:        var(--text-heading);
-  --text-secondary:      var(--text-body);
-  --text-muted:          #a1a1aa;
-  --text-tertiary:       #71717a;
-  --text-inverse:        #09090b;
-
-  --border-faint:        #27272a;
-  --border-base:         #3f3f46;
-  --border-subtle:       var(--border-faint);
-  --border-default:      var(--border-base);
-  --border-strong:       #71717a;
-  --border-focus:        #fafafa;
-
-  --ring-focus-offset:   #09090b;
-
-  /* Dark Role Badges */
-  --role-admin-bg:       rgba(255, 255, 255, 0.08);
-  --role-admin-text:     #fafafa;
-  --role-admin-border:   rgba(255, 255, 255, 0.2);
-
-  --role-teacher-bg:     rgba(255, 255, 255, 0.08);
-  --role-teacher-text:   #f4f4f5;
-  --role-teacher-border: rgba(255, 255, 255, 0.2);
-
-  --role-ml-bg:          rgba(255, 255, 255, 0.08);
-  --role-ml-text:        #e4e4e7;
-  --role-ml-border:      rgba(255, 255, 255, 0.2);
-
-  --role-viewer-bg:      rgba(255, 255, 255, 0.05);
-  --role-viewer-text:    #a1a1aa;
-  --role-viewer-border:  rgba(255, 255, 255, 0.15);
-}
-
-/* Base resets preventing horizontal scrolling */
+/* Base resets preventing horizontal scrolling and dark theme bleed */
 html, body {
   font-family: var(--font-sans);
   font-size: var(--text-base-size);

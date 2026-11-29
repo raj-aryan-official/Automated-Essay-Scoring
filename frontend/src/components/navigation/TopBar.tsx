@@ -81,14 +81,14 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
   }
 
   return (
-    <header className="h-16 bg-white/95 dark:bg-[#09090b]/95 border-b border-zinc-200 dark:border-zinc-800 backdrop-blur sticky top-0 z-30 px-4 md:px-6 flex items-center justify-between transition-colors duration-150">
+    <header className="h-16 bg-white border-b border-zinc-200 sticky top-0 z-30 px-4 md:px-6 flex items-center justify-between transition-colors duration-150">
       {/* Left: Mobile Toggle & Page Heading & Breadcrumbs */}
       <div className="flex items-center gap-3 md:gap-4 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Open mobile navigation menu"
-          className="md:hidden w-10 h-10 flex items-center justify-center rounded-md text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 shrink-0"
+          className="md:hidden w-10 h-10 flex items-center justify-center rounded-md text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 shrink-0"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -96,14 +96,14 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
         {/* Mobile brand monogram */}
         <Link
           to="/dashboard"
-          className="md:hidden w-8 h-8 rounded-md bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center text-white dark:text-zinc-950 text-xs font-bold shrink-0"
+          className="md:hidden w-8 h-8 rounded-md bg-zinc-900 flex items-center justify-center text-white text-xs font-bold shrink-0"
           title="Dashboard"
         >
           AES
         </Link>
 
         <div className="flex flex-col min-w-0">
-          <span className="text-xs md:text-sm font-bold text-zinc-900 dark:text-zinc-100 tracking-tight truncate">
+          <span className="text-xs md:text-sm font-bold text-zinc-900 tracking-tight truncate">
             {pageHeading}
           </span>
           <div className="hidden sm:block">
@@ -115,7 +115,7 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
       {/* Right: User Menu */}
       <div className="flex items-center gap-2">
         {isAuthenticated && user ? (
-          <div ref={userMenuRef} className="relative flex items-center pl-2 border-l border-zinc-200 dark:border-zinc-800">
+          <div ref={userMenuRef} className="relative flex items-center pl-2 border-l border-zinc-200">
             <button
               type="button"
               id="user-menu-button"
@@ -123,17 +123,17 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
               aria-expanded={isUserMenuOpen}
               aria-haspopup="true"
               aria-label={`User menu for ${user.email}`}
-              className="flex items-center gap-2 p-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 text-left transition-colors"
+              className="flex items-center gap-2 p-1.5 rounded-md hover:bg-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 text-left transition-colors"
             >
-              <div className="w-8 h-8 rounded-md bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 flex items-center justify-center font-bold text-xs shrink-0">
+              <div className="w-8 h-8 rounded-md bg-zinc-200 text-zinc-900 flex items-center justify-center font-bold text-xs shrink-0">
                 {user.email.charAt(0).toUpperCase()}
               </div>
 
               <div className="hidden lg:flex flex-col min-w-0 pr-1">
-                <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate max-w-[140px]">
+                <span className="text-xs font-semibold text-zinc-900 truncate max-w-[140px]">
                   {user.email.split('@')[0]}
                 </span>
-                <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono tracking-wider truncate">
+                <span className="text-[10px] text-zinc-500 font-mono tracking-wider truncate">
                   {user.role.replace('_', ' ')}
                 </span>
               </div>
@@ -146,13 +146,13 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
                 role="menu"
                 aria-orientation="vertical"
                 aria-labelledby="user-menu-button"
-                className="absolute right-0 top-full mt-2 w-56 bg-white dark:bg-zinc-900 rounded-md border border-zinc-200 dark:border-zinc-800 shadow-md py-1.5 z-50 animate-fade-in"
+                className="absolute right-0 top-full mt-2 w-56 bg-white rounded-md border border-zinc-200 shadow-md py-1.5 z-50 animate-fade-in"
               >
-                <div className="px-3 py-2 border-b border-zinc-100 dark:border-zinc-800">
-                  <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                <div className="px-3 py-2 border-b border-zinc-100">
+                  <p className="text-xs font-semibold text-zinc-900 truncate">
                     {user.email}
                   </p>
-                  <p className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">
+                  <p className="text-[10px] font-mono text-zinc-500 mt-0.5">
                     Role: {user.role.replace('_', ' ')}
                   </p>
                 </div>
@@ -162,7 +162,7 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
                     type="button"
                     role="menuitem"
                     onClick={handleLogout}
-                    className="w-full flex items-center gap-2 px-3 py-2 rounded text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/20 transition-colors"
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>Sign Out</span>
