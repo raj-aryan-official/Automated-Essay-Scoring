@@ -20,6 +20,7 @@ import {
   useToast,
 } from '../components/ui';
 import {
+  ConfusionMatrix,
   JobStatusDonutChart,
   KpiCard,
   LossCurvesChart,
@@ -135,6 +136,7 @@ export const ModelEvaluationPage: React.FC = () => {
 
   const activeQueue = (jobCounts?.queued ?? 0) + (jobCounts?.processing ?? 0);
   const activePrompt = selectedPrompt ?? prompts[0]?.prompt_id ?? null;
+  const activePromptData = prompts.find((p) => p.prompt_id === activePrompt) || prompts[0];
   const activeQueueLabel = jobCounts
     ? `${jobCounts.queued} queued · ${jobCounts.processing} processing`
     : 'Queue telemetry unavailable';
@@ -301,6 +303,18 @@ export const ModelEvaluationPage: React.FC = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Interactive Confusion Matrix for Active Prompt */}
+      {activePromptData && (
+        <ConfusionMatrix
+          promptId={activePromptData.prompt_id}
+          genre={activePromptData.genre}
+          rubricMin={activePromptData.rubric_min}
+          rubricMax={activePromptData.rubric_max}
+          qwk={activePromptData.qwk}
+          samplePredictions={activePromptData.sample_predictions}
+        />
+      )}
 
       <LossCurvesChart
         lossCurves={loss_curves}

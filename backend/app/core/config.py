@@ -149,9 +149,9 @@ class Settings(BaseSettings):
             normalized_async = base_url + ("?" + "&".join(query_params) if query_params else "")
         data["DATABASE_URL"] = normalized_async
 
-        if raw_sync_url == "sqlite:///./local_dev.db":
+        if raw_db_url.startswith("sqlite"):
             data["DATABASE_SYNC_URL"] = "sqlite:///./local_dev.db"
-        elif not raw_sync_url or (raw_sync_url == default_sync and raw_db_url != default_async):
+        elif not raw_sync_url or raw_sync_url == "sqlite:///./local_dev.db" or (raw_sync_url == default_sync and raw_db_url != default_async):
             sync_derived = normalized_async.replace("+asyncpg", "").replace("asyncpg://", "postgresql://")
             if sync_derived.startswith("postgres://"):
                 sync_derived = sync_derived.replace("postgres://", "postgresql://", 1)

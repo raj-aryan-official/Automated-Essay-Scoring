@@ -51,6 +51,11 @@ model_cache/
 huggingface/
 wandb/
 runs/
+!inference/runs/week7_evaluation.json
+!inference/runs/prompt_*/
+!inference/runs/prompt_*/*
+!inference/runs/sweeps/**/eval.json
+!inference/runs/sweeps/**/scalars.jsonl
 .cache/
 
 # Datasets & Temporary Data
