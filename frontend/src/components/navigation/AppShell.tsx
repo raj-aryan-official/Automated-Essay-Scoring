@@ -17,6 +17,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
   const canSubmit = hasRole(['TEACHER', 'ADMIN']);
   const canViewJobs = hasRole(['ML_ENGINEER', 'ADMIN']);
+  const canViewEvaluation = hasRole(['ML_ENGINEER', 'ADMIN']);
 
   const [isCollapsed, setIsCollapsed] = React.useState<boolean>(() => {
     return window.innerWidth >= 768 && window.innerWidth < 1024;
@@ -153,9 +154,11 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                     Inference Jobs
                   </Link>
                 )}
-                <Link to="/evaluation" className="text-zinc-700 hover:text-zinc-950 hover:underline transition-colors">
-                  Model Evaluation
-                </Link>
+                {canViewEvaluation && (
+                  <Link to="/evaluation" className="text-zinc-700 hover:text-zinc-950 hover:underline transition-colors">
+                    Model Evaluation
+                  </Link>
+                )}
                 <a
                   href="/docs"
                   target="_blank"

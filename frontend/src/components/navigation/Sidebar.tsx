@@ -51,7 +51,7 @@ const NAV_ITEMS: NavItemConfig[] = [
     label: 'Model Evaluation',
     path: '/evaluation',
     icon: <BarChart3 className="w-4 h-4 shrink-0" />,
-    allowedRoles: ['VIEWER', 'TEACHER', 'ML_ENGINEER', 'ADMIN'],
+    allowedRoles: ['ML_ENGINEER', 'ADMIN'],
   },
 ];
 
