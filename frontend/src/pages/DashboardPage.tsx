@@ -296,19 +296,19 @@ export const DashboardPage: React.FC = () => {
               <CardContent className="space-y-3.5 p-5 text-xs">
                 <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
                   <span className="text-zinc-600 font-medium">Model Architecture</span>
-                  <span className="font-mono font-bold text-zinc-950">BERT (DeBERTa-v3 Head)</span>
+                  <span className="font-mono font-bold text-zinc-950">BERT-base (LoRA + Regression)</span>
                 </div>
                 <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
                   <span className="text-zinc-600 font-medium">ASAP Benchmark</span>
-                  <span className="font-mono font-bold text-zinc-950">Prompts 1 – 8 (QWK &gt; 0.78)</span>
+                  <span className="font-mono font-bold text-zinc-950">Prompts 1 – 8 (Avg QWK 0.9171)</span>
                 </div>
                 <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
-                  <span className="text-zinc-600 font-medium">Inference Latency</span>
-                  <span className="font-mono font-bold text-zinc-950">&lt; 150 ms / essay</span>
+                  <span className="text-zinc-600 font-medium">Target QWK Gate</span>
+                  <span className="font-mono font-bold text-zinc-950">&ge; 0.70 (8 / 8 Passed)</span>
                 </div>
                 <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
                   <span className="text-zinc-600 font-medium">Rubric Scale Range</span>
-                  <span className="font-mono font-bold text-zinc-950">2.0 – 12.0 pts</span>
+                  <span className="font-mono font-bold text-zinc-950">0–3 to 0–60 pts</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-zinc-600 font-medium">Audit Compliance</span>

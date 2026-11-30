@@ -212,6 +212,30 @@ export const ConfusionMatrix: React.FC<ConfusionMatrixProps> = ({
                       );
                     })}
                   </tbody>
+                  <tfoot>
+                    <tr>
+                      <th className="w-10 h-9 p-1 font-mono text-[10px] text-zinc-500 bg-zinc-50 border border-zinc-200">
+                        Total
+                      </th>
+                      {scoreLevels.map((pred) => {
+                        const colTotal = scoreLevels.reduce(
+                          (sum, act) => sum + (matrix[act]?.[pred] || 0),
+                          0
+                        );
+                        return (
+                          <td
+                            key={pred}
+                            className="w-12 h-9 p-1 font-mono text-xs text-zinc-600 bg-zinc-50/50 border border-zinc-200"
+                          >
+                            {colTotal}
+                          </td>
+                        );
+                      })}
+                      <td className="w-14 h-9 p-1 font-mono text-xs font-bold text-zinc-950 bg-zinc-100 border border-zinc-200">
+                        {totalCount}
+                      </td>
+                    </tr>
+                  </tfoot>
                 </table>
               </div>
             </div>
