@@ -3,6 +3,7 @@ import { useLocation, Link } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 import { Drawer } from '../ui';
+import { useAuth } from '../../context/AuthContext';
 import { WifiOff, Mail, Phone, ExternalLink } from 'lucide-react';
 
 export interface AppShellProps {
@@ -12,6 +13,10 @@ export interface AppShellProps {
 export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const location = useLocation();
   const currentYear = new Date().getFullYear();
+  const { hasRole } = useAuth();
+
+  const canSubmit = hasRole(['TEACHER', 'ADMIN']);
+  const canViewJobs = hasRole(['ML_ENGINEER', 'ADMIN']);
 
   const [isCollapsed, setIsCollapsed] = React.useState<boolean>(() => {
     return window.innerWidth >= 768 && window.innerWidth < 1024;
@@ -130,20 +135,24 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 </span>
               </div>
 
-              {/* Functional Navigation Links */}
+              {/* Functional Navigation Links (role-filtered) */}
               <nav aria-label="Footer Navigation" className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium">
                 <Link to="/dashboard" className="text-zinc-700 hover:text-zinc-950 hover:underline transition-colors">
                   Dashboard
                 </Link>
-                <Link to="/submit" className="text-zinc-700 hover:text-zinc-950 hover:underline transition-colors">
-                  Submit Essay
-                </Link>
+                {canSubmit && (
+                  <Link to="/submit" className="text-zinc-700 hover:text-zinc-950 hover:underline transition-colors">
+                    Submit Essay
+                  </Link>
+                )}
                 <Link to="/essays" className="text-zinc-700 hover:text-zinc-950 hover:underline transition-colors">
                   Essay Manager
                 </Link>
-                <Link to="/jobs" className="text-zinc-700 hover:text-zinc-950 hover:underline transition-colors">
-                  Jobs Telemetry
-                </Link>
+                {canViewJobs && (
+                  <Link to="/jobs" className="text-zinc-700 hover:text-zinc-950 hover:underline transition-colors">
+                    Inference Jobs
+                  </Link>
+                )}
                 <Link to="/evaluation" className="text-zinc-700 hover:text-zinc-950 hover:underline transition-colors">
                   Model Evaluation
                 </Link>

@@ -91,6 +91,7 @@ export const DashboardPage: React.FC = () => {
 
   const canSubmit = user?.role === 'TEACHER' || user?.role === 'ADMIN';
   const canViewEvaluation = user?.role === 'ML_ENGINEER' || user?.role === 'ADMIN';
+  const canViewJobs = user?.role === 'ML_ENGINEER' || user?.role === 'ADMIN';
   const roleLabel = user?.role ? user.role.replace('_', ' ') : 'VIEWER';
   const displayName = user?.email ? user.email.split('@')[0] : 'there';
 
@@ -165,40 +166,44 @@ export const DashboardPage: React.FC = () => {
           value={averageConfidence}
           subtitle="model self-reported confidence"
         />
-        <KpiCard
-          title="Active Queue"
-          value={activeQueue.toLocaleString()}
-          subtitle={`${summary?.pending_essays ?? 0} essays awaiting a score`}
-        />
+        {canViewJobs && (
+          <KpiCard
+            title="Active Queue"
+            value={activeQueue.toLocaleString()}
+            subtitle={`${summary?.pending_essays ?? 0} essays awaiting a score`}
+          />
+        )}
       </section>
 
-      <section className="grid grid-cols-1 lg:grid-cols-2 items-start gap-6">
-        <JobStatusDonutChart
-          counts={jobCounts ?? undefined}
-          onRefresh={refreshJobCounts}
-          isRefreshing={isRefreshingJobs}
-        />
+      {canViewJobs && (
+        <section className="grid grid-cols-1 lg:grid-cols-2 items-start gap-6">
+          <JobStatusDonutChart
+            counts={jobCounts ?? undefined}
+            onRefresh={refreshJobCounts}
+            isRefreshing={isRefreshingJobs}
+          />
 
-        <Card className="bg-white border border-zinc-200 shadow-sm">
-          <CardHeader className="pb-3 border-b border-zinc-200">
-            <CardTitle className="text-base font-bold text-zinc-950">Scoring Pipeline</CardTitle>
-            <p className="text-xs text-zinc-600">Live state of the job queue and the active scoring model.</p>
-          </CardHeader>
-          <CardContent className="pt-4 space-y-3.5 text-sm">
-            <PipelineRow label="Active model" value={summary?.active_model ?? 'BERT (v1.0.0)'} />
-            <PipelineRow label="Completed jobs" value={(jobCounts?.completed ?? 0).toLocaleString()} />
-            <PipelineRow label="Pending essays" value={(summary?.pending_essays ?? 0).toLocaleString()} />
-            <PipelineRow
-              label="Failed essays"
-              value={(summary?.failed_essays ?? 0).toLocaleString()}
-              tone={summary?.failed_essays ? 'danger' : 'default'}
-            />
-          </CardContent>
-        </Card>
-      </section>
+          <Card className="bg-white border border-zinc-200 shadow-sm">
+            <CardHeader className="pb-3 border-b border-zinc-200">
+              <CardTitle className="text-base font-bold text-zinc-950">Scoring Pipeline</CardTitle>
+              <p className="text-xs text-zinc-600">Live state of the job queue and the active scoring model.</p>
+            </CardHeader>
+            <CardContent className="pt-4 space-y-3.5 text-sm">
+              <PipelineRow label="Active model" value={summary?.active_model ?? 'BERT (v1.0.0)'} />
+              <PipelineRow label="Completed jobs" value={(jobCounts?.completed ?? 0).toLocaleString()} />
+              <PipelineRow label="Pending essays" value={(summary?.pending_essays ?? 0).toLocaleString()} />
+              <PipelineRow
+                label="Failed essays"
+                value={(summary?.failed_essays ?? 0).toLocaleString()}
+                tone={summary?.failed_essays ? 'danger' : 'default'}
+              />
+            </CardContent>
+          </Card>
+        </section>
+      )}
 
-      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-3">
+      <section className={`grid grid-cols-1 ${canViewJobs ? 'lg:grid-cols-3' : 'lg:grid-cols-1'} gap-6`}>
+        <div className={canViewJobs ? 'lg:col-span-2 space-y-3' : 'space-y-3'}>
           <div className="flex items-end justify-between gap-4">
             <div>
               <h2 className="text-base font-bold text-zinc-950">Recent Submissions</h2>
@@ -280,39 +285,41 @@ export const DashboardPage: React.FC = () => {
           </Card>
         </div>
 
-        <div className="space-y-3">
-          <div>
-            <h2 className="text-base font-bold text-zinc-950">System Specifications</h2>
-            <p className="text-xs text-zinc-600">Active model and runtime architecture.</p>
-          </div>
+        {canViewJobs && (
+          <div className="space-y-3">
+            <div>
+              <h2 className="text-base font-bold text-zinc-950">System Specifications</h2>
+              <p className="text-xs text-zinc-600">Active model and runtime architecture.</p>
+            </div>
 
-          <Card className="bg-white border border-zinc-200 shadow-sm">
-            <CardContent className="space-y-3.5 p-5 text-xs">
-              <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
-                <span className="text-zinc-600 font-medium">Model Architecture</span>
-                <span className="font-mono font-bold text-zinc-950">BERT (DeBERTa-v3 Head)</span>
-              </div>
-              <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
-                <span className="text-zinc-600 font-medium">ASAP Benchmark</span>
-                <span className="font-mono font-bold text-zinc-950">Prompts 1 – 8 (QWK &gt; 0.78)</span>
-              </div>
-              <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
-                <span className="text-zinc-600 font-medium">Inference Latency</span>
-                <span className="font-mono font-bold text-zinc-950">&lt; 150 ms / essay</span>
-              </div>
-              <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
-                <span className="text-zinc-600 font-medium">Rubric Scale Range</span>
-                <span className="font-mono font-bold text-zinc-950">2.0 – 12.0 pts</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-zinc-600 font-medium">Audit Compliance</span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-zinc-100 text-zinc-800 border border-zinc-200">
-                  Strict Logging Active
-                </span>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+            <Card className="bg-white border border-zinc-200 shadow-sm">
+              <CardContent className="space-y-3.5 p-5 text-xs">
+                <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
+                  <span className="text-zinc-600 font-medium">Model Architecture</span>
+                  <span className="font-mono font-bold text-zinc-950">BERT (DeBERTa-v3 Head)</span>
+                </div>
+                <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
+                  <span className="text-zinc-600 font-medium">ASAP Benchmark</span>
+                  <span className="font-mono font-bold text-zinc-950">Prompts 1 – 8 (QWK &gt; 0.78)</span>
+                </div>
+                <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
+                  <span className="text-zinc-600 font-medium">Inference Latency</span>
+                  <span className="font-mono font-bold text-zinc-950">&lt; 150 ms / essay</span>
+                </div>
+                <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
+                  <span className="text-zinc-600 font-medium">Rubric Scale Range</span>
+                  <span className="font-mono font-bold text-zinc-950">2.0 – 12.0 pts</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-zinc-600 font-medium">Audit Compliance</span>
+                  <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-zinc-100 text-zinc-800 border border-zinc-200">
+                    Strict Logging Active
+                  </span>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
       </section>
     </div>
   );

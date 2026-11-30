@@ -23,44 +23,44 @@ const VARIANT_STYLES: Record<
   { badge: string; dot: string }
 > = {
   default: {
-    badge: 'bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border-zinc-200 dark:border-zinc-700',
-    dot: 'bg-zinc-400',
+    badge: 'bg-zinc-100 text-zinc-900 border-zinc-300',
+    dot: 'bg-zinc-500',
   },
   primary: {
-    badge: 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 border-zinc-900 dark:border-zinc-100 font-medium',
-    dot: 'bg-zinc-100 dark:bg-zinc-900',
+    badge: 'bg-zinc-900 text-white border-zinc-900 font-semibold',
+    dot: 'bg-white',
   },
   success: {
-    badge: 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/50',
-    dot: 'bg-emerald-600 dark:bg-emerald-400',
+    badge: 'bg-emerald-50 text-emerald-900 border-emerald-300 font-semibold',
+    dot: 'bg-emerald-600',
   },
   warning: {
-    badge: 'bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/50',
-    dot: 'bg-amber-600 dark:bg-amber-400',
+    badge: 'bg-amber-50 text-amber-900 border-amber-300 font-semibold',
+    dot: 'bg-amber-600',
   },
   danger: {
-    badge: 'bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800/50',
-    dot: 'bg-rose-600 dark:bg-rose-400',
+    badge: 'bg-rose-50 text-rose-900 border-rose-300 font-semibold',
+    dot: 'bg-rose-600',
   },
   info: {
-    badge: 'bg-sky-50 dark:bg-sky-950/30 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800/50',
-    dot: 'bg-sky-600 dark:bg-sky-400',
+    badge: 'bg-sky-50 text-sky-900 border-sky-300 font-semibold',
+    dot: 'bg-sky-600',
   },
   'score-low': {
-    badge: 'bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800/50 font-semibold',
-    dot: 'bg-rose-600 dark:bg-rose-400',
+    badge: 'bg-rose-50 text-rose-900 border-rose-300 font-semibold',
+    dot: 'bg-rose-600',
   },
   'score-mid': {
-    badge: 'bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/50 font-semibold',
-    dot: 'bg-amber-600 dark:bg-amber-400',
+    badge: 'bg-amber-50 text-amber-900 border-amber-300 font-semibold',
+    dot: 'bg-amber-600',
   },
   'score-high': {
-    badge: 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/50 font-semibold',
-    dot: 'bg-emerald-600 dark:bg-emerald-400',
+    badge: 'bg-emerald-50 text-emerald-900 border-emerald-300 font-semibold',
+    dot: 'bg-emerald-600',
   },
   outline: {
-    badge: 'bg-transparent text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700',
-    dot: 'bg-zinc-400',
+    badge: 'bg-white text-zinc-900 border-zinc-300',
+    dot: 'bg-zinc-500',
   },
 };
 
