@@ -60,26 +60,30 @@ logging.basicConfig(
 )
 logger = logging.getLogger("inference_worker")
 
-# Module-level singletons for scoring and feedback generation
+# Module-level caches for scoring models (keyed by prompt_id) and feedback generator
 _scoring_model: EssayScoringModel | None = None
+_scoring_models: dict[str, EssayScoringModel] = {}
 _feedback_generator: DimensionFeedbackGenerator | None = None
 
 
-# WHY: Singleton pattern lazily instantiates and caches the BERT+LoRA model in GPU/CPU memory to avoid expensive reloads on every job
+# WHY: Cache one BERT+LoRA model per prompt_id so different ASAP rubric ranges do not collide on a single singleton
 def get_scoring_model(prompt_id: str | None = "1") -> EssayScoringModel:
-    """Lazily instantiate and return the singleton EssayScoringModel loaded with prompt checkpoint."""
-    global _scoring_model
-    if _scoring_model is None:
+    """Lazily instantiate and return the EssayScoringModel loaded with the prompt checkpoint."""
+    if _scoring_model is not None:
+        return _scoring_model
+    pid = str(prompt_id or "1")
+    if pid not in _scoring_models:
         ckpt_meta = (
             REPO_ROOT
             / "inference"
             / "checkpoints"
-            / (prompt_id or "1")
+            / pid
             / "checkpoint_metadata.json"
         )
+        # WHY: Fall back to default model config if a prompt-specific checkpoint file is absent
         config_path = str(ckpt_meta) if ckpt_meta.is_file() else None
-        _scoring_model = BertEssayScoringModel(config_path=config_path)
-    return _scoring_model
+        _scoring_models[pid] = BertEssayScoringModel(config_path=config_path)
+    return _scoring_models[pid]
 
 
 # WHY: Singleton pattern caches the heuristic diagnostic generator for Grammar, Coherence, and Argumentation
@@ -177,27 +181,22 @@ def process_job(
             f"(prompt={prompt_id_str}, rubric=[{rubric_min}, {rubric_max}])"
         )
 
+        # WHY: Helper avoids duplicating feedback/sub-score generation between custom model_fn and real BERT inference
+        generator = feedback_gen or get_feedback_generator()
+
         # 2. Execute model call and dimension feedback generation
         if model_fn is not None:
-            # Custom model function (e.g. for testing crash/retry behaviors)
+            # WHY: Allow unit tests to inject deterministic or failing prediction callables without loading PyTorch weights
             pred_dict = model_fn(raw_text, rubric_min, rubric_max)
             holistic_score = float(pred_dict["holistic_score"])
             rubric_band = str(pred_dict["rubric_band"])
             confidence = float(pred_dict["confidence"])
             inference_ms = int(pred_dict.get("inference_ms", 200))
             device_used = "cpu"
-
-            generator = feedback_gen or get_feedback_generator()
-            feedback_by_dimension = {
-                dim: generator.generate_feedback(raw_text, dimension=dim)
-                for dim in ("grammar", "coherence", "argumentation")
-            }
             sub_scores = pred_dict.get("dimension_scores", {})
         else:
-            # Real EssayScoringModel inference
+            # WHY: Load the checkpoint matching this essay's ASAP prompt so rubric scaling matches training
             model = scoring_model or get_scoring_model(prompt_id_str)
-            generator = feedback_gen or get_feedback_generator()
-
             prediction: ScorePrediction = model.predict_essay(
                 raw_text, prompt_id=prompt_id_str
             )
@@ -208,11 +207,22 @@ def process_job(
             device_used = str(getattr(model, "device", "cpu"))
             sub_scores = prediction.dimension_scores or {}
 
-            # Generate pedagogical feedback for all three core dimensions
+        # WHY: Pass holistic_band so positive grammar feedback adapts to Advanced/Proficient essays
+        if hasattr(generator, "generate_all_feedback"):
+            feedback_by_dimension = generator.generate_all_feedback(
+                raw_text, holistic_band=rubric_band
+            )
+        else:
             feedback_by_dimension = {
                 dim: generator.generate_feedback(raw_text, dimension=dim)
                 for dim in ("grammar", "coherence", "argumentation")
             }
+
+        # WHY: Backfill calibrated dimension sub-scores when a custom model_fn omits them
+        if not sub_scores and hasattr(generator, "score_dimensions"):
+            sub_scores = generator.score_dimensions(
+                raw_text, holistic_score, rubric_min, rubric_max
+            )
 
         # 3. Persist results into inference_runs, scores, and dimension_feedback tables
         try:

@@ -107,6 +107,12 @@ ANALYSIS_MARKERS: list[str] = [
 ]
 
 
+# WHY: Use word boundaries so short markers like "yet" or "next" do not match inside words like "society" or "context"
+def _contains_marker(text_lower: str, marker: str) -> bool:
+    """Return True if marker appears as a whole word/phrase in lowercased text."""
+    return re.search(rf"\b{re.escape(marker)}\b", text_lower) is not None
+
+
 # WHY: Transparent, explainable diagnostic engine providing qualitative revision guidance across 3 pedagogical dimensions
 class RuleBasedDimensionFeedbackGenerator(DimensionFeedbackGenerator):
     """Auxiliary rule-based feedback generator for grammar, coherence, and argumentation."""
@@ -214,15 +220,16 @@ class RuleBasedDimensionFeedbackGenerator(DimensionFeedbackGenerator):
             min(0.08, (cap_errors * 0.02) + (duplicate_count * 0.03))
         )
 
-        # 2. Coherence signal: transition density
+        # 2. Coherence signal: transition density per 100 words
         text_lower = clean_text.lower()
         transition_count = sum(
             1
             for group in DISCOURSE_TRANSITIONS.values()
             for marker in group
-            if marker in text_lower
+            if _contains_marker(text_lower, marker)
         )
         transition_density = (transition_count / word_count) * 100.0
+        # WHY: Modulate coherence sub-score within +/-4% of holistic score based on connective density
         if transition_density >= 2.0:
             coherence_factor = 1.02
         elif transition_density < 0.8:
@@ -231,11 +238,12 @@ class RuleBasedDimensionFeedbackGenerator(DimensionFeedbackGenerator):
             coherence_factor = 1.00
 
         # 3. Argumentation signal: presence of claim, evidence, and analysis markers
-        evidence_found = sum(1 for m in EVIDENCE_MARKERS if m in text_lower)
-        claim_found = sum(1 for m in CLAIM_MARKERS if m in text_lower)
-        analysis_found = sum(1 for m in ANALYSIS_MARKERS if m in text_lower)
+        evidence_found = sum(1 for m in EVIDENCE_MARKERS if _contains_marker(text_lower, m))
+        claim_found = sum(1 for m in CLAIM_MARKERS if _contains_marker(text_lower, m))
+        analysis_found = sum(1 for m in ANALYSIS_MARKERS if _contains_marker(text_lower, m))
         arg_signals = evidence_found + claim_found + analysis_found
 
+        # WHY: Reward essays combining multiple rhetorical signals while penalizing unsupported assertions
         if arg_signals >= 3:
             argumentation_factor = 1.03
         elif arg_signals == 0:
@@ -243,8 +251,7 @@ class RuleBasedDimensionFeedbackGenerator(DimensionFeedbackGenerator):
         else:
             argumentation_factor = 1.00
 
-        # Compute and clamp calibrated scores
-        max(0.1, max_score - min_score)
+        # WHY: Clamp calibrated sub-scores strictly to the prompt's rubric bounds
         g_score = max(min_score, min(max_score, holistic_score * grammar_factor))
         c_score = max(min_score, min(max_score, holistic_score * coherence_factor))
         a_score = max(min_score, min(max_score, holistic_score * argumentation_factor))
@@ -264,9 +271,6 @@ class RuleBasedDimensionFeedbackGenerator(DimensionFeedbackGenerator):
         sentences = [
             s.strip() for s in self._sentence_splitter.split(text) if s.strip()
         ]
-        max(1, len(sentences))
-        words = text.split()
-        len(words)
 
         # Heuristic 1: Sentence capitalization
         uncapitalized = [s for s in sentences if s and not s[0].isupper()]
@@ -333,7 +337,7 @@ class RuleBasedDimensionFeedbackGenerator(DimensionFeedbackGenerator):
         total_transitions = 0
 
         for category, keywords in DISCOURSE_TRANSITIONS.items():
-            matches = [kw for kw in keywords if kw in text_lower]
+            matches = [kw for kw in keywords if _contains_marker(text_lower, kw)]
             if matches:
                 found_transitions[category] = matches
                 total_transitions += len(matches)
@@ -382,9 +386,9 @@ class RuleBasedDimensionFeedbackGenerator(DimensionFeedbackGenerator):
         words = text.split()
         num_words = len(words)
 
-        evidence_hits = [m for m in EVIDENCE_MARKERS if m in text_lower]
-        claim_hits = [m for m in CLAIM_MARKERS if m in text_lower]
-        analysis_hits = [m for m in ANALYSIS_MARKERS if m in text_lower]
+        evidence_hits = [m for m in EVIDENCE_MARKERS if _contains_marker(text_lower, m)]
+        claim_hits = [m for m in CLAIM_MARKERS if _contains_marker(text_lower, m)]
+        analysis_hits = [m for m in ANALYSIS_MARKERS if _contains_marker(text_lower, m)]
 
         feedback_parts: list[str] = []
 
